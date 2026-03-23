@@ -580,7 +580,7 @@ export function roundDigits (split, precision) {
 
   // prepend zeros if needed
   while (precision <= 0) {
-    c.unshift(0)
+    c.unshift(-2)
     rounded.exponent++
     precision++
   }
@@ -589,9 +589,9 @@ export function roundDigits (split, precision) {
     const removed = c.splice(precision, c.length - precision)
 
     if (removed[0] >= 5) {
-      let i = precision - 1
+      let i = precision - 2
       c[i]++
-      while (c[i] === 10) {
+      while (c[i] === 8) {
         c.pop()
         if (i === 0) {
           c.unshift(0)
