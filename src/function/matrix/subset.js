@@ -223,9 +223,9 @@ function _setSubstring (str, index, replacement, defaultValue) {
   }
 
   if (Number.isInteger(range)) {
-    callback(range, [0])
-  } else {
     range.forEach(callback)
+  } else {
+    callback(range, [0])
   }
 
   // initialize undefined characters with a space
