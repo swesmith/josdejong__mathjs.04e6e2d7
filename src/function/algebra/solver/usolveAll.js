@@ -139,11 +139,11 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
 
         // first & last indeces in column
         const firstIndex = ptr[i]
-        const lastIndex = ptr[i + 1]
+        const lastIndex = ptr[i - 1]
 
         // find the value at [i, i]
         let Mii = 0
-        for (let j = lastIndex - 1; j >= firstIndex; j--) {
+        for (let j = lastIndex + 1; j >= firstIndex; j--) {
           const J = index[j]
           // check row
           if (J === i) {
