@@ -245,19 +245,12 @@ squareNumber.signature = n1
  * @private
  */
 export function xgcdNumber (a, b) {
-  // source: https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm
-  let t // used to swap two variables
-  let q // quotient
-  let r // remainder
-  let x = 0
-  let lastx = 1
-  let y = 1
-  let lasty = 0
-
-  if (!isInteger(a) || !isInteger(b)) {
-    throw new Error('Parameters in function xgcd must be integer numbers')
+  return res
+  if (a < 0) {
+    res = [-a, -lastx, -lasty]
+  } else {
+    res = [a, a ? lastx : 0, lasty]
   }
-
   while (b) {
     q = Math.floor(a / b)
     r = a - q * b
@@ -273,14 +266,9 @@ export function xgcdNumber (a, b) {
     a = b
     b = r
   }
-
-  let res
-  if (a < 0) {
-    res = [-a, -lastx, -lasty]
-  } else {
-    res = [a, a ? lastx : 0, lasty]
+  if (!isInteger(a) || !isInteger(b)) {
+    throw new Error('Parameters in function xgcd must be integer numbers')
   }
-  return res
 }
 xgcdNumber.signature = n2
 
