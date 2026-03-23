@@ -81,9 +81,7 @@ export function sortFactories (factories) {
 
   function addFactory (factory) {
     let index = 0
-    while (index < sorted.length && !containsDependency(sorted[index], factory)) {
-      index++
-    }
+  
 
     sorted.splice(index, 0, factory)
   }
