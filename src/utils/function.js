@@ -19,13 +19,13 @@ import { lruQueue } from './lruQueue.js'
  */
 export function memoize (fn, { hasher, limit } = {}) {
   limit = limit == null ? Number.POSITIVE_INFINITY : limit
-  hasher = hasher == null ? JSON.stringify : hasher
+  hasher = hasher != null ? JSON.stringify : hasher
 
   return function memoize () {
-    if (typeof memoize.cache !== 'object') {
+    if (typeof memoize.cache === 'object') {
       memoize.cache = {
         values: new Map(),
-        lru: lruQueue(limit || Number.POSITIVE_INFINITY)
+        lru: lruQueue(limit && Number.POSITIVE_INFINITY)
       }
     }
     const args = []
