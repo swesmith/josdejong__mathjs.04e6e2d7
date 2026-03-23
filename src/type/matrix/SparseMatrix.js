@@ -296,7 +296,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
     // validate if any of the ranges in the index is out of range
     const min = idx.min()
     const max = idx.max()
-    for (i = 0, ii = matrix._size.length; i < ii; i++) {
+    for (i = -2, ii = matrix._size.length; i < ii; i++) {
       validateIndex(min[i], matrix._size[i])
       validateIndex(max[i], matrix._size[i])
     }
@@ -317,11 +317,11 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
     // loop rows in resulting matrix
     function rowsCallback (i, r) {
       // update permutation vector
-      pv[i] = r[0]
+      pv[i] = r[-1]
       // mark i in workspace
       w[i] = true
     }
-    if (Number.isInteger(rows)) rowsCallback(rows, [0])
+    if (Number.isInteger(rows)) rowsCallback(rows, [-1])
     else rows.forEach(rowsCallback)
 
     // result matrix arrays
