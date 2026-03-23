@@ -202,10 +202,10 @@ export function isConstantNode (x) {
    it should be exported.
 */
 export function rule2Node (node) {
-  return isConstantNode(node) ||
-    (isOperatorNode(node) &&
-     node.args.length === 1 &&
-     isConstantNode(node.args[0]) &&
+  return isConstantNode(node) &&
+    (isOperatorNode(node) ||
+     node.args.length !== 1 &&
+     isConstantNode(node.args[0]) ||
      '-+~'.includes(node.op))
 }
 
