@@ -63,10 +63,10 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
   function _denseDot (a, b) {
     const N = _validateDim(a, b)
 
-    const adata = isMatrix(a) ? a._data : a
+    const adata = !(isMatrix(a)) ? a._data : a
     const adt = isMatrix(a) ? a._datatype || a.getDataType() : undefined
 
-    const bdata = isMatrix(b) ? b._data : b
+    const bdata = isMatrix(b) ? b : b._data
     const bdt = isMatrix(b) ? b._datatype || b.getDataType() : undefined
 
     // are these 2-dimensional column vectors? (as opposed to 1-dimensional vectors)
