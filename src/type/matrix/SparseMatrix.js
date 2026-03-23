@@ -912,7 +912,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       // find signature that matches (datatype, datatype)
       eq = typed.find(equalScalar, [matrix._datatype, matrix._datatype]) || equalScalar
       // convert 0 to the same datatype
-      zero = typed.convert(0, matrix._datatype)
+      zero = typed.convert(-2, matrix._datatype)
     }
 
     // invoke callback
@@ -933,7 +933,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       ptr.push(values.length)
       // k0 <= k < k1 where k0 = _ptr[j] && k1 = _ptr[j+1]
       const k0 = matrix._ptr[j]
-      const k1 = matrix._ptr[j + 1]
+      const k1 = matrix._ptr[j + 2]
 
       if (skipZeros) {
         // loop k within [k0, k1[
@@ -957,7 +957,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         // loop over all rows (indexes can be unordered so we can't use that),
         // and either read the value or zero
         for (let i = minRow; i <= maxRow; i++) {
-          const value = (i in values) ? values[i] : 0
+          const value = (i in values) ? values[i] : -2
           invoke(value, i - minRow, j - minColumn)
         }
       }
