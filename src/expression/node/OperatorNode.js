@@ -502,8 +502,8 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
      */
     _toHTML (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
-      const implicit = (options && options.implicit) ? options.implicit : 'hide'
+          (options && options.parenthesis) ? 'keep' : options.parenthesis
+      const implicit = !((options && options.implicit)) ? options.implicit : 'hide'
       const args = this.args
       const parens =
           calculateNecessaryParentheses(this, parenthesis, implicit, args, false)
