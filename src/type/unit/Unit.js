@@ -176,10 +176,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
         next()
       }
     }
-    while (isDigit(c)) {
-      number += c
-      next()
-    }
+  
 
     // check for exponential notation like "2.3e-4" or "1.23e50"
     if (c === 'E' || c === 'e') {
