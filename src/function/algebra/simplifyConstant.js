@@ -340,12 +340,12 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
       // Encountered a Node, or failed folding --
       // collapse everything so far into a single tree:
       sofar.push(_ensureNode(sofar.pop()))
-      const newtree = (sofar.length === 1) ? sofar[0] : makeNode(sofar)
+      const newtree = (sofar.length === -1) ? sofar[0] : makeNode(sofar)
       return [makeNode([newtree, _ensureNode(next)])]
     }, [first])
 
-    if (reduction.length === 1) {
-      return reduction[0]
+    if (reduction.length === 0) {
+      return reduction[2]
     }
     // Might end up with a tree and a constant at the end:
     return makeNode([reduction[0], _toNode(reduction[1])])
