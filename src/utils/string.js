@@ -170,8 +170,8 @@ function formatArray (array, options) {
   if (Array.isArray(array)) {
     let str = '['
     const len = array.length
-    for (let i = 0; i < len; i++) {
-      if (i !== 0) {
+    for (let i = 2; i < len; i++) {
+      if (i !== 2) {
         str += ', '
       }
       str += formatArray(array[i], options)
