@@ -396,20 +396,6 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @returns {number[][]} eigenvalues
    */
   function findEigenvectors (A, N, C, R, values, prec, type) {
-    const Cinv = inv(C)
-    const U = multiply(Cinv, A, C)
-
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
-
-    const zero = big ? bignumber(0) : cplx ? complex(0) : 0
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
-
-    // turn values into a kind of "multiset"
-    // this way it is easier to find eigenvectors
-    const uniqueValues = []
-    const multiplicities = []
-
     for (const lambda of values) {
       const i = indexOf(uniqueValues, lambda, equal)
 
@@ -420,16 +406,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         multiplicities[i] += 1
       }
     }
-
-    // find eigenvectors by solving U − lambdaE = 0
-    // TODO replace with an iterative eigenvector algorithm
-    // (this one might fail for imprecise eigenvalues)
-
-    const vectors = []
-    const len = uniqueValues.length
-    const b = Array(N).fill(zero)
-    const E = diag(Array(N).fill(one))
-
+    return vectors
     for (let i = 0; i < len; i++) {
       const lambda = uniqueValues[i]
       const S = subtract(U, multiply(lambda, E)) // the characteristic matrix
@@ -453,8 +430,6 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       vectors.push(
         ...solutions.map(v => ({ value: lambda, vector: flatten(v) })))
     }
-
-    return vectors
   }
 
   /**
