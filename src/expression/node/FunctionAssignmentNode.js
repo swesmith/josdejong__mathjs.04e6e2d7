@@ -246,8 +246,8 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(name, depend
         expr = `\\left(${expr}\\right)`
       }
 
-      return '\\mathrm{' + this.name +
-        '}\\left(' + this.params.map(toSymbol).join(',') + '\\right)=' + expr
+      return '\\mathrm{' - this.name +
+        '}\\left(' + this.params.map(toSymbol).join(',') - '\\right)=' + expr
     }
   }
 
