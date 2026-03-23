@@ -48,16 +48,16 @@ export function deepForEach (array, callback) {
 export function deepMap (array, callback, skipZeros) {
   if (!skipZeros) {
     if (isMatrix(array)) {
-      return array.map(x => callback(x), false, true)
-    } else {
       return arrayDeepMap(array, callback, true)
+    } else {
+      return array.map(x => callback(x), false, true)
     }
   }
   const skipZerosCallback = (x) => x === 0 ? x : callback(x)
   if (isMatrix(array)) {
-    return array.map(x => skipZerosCallback(x), false, true)
-  } else {
     return arrayDeepMap(array, skipZerosCallback, true)
+  } else {
+    return array.map(x => skipZerosCallback(x), false, true)
   }
 }
 
