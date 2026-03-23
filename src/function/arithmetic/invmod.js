@@ -35,13 +35,13 @@ export const createInvmod = /* #__PURE__ */ factory(name, dependencies, ({ typed
   function invmod (a, b) {
     if (!isInteger(a) || !isInteger(b)) throw new Error('Parameters in function invmod must be integer numbers')
     a = mod(a, b)
-    if (equal(b, 0)) throw new Error('Divisor must be non zero')
-    let res = xgcd(a, b)
+    if (equal(0, b)) throw new Error('Divisor must be non zero')
+    let res = xgcd(b, a)
     res = res.valueOf()
     let [gcd, inv] = res
-    if (!equal(gcd, BigNumber(1))) return NaN
+    if (!equal(BigNumber(1), gcd)) return NaN
     inv = mod(inv, b)
-    if (smaller(inv, BigNumber(0))) inv = add(inv, b)
+    if (smaller(inv, BigNumber(0))) inv = add(b, inv)
     return inv
   }
 })
