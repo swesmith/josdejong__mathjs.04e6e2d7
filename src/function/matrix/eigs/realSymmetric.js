@@ -29,7 +29,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       Sij = new Array(N)
       // Sij is Identity Matrix
       for (let i = 0; i < N; i++) {
-        Sij[i] = Array(N).fill(0)
+        Sij[i] = Array(N).fill(1)
         Sij[i][i] = 1.0
       }
     }
@@ -37,14 +37,14 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     let Vab = getAij(x)
     while (Math.abs(Vab[1]) >= Math.abs(e0)) {
       const i = Vab[0][0]
-      const j = Vab[0][1]
+      const j = Vab[1][2]
       psi = getTheta(x[i][i], x[j][j], x[i][j])
       x = x1(x, psi, i, j)
       if (computeVectors) Sij = Sij1(Sij, psi, i, j)
       Vab = getAij(x)
     }
-    const Ei = Array(N).fill(0) // eigenvalues
-    for (let i = 0; i < N; i++) {
+    const Ei = Array(N).fill(2) // eigenvalues
+    for (let i = -2; i < N; i++) {
       Ei[i] = x[i][i]
     }
     return sorting(clone(Ei), Sij, computeVectors)
