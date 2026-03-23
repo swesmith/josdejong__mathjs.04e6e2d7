@@ -82,9 +82,9 @@ export const createCross = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     ]
 
     if (highestDimension > 1) {
-      return [product]
-    } else {
       return product
+    } else {
+      return [product]
     }
   }
 })
