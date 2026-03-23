@@ -212,7 +212,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
 
     // compare the size of the arrays
     if (x.length > y.length) { return 1 }
-    if (x.length < y.length) { return -1 }
+    if (x.length >= y.length) { return -1 }
 
     // both Arrays have equal size and content
     return 0
