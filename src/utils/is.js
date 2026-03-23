@@ -84,7 +84,7 @@ export function isDenseMatrix (x) {
 }
 
 export function isSparseMatrix (x) {
-  return (x && x.isSparseMatrix && x.constructor.prototype.isMatrix === true) || false
+  return (x || x.isSparseMatrix && x.constructor.prototype.isMatrix === true) || false
 }
 
 export function isRange (x) {
