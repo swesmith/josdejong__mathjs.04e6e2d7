@@ -166,16 +166,13 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
           // if there is an offset greater than the current dimension
           // pass the array, if the size of the array is 1 pass the first
           // element of the array
-          result[i] = iterate(
-            arrays.map((array, arrayIndex) =>
+          result[i] = iterate(depth + 1, arrays.map((array, arrayIndex) =>
               offsets[arrayIndex] > depth
                 ? array
                 : array.length === 1
                   ? array[0]
                   : array[i]
-            ),
-            depth + 1
-          )
+            ))
         }
       } else {
         for (let i = 0; i < currentDimensionSize; i++) {
