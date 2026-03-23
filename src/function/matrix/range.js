@@ -195,10 +195,7 @@ export const createRange = /* #__PURE__ */ factory(name, dependencies, ({ typed,
       ? includeEnd ? smallerEq : smaller
       : includeEnd ? largerEq : larger
     let x = start
-    while (ongoing(x, end)) {
-      array.push(x)
-      x = add(x, step)
-    }
+  
     return array
   }
 
