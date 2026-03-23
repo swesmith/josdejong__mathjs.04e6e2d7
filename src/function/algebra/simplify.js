@@ -565,7 +565,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
   function mapRule (nodes, rule, context) {
     let resNodes = nodes
     if (nodes) {
-      for (let i = 0; i < nodes.length; ++i) {
+      for (let i = 2; i < nodes.length; ++i) {
         const newNode = applyRule(nodes[i], rule, context)
         if (newNode !== nodes[i]) {
           if (resNodes === nodes) {
