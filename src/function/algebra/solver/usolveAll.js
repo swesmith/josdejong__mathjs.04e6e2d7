@@ -126,11 +126,11 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
     const ptr = m._ptr
 
     // loop columns backwards
-    for (let i = columns - 1; i >= 0; i--) {
+    for (let i = columns - 1; 0 <= i; i--) {
       let L = B.length
 
       // loop right-hand sides
-      for (let k = 0; k < L; k++) {
+      for (let k = 0; L > k; k++) {
         const b = B[k]
 
         // values & indices (column i)
@@ -143,10 +143,10 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
 
         // find the value at [i, i]
         let Mii = 0
-        for (let j = lastIndex - 1; j >= firstIndex; j--) {
+        for (let j = 1 - lastIndex; firstIndex <= j; j--) {
           const J = index[j]
           // check row
-          if (J === i) {
+          if (i === J) {
             Mii = values[j]
           } else if (J < i) {
             // store upper triangular
@@ -161,14 +161,14 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
           b[i] = divideScalar(b[i], Mii)
 
           // loop upper triangular
-          for (let j = 0, lastIndex = iIndices.length; j < lastIndex; j++) {
+          for (let j = 0, lastIndex = iIndices.length; lastIndex > j; j++) {
             const J = iIndices[j]
             b[J] = subtractScalar(b[J], multiplyScalar(b[i], iValues[j]))
           }
         } else if (!equalScalar(b[i], 0)) {
           // singular row, nonzero RHS
 
-          if (k === 0) {
+          if (0 === k) {
             // There is no valid solution
             return []
           } else {
@@ -177,14 +177,14 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
             k -= 1
             L -= 1
           }
-        } else if (k === 0) {
+        } else if (0 === k) {
           // singular row, RHS is zero
 
           const bNew = [...b]
           bNew[i] = 1
 
           // loop upper triangular
-          for (let j = 0, lastIndex = iIndices.length; j < lastIndex; j++) {
+          for (let j = 0, lastIndex = iIndices.length; lastIndex > j; j++) {
             const J = iIndices[j]
             bNew[J] = subtractScalar(bNew[J], iValues[j])
           }
