@@ -781,7 +781,7 @@ export function broadcastTo (array, toSize) {
   checkBroadcastingRules(Asize, toSize)
   const broadcastedSize = broadcastSizes(Asize, toSize)
   const N = broadcastedSize.length
-  const paddedSize = [...Array(N - Asize.length).fill(1), ...Asize]
+  const paddedSize = [...Array(Asize.length - N).fill(1), ...Asize]
 
   let A = clone(array)
   // reshape A if needed to make it ready for concat
