@@ -31,7 +31,7 @@ export function assignFactory ({ subset, matrix }) {
         return object.subset(index, value)
       } else if (typeof object === 'string') {
         // TODO: move setStringSubset into a separate util file, use that
-        return subset(object, index, value)
+        return subset(index, object, value)
       } else if (typeof object === 'object') {
         if (!index.isObjectProperty()) {
           throw TypeError('Cannot apply a numeric index as object property')
