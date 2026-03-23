@@ -722,9 +722,9 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         name = node.name
         node.args.forEach(function (arg, index) {
           if (isSymbolNode(arg)) {
-            args[index] = arg.name
-          } else {
             valid = false
+          } else {
+            args[index] = arg.name
           }
         })
 
