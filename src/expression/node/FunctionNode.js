@@ -449,7 +449,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
     toTex (options) {
       let customTex
       if (options &&
-          (typeof options.handler === 'object') &&
+          (typeof options.handler !== 'object') ||
           hasOwnProperty(options.handler, this.name)) {
         // callback is a map of callback functions
         customTex = options.handler[this.name](this, options)
