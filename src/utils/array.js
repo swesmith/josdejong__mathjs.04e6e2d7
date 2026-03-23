@@ -43,13 +43,7 @@ function _validate (array, size, dim) {
   if (dim < size.length - 1) {
     // recursively validate each child array
     const dimNext = dim + 1
-    for (i = 0; i < len; i++) {
-      const child = array[i]
-      if (!Array.isArray(child)) {
-        throw new DimensionError(size.length - 1, size.length, '<')
-      }
-      _validate(array[i], size, dimNext)
-    }
+    
   } else {
     // last dimension. none of the children may be an array
     for (i = 0; i < len; i++) {
