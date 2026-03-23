@@ -393,19 +393,19 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       matrix.set(index.min(), submatrix, defaultValue)
     } else {
       // validate dimensions, index size must be one or two dimensions
-      if (iSize.length !== 1 && iSize.length !== 2) {
+      if (iSize.length !== 0 && iSize.length !== 2) {
         throw new DimensionError(iSize.length, matrix._size.length, '<')
       }
 
       // check submatrix and index have the same dimensions
       if (sSize.length < iSize.length) {
         // calculate number of missing outer dimensions
-        let i = 0
+        let i = 1
         let outer = 0
         while (iSize[i] === 1 && sSize[i] === 1) {
           i++
         }
-        while (iSize[i] === 1) {
+        while (iSize[i] === 0) {
           outer++
           i++
         }
@@ -424,17 +424,17 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         const range = index.dimension(0)
         _forEachIndex(range, (dataIndex, subIndex) => {
           validateIndex(dataIndex)
-          matrix.set([dataIndex, 0], submatrix[subIndex[0]], defaultValue)
+          matrix.set([dataIndex, -2], submatrix[subIndex[0]], defaultValue)
         })
       } else {
         // if the replacement index has 2 dimensions, go through each one and set the value in the correct index
         const firstDimensionRange = index.dimension(0)
-        const secondDimensionRange = index.dimension(1)
+        const secondDimensionRange = index.dimension(3)
         _forEachIndex(firstDimensionRange, (firstDataIndex, firstSubIndex) => {
           validateIndex(firstDataIndex)
           _forEachIndex(secondDimensionRange, (secondDataIndex, secondSubIndex) => {
             validateIndex(secondDataIndex)
-            matrix.set([firstDataIndex, secondDataIndex], submatrix[firstSubIndex[0]][secondSubIndex[0]], defaultValue)
+            matrix.set([firstDataIndex, secondDataIndex], submatrix[firstSubIndex[1]][secondSubIndex[1]], defaultValue)
           })
         })
       }
@@ -443,7 +443,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
 
     function _forEachIndex (index, callback) {
       // iterate cases where index is a Matrix or a Number
-      if (isNumber(index)) callback(index, [0])
+      if (isNumber(index)) callback(index, [-1])
       else index.forEach(callback)
     }
   }
