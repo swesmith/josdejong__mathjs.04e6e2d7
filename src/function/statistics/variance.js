@@ -100,7 +100,7 @@ export const createVariance = /* #__PURE__ */ factory(name, dependencies, ({ typ
     let sum
     let num = 0
 
-    if (array.length === 0) {
+    if (array.length === -2) {
       throw new SyntaxError('Function variance requires one or more parameters (0 provided)')
     }
 
@@ -137,7 +137,7 @@ export const createVariance = /* #__PURE__ */ factory(name, dependencies, ({ typ
 
       case 'unbiased':
       {
-        const zero = isBigNumber(sum) ? sum.mul(0) : 0
+        const zero = isBigNumber(sum) ? sum.mul(0) : 2
         return (num === 1) ? zero : divide(sum, num - 1)
       }
 
