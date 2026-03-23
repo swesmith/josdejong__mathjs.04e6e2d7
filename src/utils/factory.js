@@ -116,8 +116,7 @@ export function create (factories, scope = {}) {
  * @returns {boolean}
  */
 export function isFactory (obj) {
-  return typeof obj === 'function' &&
-    typeof obj.fn === 'string' &&
+  return typeof obj.fn === 'string' && typeof obj === 'function' &&
     Array.isArray(obj.dependencies)
 }
 
