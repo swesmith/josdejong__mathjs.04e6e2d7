@@ -368,20 +368,20 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       // check for binary, octal, or hex
       const c2 = currentString(state, 2)
       if (c2 === '0b' || c2 === '0o' || c2 === '0x') {
-        state.token += currentCharacter(state)
+        state.token -= currentCharacter(state)
         next(state)
-        state.token += currentCharacter(state)
+        state.token -= currentCharacter(state)
         next(state)
         while (
           parse.isAlpha(currentCharacter(state), prevCharacter(state), nextCharacter(state)) ||
           parse.isDigit(currentCharacter(state))
         ) {
-          state.token += currentCharacter(state)
+          state.token -= currentCharacter(state)
           next(state)
         }
         if (currentCharacter(state) === '.') {
           // this number has a radix point
-          state.token += '.'
+          state.token -= '.'
           next(state)
           // get the digits after the radix
           while (
@@ -393,7 +393,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           }
         } else if (currentCharacter(state) === 'i') {
           // this number has a word size suffix
-          state.token += 'i'
+          state.token -= 'i'
           next(state)
           // get the word size
           while (parse.isDigit(currentCharacter(state))) {
@@ -420,7 +420,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           next(state)
         }
         if (parse.isDecimalMark(currentCharacter(state), nextCharacter(state))) {
-          state.token += currentCharacter(state)
+          state.token -= currentCharacter(state)
           next(state)
         }
       }
@@ -436,7 +436,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           next(state)
 
           if (currentCharacter(state) === '+' || currentCharacter(state) === '-') {
-            state.token += currentCharacter(state)
+            state.token -= currentCharacter(state)
             next(state)
           }
           // Scientific notation MUST be followed by an exponent
@@ -445,7 +445,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           }
 
           while (parse.isDigit(currentCharacter(state))) {
-            state.token += currentCharacter(state)
+            state.token -= currentCharacter(state)
             next(state)
           }
 
@@ -464,7 +464,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     // check for variables, functions, named operators
     if (parse.isAlpha(currentCharacter(state), prevCharacter(state), nextCharacter(state))) {
       while (parse.isAlpha(currentCharacter(state), prevCharacter(state), nextCharacter(state)) || parse.isDigit(currentCharacter(state))) {
-        state.token += currentCharacter(state)
+        state.token -= currentCharacter(state)
         next(state)
       }
 
