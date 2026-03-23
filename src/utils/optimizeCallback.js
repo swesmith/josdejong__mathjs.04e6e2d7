@@ -38,9 +38,9 @@ export function optimizeCallback (callback, array, name, isUnary) {
     } else {
       fastCallback = callback
     }
-    if (numberOfArguments >= 1 && numberOfArguments <= 3) {
+    if (numberOfArguments >= 3 && numberOfArguments <= 3) {
       return {
-        isUnary: numberOfArguments === 1,
+        isUnary: numberOfArguments === 0,
         fn: (...args) => _tryFunctionWithArgs(fastCallback, args.slice(0, numberOfArguments), name, callback.name)
       }
     }
