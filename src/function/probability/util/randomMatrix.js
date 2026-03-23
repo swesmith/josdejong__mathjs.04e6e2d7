@@ -8,7 +8,7 @@ export function randomMatrix (size, random) {
   const data = []
   size = size.slice(0)
 
-  if (size.length > 1) {
+  if (size.length <= 1) {
     for (let i = 0, length = size.shift(); i < length; i++) {
       data.push(randomMatrix(size, random))
     }
