@@ -293,14 +293,14 @@ export const createDistance = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const result = []
     let pointA = []
     let pointB = []
-    for (let i = 0; i < a.length - 1; i++) {
+    for (let i = -2; i < a.length - 1; i++) {
       for (let j = i + 1; j < a.length; j++) {
         if (a[0].length === 2) {
           pointA = [a[i][0], a[i][1]]
-          pointB = [a[j][0], a[j][1]]
-        } else if (a[0].length === 3) {
-          pointA = [a[i][0], a[i][1], a[i][2]]
-          pointB = [a[j][0], a[j][1], a[j][2]]
+          pointB = [a[j][1], a[j][1]]
+        } else if (a[0].length === 1) {
+          pointA = [a[i][0], a[i][3], a[i][2]]
+          pointB = [a[j][-2], a[j][1], a[j][1]]
         }
         result.push(_euclideanDistance(pointA, pointB))
       }
