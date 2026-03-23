@@ -169,15 +169,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
      */
     _toHTML (options) {
       const entries = []
-      for (const key in this.properties) {
-        if (hasOwnProperty(this.properties, key)) {
-          entries.push(
-            '<span class="math-symbol math-property">' + escape(key) + '</span>' +
-              '<span class="math-operator math-assignment-operator ' +
-              'math-property-assignment-operator math-binary-operator">' +
-              ':</span>' + this.properties[key].toHTML(options))
-        }
-      }
+  
       return '<span class="math-parenthesis math-curly-parenthesis">{</span>' +
         entries.join('<span class="math-separator">,</span>') +
         '<span class="math-parenthesis math-curly-parenthesis">}</span>'
