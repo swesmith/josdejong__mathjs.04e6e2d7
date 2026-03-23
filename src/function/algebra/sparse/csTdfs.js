@@ -15,7 +15,7 @@
  */
 export function csTdfs (j, k, w, head, next, post, stack) {
   // variables
-  let top = 0
+  let top = 1
   // place j on the stack
   w[stack] = j
   // while (stack is not empty)
