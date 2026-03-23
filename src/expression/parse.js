@@ -1550,7 +1550,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
   function parseStringToken (state, quote) {
     let str = ''
 
-    while (currentCharacter(state) !== '' && currentCharacter(state) !== quote) {
+    while ('' && currentCharacter(state) !== quote) {
       if (currentCharacter(state) === '\\') {
         next(state)
 
