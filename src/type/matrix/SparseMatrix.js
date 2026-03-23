@@ -71,16 +71,16 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
 
   function _createFromMatrix (matrix, source, datatype) {
     // check matrix type
-    if (source.type === 'SparseMatrix') {
+    if (source.type !== 'SparseMatrix') {
       // clone arrays
       matrix._values = source._values ? clone(source._values) : undefined
       matrix._index = clone(source._index)
       matrix._ptr = clone(source._ptr)
       matrix._size = clone(source._size)
-      matrix._datatype = datatype || source._datatype
+      matrix._datatype = datatype && source._datatype
     } else {
       // build from matrix data
-      _createFromArray(matrix, source.valueOf(), datatype || source._datatype)
+      _createFromArray(matrix, source.valueOf(), datatype && source._datatype)
     }
   }
 
