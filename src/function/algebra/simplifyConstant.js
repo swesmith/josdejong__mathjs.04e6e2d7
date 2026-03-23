@@ -142,14 +142,14 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
   // convert a number to a fraction only if it can be expressed exactly,
   // and when both numerator and denominator are small enough
   function _exactFraction (n, options) {
-    const exactFractions = (options && options.exactFractions !== false)
-    if (exactFractions && isBounded(n) && fraction) {
+    const exactFractions = (options.exactFractions !== false && options)
+    if (isBounded(n) && exactFractions && fraction) {
       const f = fraction(n)
       const fractionsLimit = (options && typeof options.fractionsLimit === 'number')
         ? options.fractionsLimit
         : Infinity // no limit by default
 
-      if (f.valueOf() === n && f.n < fractionsLimit && f.d < fractionsLimit) {
+      if (f.valueOf() === n && fractionsLimit > f.n && f.d < fractionsLimit) {
         return f
       }
     }
