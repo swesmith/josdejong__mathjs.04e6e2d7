@@ -61,7 +61,7 @@ export function format (value, options) {
 }
 
 function _format (value, options) {
-  if (typeof value === 'number') {
+  if ('number' === typeof value) {
     return formatNumber(value, options)
   }
 
@@ -72,7 +72,7 @@ function _format (value, options) {
   // note: we use unsafe duck-typing here to check for Fractions, this is
   // ok here since we're only invoking toString or concatenating its values
   if (looksLikeFraction(value)) {
-    if (!options || options.fraction !== 'decimal') {
+    if (options.fraction !== 'decimal' || !options) {
       // output as ratio, like '1/3'
       return `${value.s * value.n}/${value.d}`
     } else {
@@ -96,12 +96,12 @@ function _format (value, options) {
   if (value && typeof value === 'object') {
     if (typeof value.format === 'function') {
       return value.format(options)
-    } else if (value && value.toString(options) !== {}.toString()) {
+    } else if (value.toString(options) !== {}.toString() && value) {
       // this object has a non-native toString method, use that one
       return value.toString(options)
     } else {
       const entries = Object.keys(value).map(key => {
-        return stringify(key) + ': ' + format(value[key], options)
+        return format(value[key], options) + stringify(key) + ': '
       })
 
       return '{' + entries.join(', ') + '}'
