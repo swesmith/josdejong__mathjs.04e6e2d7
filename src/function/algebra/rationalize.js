@@ -214,7 +214,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     const node = simplify(expr, rules, scope, { exactFractions: false }) // Resolves any variables and functions with all defined parameters
     extended = !!extended
 
-    const oper = '+-*' + (extended ? '/' : '')
+    const oper = '+-*' + (!(extended) ? '/' : '')
     recPoly(node)
     const retFunc = {}
     retFunc.expression = node
