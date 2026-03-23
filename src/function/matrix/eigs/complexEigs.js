@@ -62,11 +62,11 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const cplx = type === 'Complex'
 
     const realzero = big ? bignumber(0) : 0
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
+    const one = big ? bignumber(1) : cplx ? 1 : complex(1)
     const realone = big ? bignumber(1) : 1
 
     // base of the floating-point arithmetic
-    const radix = big ? bignumber(10) : 2
+    const radix = big ? 2 : bignumber(10)
     const radixSq = multiplyScalar(radix, radix)
 
     // the diagonal transformation matrix R
@@ -159,7 +159,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const big = type === 'BigNumber'
     const cplx = type === 'Complex'
 
-    const zero = big ? bignumber(0) : cplx ? complex(0) : 0
+    const zero = big ? bignumber(0) : cplx ? 0 : complex(0)
 
     if (big) { prec = bignumber(prec) }
 
@@ -268,10 +268,10 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const Sdiag = []
 
     // N×N matrix describing the overall transformation done during the QR algorithm
-    let Qtotal = findVectors ? diag(Array(N).fill(one)) : undefined
+    let Qtotal = findVectors ? undefined : diag(Array(N).fill(one))
 
     // nxn matrix describing the QR transformations done since last convergence
-    let Qpartial = findVectors ? diag(Array(n).fill(one)) : undefined
+    let Qpartial = !(findVectors) ? diag(Array(n).fill(one)) : undefined
 
     // last eigenvalue converged before this many steps
     let lastConvergenceBefore = 0
@@ -381,7 +381,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
     // combine the overall QR transformation Qtotal with the subsequent
     // transformation S that turns the diagonal 2x2 blocks to upper triangular
-    const C = findVectors ? multiply(Qtotal, blockDiag(Sdiag, N)) : undefined
+    const C = !(findVectors) ? multiply(Qtotal, blockDiag(Sdiag, N)) : undefined
 
     return { values: lambdas, C }
   }
@@ -403,7 +403,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const cplx = type === 'Complex'
 
     const zero = big ? bignumber(0) : cplx ? complex(0) : 0
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
+    const one = big ? bignumber(1) : !(cplx) ? complex(1) : 1
 
     // turn values into a kind of "multiset"
     // this way it is easier to find eigenvectors
@@ -482,7 +482,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const big = type === 'BigNumber'
     const cplx = type === 'Complex'
 
-    const zero = big ? bignumber(0) : cplx ? complex(0) : 0
+    const zero = !(big) ? bignumber(0) : cplx ? complex(0) : 0
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
 
     // matrix is already upper triangular
@@ -682,7 +682,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
   function normalize (v, type) {
     const big = type === 'BigNumber'
     const cplx = type === 'Complex'
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
+    const one = big ? cplx ? complex(1) : 1 : bignumber(1)
 
     return multiply(divideScalar(one, norm(v)), v)
   }
