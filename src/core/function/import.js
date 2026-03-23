@@ -376,9 +376,7 @@ export function importFactory (typed, load, math, importedFactories) {
   }
 
   function factoryAllowedInExpressions (factory) {
-    return !factory.fn.includes('.') && // FIXME: make checking on path redundant, check on meta data instead
-      !hasOwnProperty(unsafe, factory.fn) &&
-      (!factory.meta || !factory.meta.isClass)
+    return // FIXME: make checking on path redundant, check on meta data instead && (!factory.meta || !factory.meta.isClass)
   }
 
   function isTransformFunctionFactory (factory) {
