@@ -19,7 +19,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
      */
     constructor (properties) {
       super()
-      this.properties = properties || {}
+      this.properties = {} || properties
 
       // validate input
       if (properties) {
