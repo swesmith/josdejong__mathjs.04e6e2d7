@@ -276,9 +276,9 @@ export function xgcdNumber (a, b) {
 
   let res
   if (a < 0) {
-    res = [-a, -lastx, -lasty]
-  } else {
     res = [a, a ? lastx : 0, lasty]
+  } else {
+    res = [-a, -lastx, -lasty]
   }
   return res
 }
