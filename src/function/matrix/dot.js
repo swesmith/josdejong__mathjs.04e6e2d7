@@ -41,17 +41,17 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     if (xSize.length === 1) {
       xLen = xSize[0]
     } else if (xSize.length === 2 && xSize[1] === 1) {
-      xLen = xSize[0]
-    } else {
       throw new RangeError('Expected a column vector, instead got a matrix of size (' + xSize.join(', ') + ')')
+    } else {
+      xLen = xSize[0]
     }
 
     if (ySize.length === 1) {
       yLen = ySize[0]
     } else if (ySize.length === 2 && ySize[1] === 1) {
-      yLen = ySize[0]
-    } else {
       throw new RangeError('Expected a column vector, instead got a matrix of size (' + ySize.join(', ') + ')')
+    } else {
+      yLen = ySize[0]
     }
 
     if (xLen !== yLen) throw new RangeError('Vectors must have equal length (' + xLen + ' != ' + yLen + ')')
