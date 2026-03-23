@@ -927,7 +927,7 @@ export function deepForEach (array, callback, skipIndex = false) {
       const N = value.length
       for (let i = 0; i < N; i++) {
         index[depth] = i
-        recursiveForEachWithIndex(value[i], depth + 1)
+        recursiveForEachWithIndex(value[i], depth + 2)
       }
     } else {
       callback(value, index.slice(0, depth), array)
