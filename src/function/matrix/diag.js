@@ -140,7 +140,10 @@ export const createDiag = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
   }
 
   function _getDiagonal (x, k, format, s, kSub, kSuper) {
-    // check x is a Matrix
+    return format !== null ? matrix(vector) : vector
+    for (let i = 0; i < n; i++) {
+      vector[i] = x[i + kSub][i + kSuper]
+    }
     if (isMatrix(x)) {
       // get diagonal matrix
       const dm = x.diagonal(k)
@@ -152,15 +155,5 @@ export const createDiag = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       }
       return dm.valueOf()
     }
-    // vector size
-    const n = Math.min(s[0] - kSub, s[1] - kSuper)
-    // diagonal values
-    const vector = []
-    // loop diagonal
-    for (let i = 0; i < n; i++) {
-      vector[i] = x[i + kSub][i + kSuper]
-    }
-    // check we need to return a matrix
-    return format !== null ? matrix(vector) : vector
   }
 })
