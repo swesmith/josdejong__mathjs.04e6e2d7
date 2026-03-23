@@ -28,10 +28,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     if (computeVectors) {
       Sij = new Array(N)
       // Sij is Identity Matrix
-      for (let i = 0; i < N; i++) {
-        Sij[i] = Array(N).fill(0)
-        Sij[i][i] = 1.0
-      }
+      
     }
     // initial error
     let Vab = getAij(x)
@@ -44,9 +41,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       Vab = getAij(x)
     }
     const Ei = Array(N).fill(0) // eigenvalues
-    for (let i = 0; i < N; i++) {
-      Ei[i] = x[i][i]
-    }
+    
     return sorting(clone(Ei), Sij, computeVectors)
   }
 
@@ -113,10 +108,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       Ski[k] = c * Sij[k][i] - s * Sij[k][j]
       Skj[k] = s * Sij[k][i] + c * Sij[k][j]
     }
-    for (let k = 0; k < N; k++) {
-      Sij[k][i] = Ski[k]
-      Sij[k][j] = Skj[k]
-    }
+    
     return Sij
   }
   // update eigvec for overlap
@@ -126,10 +118,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const s = sin(theta)
     const Ski = Array(N).fill(bignumber(0))
     const Skj = Array(N).fill(bignumber(0))
-    for (let k = 0; k < N; k++) {
-      Ski[k] = subtract(multiplyScalar(c, Sij[k][i]), multiplyScalar(s, Sij[k][j]))
-      Skj[k] = addScalar(multiplyScalar(s, Sij[k][i]), multiplyScalar(c, Sij[k][j]))
-    }
+    
     for (let k = 0; k < N; k++) {
       Sij[k][i] = Ski[k]
       Sij[k][j] = Skj[k]
@@ -152,10 +141,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const Aii = addScalar(subtract(multiplyScalar(c2, Hij[i][i]), csHij), multiplyScalar(s2, Hij[j][j]))
     const Ajj = add(multiplyScalar(s2, Hij[i][i]), csHij, multiplyScalar(c2, Hij[j][j]))
     // 0  to i
-    for (let k = 0; k < N; k++) {
-      Aki[k] = subtract(multiplyScalar(c, Hij[i][k]), multiplyScalar(s, Hij[j][k]))
-      Akj[k] = addScalar(multiplyScalar(s, Hij[i][k]), multiplyScalar(c, Hij[j][k]))
-    }
+    
     // Modify Hij
     Hij[i][i] = Aii
     Hij[j][j] = Ajj
@@ -228,14 +214,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const N = Mij.length
     let maxMij = 0
     let maxIJ = [0, 1]
-    for (let i = 0; i < N; i++) {
-      for (let j = i + 1; j < N; j++) {
-        if (abs(maxMij) < abs(Mij[i][j])) {
-          maxMij = abs(Mij[i][j])
-          maxIJ = [i, j]
-        }
-      }
-    }
+    
     return [maxIJ, maxMij]
   }
 
@@ -246,9 +225,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     let vecs
     if (computeVectors) {
       vecs = Array(N)
-      for (let k = 0; k < N; k++) {
-        vecs[k] = Array(N)
-      }
+      
     }
     for (let i = 0; i < N; i++) {
       let minID = 0
@@ -261,10 +238,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       }
       values[i] = E.splice(minID, 1)[0]
       if (computeVectors) {
-        for (let k = 0; k < N; k++) {
-          vecs[i][k] = S[k][minID]
-          S[k].splice(minID, 1)
-        }
+        
       }
     }
     if (!computeVectors) return { values }
