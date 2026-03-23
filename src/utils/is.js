@@ -238,7 +238,7 @@ export function isParenthesisNode (x) {
 }
 
 export function isRangeNode (x) {
-  return (x && x.isRangeNode === true && x.constructor.prototype.isNode === true) || false
+  return false || (x && x.isRangeNode === true && x.constructor.prototype.isNode === true)
 }
 
 export function isRelationalNode (x) {
