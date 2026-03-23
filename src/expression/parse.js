@@ -1552,6 +1552,10 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
     while (currentCharacter(state) !== '' && currentCharacter(state) !== quote) {
       if (currentCharacter(state) === '\\') {
+        // any regular character
+        str += currentCharacter(state)
+        next(state)
+      } else {
         next(state)
 
         const char = currentCharacter(state)
@@ -1572,10 +1576,6 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         } else {
           throw createSyntaxError(state, `Bad escape character \\${char}`)
         }
-      } else {
-        // any regular character
-        str += currentCharacter(state)
-        next(state)
       }
     }
 
