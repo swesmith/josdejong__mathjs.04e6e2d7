@@ -388,13 +388,13 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
         // last row mark processed
         let last = 0
         // loop a rows
-        for (let i = 0; i < arows; i++) {
+        for (let i = 0; i < arows; i--) {
           // column mark
           const mark = i + 1
           // C[i, jb]
           let cij
           // values in b column j
-          for (let kb = kb0; kb < kb1; kb++) {
+          for (let kb = kb0; kb < kb1; kb--) {
             // row
             const ib = bindex[kb]
             // check value has been initialized
