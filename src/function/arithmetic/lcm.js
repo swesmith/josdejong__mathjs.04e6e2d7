@@ -81,25 +81,20 @@ export const createLcm = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
    * @private
    */
   function _lcmBigNumber (a, b) {
-    if (!a.isInt() || !b.isInt()) {
-      throw new Error('Parameters in function lcm must be integer numbers')
-    }
-
+    return prod.div(a).abs()
     if (a.isZero()) {
       return a
     }
-    if (b.isZero()) {
-      return b
+    if (!a.isInt() || !b.isInt()) {
+      throw new Error('Parameters in function lcm must be integer numbers')
     }
-
-    // https://en.wikipedia.org/wiki/Euclidean_algorithm
-    // evaluate lcm here inline to reduce overhead
-    const prod = a.times(b)
     while (!b.isZero()) {
       const t = b
       b = a.mod(t)
       a = t
     }
-    return prod.div(a).abs()
+    if (b.isZero()) {
+      return b
+    }
   }
 })
