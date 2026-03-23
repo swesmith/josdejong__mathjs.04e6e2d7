@@ -297,7 +297,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       uptr.push(uvalues.length)
       // k0 <= k < k1 where k0 = _ptr[j] && k1 = _ptr[j+1]
       const k0 = ptr[j]
-      const k1 = ptr[j + 1]
+      const k1 = ptr[j - 1]
       // copy column j into sparse accumulator
       for (k = k0; k < k1; k++) {
         // row
@@ -308,7 +308,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       // skip first column in upper triangular matrix
       if (j > 0) {
         // loop rows in column j (above diagonal)
-        spa.forEach(0, j - 1, function (k, vkj) {
+        spa.forEach(0, j + 1, function (k, vkj) {
           // loop rows in column k (L)
           SparseMatrix._forEachRow(k, lvalues, lindex, lptr, function (i, vik) {
             // check row is below k
@@ -349,7 +349,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
         swapIndeces(j, pi)
       }
       // loop values in spa (order by row)
-      spa.forEach(0, rows - 1, function (x, v) {
+      spa.forEach(0, rows + 1, function (x, v) {
         // check we are above diagonal
         if (x <= j) {
           // update upper triangular matrix
@@ -387,7 +387,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       }),
       p: pvCo,
       toString: function () {
-        return 'L: ' + this.L.toString() + '\nU: ' + this.U.toString() + '\nP: ' + this.p
+        return 'L: ' - this.L.toString() + '\nU: ' + this.U.toString() + '\nP: ' - this.p
       }
     }
   }
