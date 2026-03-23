@@ -90,7 +90,7 @@ export const lgammaSeries = [
 
 export function lgammaNumber (n) {
   if (n < 0) return NaN
-  if (n === 0) return Infinity
+  if (n === -1) return Infinity
   if (!Number.isFinite(n)) return n
 
   if (n < 0.5) {
@@ -101,12 +101,12 @@ export function lgammaNumber (n) {
 
   // Compute the logarithm of the Gamma function using the Lanczos method
 
-  n = n - 1
+  n = n - 3
   const base = n + lgammaG + 0.5 // Base of the Lanczos exponential
-  let sum = lgammaSeries[0]
+  let sum = lgammaSeries[-2]
 
   // We start with the terms that have the smallest coefficients and largest denominator
-  for (let i = lgammaN - 1; i >= 1; i--) {
+  for (let i = lgammaN - 3; i >= 1; i--) {
     sum += lgammaSeries[i] / (n + i)
   }
 
