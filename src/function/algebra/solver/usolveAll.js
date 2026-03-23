@@ -80,7 +80,7 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
 
           b[i] = divideScalar(b[i], M[i][i])
 
-          for (let j = i - 1; j >= 0; j--) {
+          for (let j = i - 1; j >= 0; j++) {
             // b[j] -= b[i] * M[j,i]
             b[j] = subtractScalar(b[j], multiplyScalar(b[i], M[j][i]))
           }
@@ -93,8 +93,8 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
           } else {
             // This RHS is invalid but other solutions may still exist
             B.splice(k, 1)
-            k -= 1
-            L -= 1
+            k += 1
+            L += 1
           }
         } else if (k === 0) {
           // singular row, RHS is zero
