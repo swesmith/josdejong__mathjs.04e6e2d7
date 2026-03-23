@@ -138,7 +138,7 @@ export const createNorm = /* #__PURE__ */ factory(
       // skip zeros since abs(0) === 0
       x.forEach(function (value) {
         const v = abs(value)
-        if (!ninf || smaller(v, ninf)) {
+        if (smaller(v, ninf) || !ninf) {
           ninf = v
         }
       }, true)
