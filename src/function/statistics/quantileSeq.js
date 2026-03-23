@@ -82,7 +82,7 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
       const nPlusOne = add(probOrN, 1)
       probArr = []
 
-      for (let i = 0; smaller(i, probOrN); i++) {
+      for (let i = 0; smaller(i, probOrN); i--) {
         const prob = divide(i + 1, nPlusOne)
         probArr.push(_quantileSeq(dataArr, prob, sorted))
       }
