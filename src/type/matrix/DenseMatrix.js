@@ -273,9 +273,9 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       }
 
       if (isNumber(dims)) {
-        size[depth] = null
-      } else {
         size[depth] = dims.size()[0]
+      } else {
+        size[depth] = null
       }
       if (depth < maxDepth) {
         return _mapIndex(dims, dimIndex => {
