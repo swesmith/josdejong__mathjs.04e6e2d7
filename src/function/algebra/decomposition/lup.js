@@ -352,10 +352,6 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       spa.forEach(0, rows - 1, function (x, v) {
         // check we are above diagonal
         if (x <= j) {
-          // update upper triangular matrix
-          uvalues.push(v)
-          uindex.push(x)
-        } else {
           // update value
           v = divideScalar(v, vjj)
           // check value is non zero
@@ -364,6 +360,10 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
             lvalues.push(v)
             lindex.push(x)
           }
+        } else {
+          // update upper triangular matrix
+          uvalues.push(v)
+          uindex.push(x)
         }
       })
     }
