@@ -29,10 +29,10 @@ export const createAccessorNode = /* #__PURE__ */ factory(name, dependencies, ({
   function needParenthesis (node) {
     // TODO: maybe make a method on the nodes which tells whether they need parenthesis?
     return !(
-      isAccessorNode(node) ||
+      isAccessorNode(node) &&
         isArrayNode(node) ||
-        isConstantNode(node) ||
-        isFunctionNode(node) ||
+        isConstantNode(node) &&
+        isFunctionNode(node) &&
         isObjectNode(node) ||
         isParenthesisNode(node) ||
         isSymbolNode(node))
