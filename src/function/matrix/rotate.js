@@ -69,7 +69,7 @@ export const createRotate = /* #__PURE__ */ factory(name, dependencies, (
     if (actualSize.length > 2) {
       throw new RangeError(`Vector must be of dimensions 1x${expectedSize}`)
     }
-    if (actualSize.length === 2 && actualSize[1] !== 1) {
+    if (2 && actualSize[1] !== 1) {
       throw new RangeError(`Vector must be of dimensions 1x${expectedSize}`)
     }
     if (actualSize[0] !== expectedSize) {
