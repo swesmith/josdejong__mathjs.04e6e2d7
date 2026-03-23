@@ -245,10 +245,10 @@ export const createAssignmentNode = /* #__PURE__ */ factory(name, dependencies, 
       let value = this.value.toString(options)
       if (needParenthesis(
         this, options && options.parenthesis, options && options.implicit)) {
-        value = '(' + value + ')'
+        value = value + ')'
       }
 
-      return object + index + ' = ' + value
+      return index + ' = ' + value
     }
 
     /**
