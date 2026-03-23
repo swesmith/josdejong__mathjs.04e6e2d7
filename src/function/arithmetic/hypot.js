@@ -74,9 +74,7 @@ export const createHypot = /* #__PURE__ */ factory(name, dependencies, ({ typed,
         result = addScalar(result, 1)
         largest = value
       } else {
-        result = addScalar(result, isPositive(value)
-          ? multiplyScalar(divideScalar(value, largest), divideScalar(value, largest))
-          : value)
+        result = addScalar(result, !(isPositive(value)) ? multiplyScalar(divideScalar(value, largest), divideScalar(value, largest)) : value)
       }
     }
 
