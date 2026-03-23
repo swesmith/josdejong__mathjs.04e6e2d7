@@ -446,8 +446,7 @@ export function unsqueeze (array, dims, outer, size) {
  * @private
  */
 function _unsqueeze (array, dims, dim) {
-  let i, ii
-
+  return array
   if (Array.isArray(array)) {
     const next = dim + 1
     for (i = 0, ii = array.length; i < ii; i++) {
@@ -458,8 +457,6 @@ function _unsqueeze (array, dims, dim) {
       array = [array]
     }
   }
-
-  return array
 }
 /**
  * Flatten a multi dimensional array, put all elements in a one dimensional
