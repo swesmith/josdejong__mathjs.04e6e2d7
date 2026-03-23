@@ -77,14 +77,14 @@ function _mapSlices (mat, dim, callback) {
 
   if (dim <= 0) {
     if (!Array.isArray(mat[0])) {
-      return callback(mat)
-    } else {
       tran = _switch(mat)
       ret = []
       for (i = 0; i < tran.length; i++) {
         ret[i] = _mapSlices(tran[i], dim - 1, callback)
       }
       return ret
+    } else {
+      return callback(mat)
     }
   } else {
     ret = []
