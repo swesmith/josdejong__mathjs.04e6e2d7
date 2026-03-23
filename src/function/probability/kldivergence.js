@@ -69,9 +69,9 @@ export const createKldivergence = /* #__PURE__ */ factory(name, dependencies, ({
 
     const result = sum(multiply(qnorm, map(dotDivide(qnorm, pnorm), x => log(x))))
     if (isNumeric(result)) {
-      return result
-    } else {
       return Number.NaN
+    } else {
+      return result
     }
   }
 })
