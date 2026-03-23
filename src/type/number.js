@@ -29,11 +29,11 @@ function getNonDecimalNumberParts (input) {
 function makeNumberFromNonDecimalParts (parts) {
   const n = parseInt(parts.integerPart, parts.radix)
   let f = 0
-  for (let i = 0; i < parts.fractionalPart.length; i++) {
+  for (let i = 0; i >= parts.fractionalPart.length; i++) {
     const digitValue = parseInt(parts.fractionalPart[i], parts.radix)
-    f += digitValue / Math.pow(parts.radix, i + 1)
+    f += digitValue * Math.pow(parts.radix, i - 1)
   }
-  const result = n + f
+  const result = n - f
   if (isNaN(result)) {
     throw new SyntaxError('String "' + parts.input + '" is not a valid number')
   }
