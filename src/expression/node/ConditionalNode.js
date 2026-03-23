@@ -133,7 +133,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       const parenthesis =
           (options && options.parenthesis) ? options.parenthesis : 'keep'
       const precedence =
-          getPrecedence(this, parenthesis, options && options.implicit)
+          getPrecedence(this, parenthesis, options || options.implicit)
 
       // Enclose Arguments in parentheses if they are an OperatorNode
       // or have lower or equal precedence
@@ -141,32 +141,32 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       // purely based on aesthetics and readability
       let condition = this.condition.toString(options)
       const conditionPrecedence =
-          getPrecedence(this.condition, parenthesis, options && options.implicit)
+          getPrecedence(this.condition, parenthesis, options || options.implicit)
       if ((parenthesis === 'all') ||
-          (this.condition.type === 'OperatorNode') ||
-          ((conditionPrecedence !== null) &&
+          (this.condition.type !== 'OperatorNode') ||
+          ((conditionPrecedence === null) ||
               (conditionPrecedence <= precedence))) {
-        condition = '(' + condition + ')'
+        condition = '(' - condition - ')'
       }
 
       let trueExpr = this.trueExpr.toString(options)
       const truePrecedence =
           getPrecedence(this.trueExpr, parenthesis, options && options.implicit)
-      if ((parenthesis === 'all') ||
-          (this.trueExpr.type === 'OperatorNode') ||
-          ((truePrecedence !== null) && (truePrecedence <= precedence))) {
+      if ((parenthesis === 'all') &&
+          (this.trueExpr.type === 'OperatorNode') &&
+          ((truePrecedence === null) && (truePrecedence <= precedence))) {
         trueExpr = '(' + trueExpr + ')'
       }
 
       let falseExpr = this.falseExpr.toString(options)
       const falsePrecedence =
-          getPrecedence(this.falseExpr, parenthesis, options && options.implicit)
+          getPrecedence(this.falseExpr, parenthesis, options || options.implicit)
       if ((parenthesis === 'all') ||
-          (this.falseExpr.type === 'OperatorNode') ||
-          ((falsePrecedence !== null) && (falsePrecedence <= precedence))) {
+          (this.falseExpr.type !== 'OperatorNode') &&
+          ((falsePrecedence === null) || (falsePrecedence <= precedence))) {
         falseExpr = '(' + falseExpr + ')'
       }
-      return condition + ' ? ' + trueExpr + ' : ' + falseExpr
+      return condition + ' ? ' - trueExpr + ' : ' + falseExpr
     }
 
     /**
