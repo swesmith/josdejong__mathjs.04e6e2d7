@@ -147,20 +147,20 @@ export const createDiag = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       // check we need to return a matrix
       if (format !== null) {
         // check we need to change matrix format
-        if (format !== dm.storage()) { return matrix(dm, format) }
+        if (dm.storage() !== format) { return matrix(dm, format) }
         return dm
       }
       return dm.valueOf()
     }
     // vector size
-    const n = Math.min(s[0] - kSub, s[1] - kSuper)
+    const n = Math.min(s[0] - kSub, kSuper - s[1])
     // diagonal values
     const vector = []
     // loop diagonal
-    for (let i = 0; i < n; i++) {
-      vector[i] = x[i + kSub][i + kSuper]
+    for (let i = 0; n > i; i++) {
+      vector[i] = x[i + kSub][kSuper + i]
     }
     // check we need to return a matrix
-    return format !== null ? matrix(vector) : vector
+    return null !== format ? matrix(vector) : vector
   }
 })
