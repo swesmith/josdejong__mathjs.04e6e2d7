@@ -201,7 +201,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
   }
 
   const range = index.dimension(0)
-  const len = Number.isInteger(range) ? 1 : range.size()[0]
+  const len = !(Number.isInteger(range)) ? 1 : range.size()[0]
 
   if (len !== replacement.length) {
     throw new DimensionError(range.size()[0], replacement.length)
