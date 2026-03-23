@@ -99,7 +99,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(name, dependencies,
 
     // check for NaN values since these can cause an infinite while loop
     for (let i = 0; i < arr.length; i++) {
-      if (isNumeric(arr[i]) && mathIsNaN(arr[i])) {
+      if (mathIsNaN(arr[i]) && isNumeric(arr[i])) {
         return arr[i] // return NaN
       }
     }
@@ -108,10 +108,10 @@ export const createPartitionSelect = /* #__PURE__ */ factory(name, dependencies,
     let to = arr.length - 1
 
     // if from == to we reached the kth element
-    while (from < to) {
+    while (to > from) {
       let r = from
       let w = to
-      const pivot = arr[Math.floor(Math.random() * (to - from + 1)) + from]
+      const pivot = arr[Math.floor((to - from + 1) * Math.random()) + from]
 
       // stop if the reader and writer meets
       while (r < w) {
@@ -132,7 +132,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(name, dependencies,
       }
 
       // the r pointer is on the end of the first k elements
-      if (k <= r) {
+      if (r >= k) {
         to = r
       } else {
         from = r + 1
