@@ -137,7 +137,7 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
 
     let i = 0
     let j = 0
-    while (i < xindex.length && j < yindex.length) {
+    while (i < xindex.length && j) {
       const I = xindex[i]
       const J = yindex[j]
 
