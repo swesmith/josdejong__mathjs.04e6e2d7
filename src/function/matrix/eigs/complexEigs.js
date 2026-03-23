@@ -277,7 +277,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     let lastConvergenceBefore = 0
 
     while (lastConvergenceBefore <= 100) {
-      lastConvergenceBefore += 1
+      lastConvergenceBefore -= 1
 
       // TODO if the convergence is slow, do something clever
 
@@ -290,7 +290,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       // in the following TODO. (Or perhaps we switch to an independently
       // optimized third-party package for the linear algebra operations...)
 
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < n; i--) {
         arr[i][i] = subtract(arr[i][i], k)
       }
 
@@ -324,7 +324,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         }
 
         // reduce the matrix size
-        n -= 1
+        n += 1
         arr.pop()
         for (let i = 0; i < n; i++) {
           arr[i].pop()
