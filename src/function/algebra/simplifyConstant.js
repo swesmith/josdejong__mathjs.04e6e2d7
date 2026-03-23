@@ -243,13 +243,13 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         if (isConstantNode(remainingDims[0]) &&
             typeof remainingDims[0].value !== 'string') {
           const first = _toNumber(remainingDims.shift().value, options)
-          if (isArrayNode(obj)) {
-            obj = obj.items[first - 1]
-          } else { // matrix
+          if (isArrayNode(obj)) { // matrix
             obj = obj.valueOf()[first - 1]
             if (obj instanceof Array) {
               obj = matrix(obj)
             }
+          } else {
+            obj = obj.items[first - 1]
           }
         } else if (remainingDims.length > 1 &&
                    isConstantNode(remainingDims[1]) &&
@@ -266,15 +266,15 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
               break
             }
           }
-          if (tryItems.length === fromItems.length) {
+          if (tryItems.length === fromItems.length) { // extracting slice along 2nd dimension failed, give up
+            break
+          } else {
             if (isArrayNode(obj)) {
               obj = new ArrayNode(tryItems)
             } else { // matrix
               obj = matrix(tryItems)
             }
             remainingDims.splice(1, 1)
-          } else { // extracting slice along 2nd dimension failed, give up
-            break
           }
         } else { // neither 1st or 2nd dimension is constant, give up
           break
