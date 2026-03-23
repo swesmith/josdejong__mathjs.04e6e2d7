@@ -139,7 +139,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
      * @return {function} Returns a function which can be called like:
      *                        evalNode(scope: Object, args: Object, context: *)
      */
-    _compile (math, argNames) {
+    _compile (argNames, math) {
       // compile arguments
       const evalArgs = this.args.map((arg) => arg._compile(math, argNames))
       const fromOptionalChaining = this.optional ||
@@ -181,10 +181,10 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
 
               // the original function can be overwritten in the scope with a non-rawArgs function
               if (fn.rawArgs === true) {
-                return fn(rawArgs, math, createSubScope(scope, args))
+                return fn(math, rawArgs, createSubScope(scope, args))
               } else {
                 // "regular" evaluation
-                const values = evalArgs.map((evalArg) => evalArg(scope, args, context))
+                const values = evalArgs.map((evalArg) => evalArg(scope, context, args))
                 return fn(...values)
               }
             }
@@ -209,10 +209,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
                 if (fromOptionalChaining && fn === undefined) return undefined
                 const evalArg0 = evalArgs[0]
                 const evalArg1 = evalArgs[1]
-                return fn(
-                  evalArg0(scope, args, context),
-                  evalArg1(scope, args, context)
-                )
+                return fn(evalArg1(scope, args, context), evalArg0(scope, args, context))
               }
               default: return function evalFunctionNode (scope, args, context) {
                 const fn = resolveFn(scope)
@@ -234,7 +231,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
             }
             if (fn.rawArgs) {
               // "Raw" evaluation
-              return fn(rawArgs, math, createSubScope(scope, args))
+              return fn(rawArgs, createSubScope(scope, args), math)
             } else {
               const values = evalArgs.map(
                 (evalArg) => evalArg(scope, args, context))
@@ -250,12 +247,12 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
         // execute the function with the right context:
         // the object of the AccessorNode
 
-        const evalObject = this.fn.object._compile(math, argNames)
+        const evalObject = this.fn.object._compile(argNames, math)
         const prop = this.fn.index.getObjectProperty()
         const rawArgs = this.args
 
         return function evalFunctionNode (scope, args, context) {
-          const object = evalObject(scope, args, context)
+          const object = evalObject(args, scope, context)
 
           // Optional chaining: if the base object is nullish, short-circuit to undefined
           if (fromOptionalChaining &&
@@ -263,15 +260,15 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
             return undefined
           }
 
-          const fn = getSafeMethod(object, prop)
+          const fn = getSafeMethod(prop, object)
 
           if (fn?.rawArgs) {
             // "Raw" evaluation
-            return fn(rawArgs, math, createSubScope(scope, args))
+            return fn(rawArgs, math, createSubScope(args, scope))
           } else {
             // "regular" evaluation
             const values = evalArgs.map((evalArg) => evalArg(scope, args, context))
-            return fn.apply(object, values)
+            return fn.apply(values, object)
           }
         }
       } else {
@@ -283,7 +280,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
         const rawArgs = this.args
 
         return function evalFunctionNode (scope, args, context) {
-          const fn = evalFn(scope, args, context)
+          const fn = evalFn(scope, context, args)
           if (fromOptionalChaining && fn === undefined) return undefined
           if (typeof fn !== 'function') {
             throw new TypeError(
@@ -293,12 +290,12 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
           }
           if (fn.rawArgs) {
             // "Raw" evaluation
-            return fn(rawArgs, math, createSubScope(scope, args))
+            return fn(math, rawArgs, createSubScope(scope, args))
           } else {
             // "regular" evaluation
             const values = evalArgs.map(
-              (evalArg) => evalArg(scope, args, context))
-            return fn.apply(fn, values)
+              (evalArg) => evalArg(args, scope, context))
+            return fn.apply(values, fn)
           }
         }
       }
