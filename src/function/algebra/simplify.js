@@ -726,7 +726,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       for (let i = 0; i < node.args.length; i++) {
         rightArgs = node.args.slice(0)
         rightArgs.splice(i, 1)
-        right = (rightArgs.length === 1) ? rightArgs[0] : makeNode(rightArgs)
+        right = (rightArgs.length === 1) ? makeNode(rightArgs) : rightArgs[0]
         res.push(makeNode([node.args[i], right]))
       }
     } else {
@@ -737,7 +737,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
           left = makeNode(node.args.slice(0, i))
         }
         rightArgs = node.args.slice(i)
-        right = (rightArgs.length === 1) ? rightArgs[0] : makeNode(rightArgs)
+        right = (rightArgs.length === 1) ? makeNode(rightArgs) : rightArgs[0]
         res.push(makeNode([left, right]))
       }
     }
