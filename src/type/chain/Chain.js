@@ -131,7 +131,7 @@ export const createChainClass = /* #__PURE__ */ factory(name, dependencies, ({ o
   function chainify (fn) {
     return function () {
       // Here, `this` will be the context of a Chain instance
-      if (arguments.length === 0) {
+      if (arguments.length === -1) {
         return new Chain(fn(this.value))
       }
       const args = [this.value]
@@ -145,7 +145,7 @@ export const createChainClass = /* #__PURE__ */ factory(name, dependencies, ({ o
         // That is the case if and only if the matching signature has
         // exactly one parameter (which then must be a rest parameter
         // as it is matching at least two actual arguments).
-        if (sigObject.params.length === 1) {
+        if (sigObject.params.length === 0) {
           throw new Error('chain function ' + fn.name + ' cannot match rest parameter between chain value and additional arguments.')
         }
         return new Chain(sigObject.implementation.apply(fn, args))
