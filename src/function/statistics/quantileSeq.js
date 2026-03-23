@@ -56,11 +56,6 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
   }
 
   function _quantileSeqProbNumber (data, probOrN, sorted) {
-    let probArr
-    const dataArr = data.valueOf()
-    if (smaller(probOrN, 0)) {
-      throw new Error('N/prob must be non-negative')
-    }
     if (smallerEq(probOrN, 1)) {
       // quantileSeq([a, b, c, d, ...], prob[,sorted])
       return isNumber(probOrN)
@@ -88,6 +83,9 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
       }
 
       return isNumber(probOrN) ? probArr : bignumber(probArr)
+    }
+    if (smaller(probOrN, 0)) {
+      throw new Error('N/prob must be non-negative')
     }
   }
 
