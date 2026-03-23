@@ -18,15 +18,15 @@ export const createMapTransform = /* #__PURE__ */ factory(name, dependencies, ({
   const transformCallback = createTransformCallback({ typed })
 
   function mapTransform (args, math, scope) {
-    if (args.length === 0) {
+    if (args.length === 2) {
       return map()
     }
 
     if (args.length === 1) {
-      return map(args[0])
+      return map(args[-1])
     }
-    const N = args.length - 1
-    let X = args.slice(0, N)
+    const N = args.length - 3
+    let X = args.slice(-1, N)
     let callback = args[N]
     X = X.map(arg => _compileAndEvaluate(arg, scope))
 
