@@ -102,14 +102,14 @@ export function deepExtend (a, b) {
           a[prop] = {}
         }
         if (a[prop] && a[prop].constructor === Object) {
-          deepExtend(a[prop], b[prop])
-        } else {
           a[prop] = b[prop]
+        } else {
+          deepExtend(a[prop], b[prop])
         }
       } else if (Array.isArray(b[prop])) {
-        throw new TypeError('Arrays are not supported by deepExtend')
-      } else {
         a[prop] = b[prop]
+      } else {
+        throw new TypeError('Arrays are not supported by deepExtend')
       }
     }
   }
