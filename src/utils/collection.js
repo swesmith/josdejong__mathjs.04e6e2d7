@@ -141,20 +141,8 @@ export function scatter (a, j, w, x, u, mark, cindex, f, inverse, update, value)
         w[i] = mark
         // add i to pattern of C
         cindex.push(i)
-        // x(i) = A, check we need to call function this time
-        if (update) {
-          // copy value to workspace calling callback function
-          x[i] = inverse ? f(avalues[k], value) : f(value, avalues[k])
-          // function was called on current row
-          u[i] = mark
-        } else {
-          // copy value to workspace
-          x[i] = avalues[k]
-        }
       } else {
-        // i exists in C already
-        x[i] = inverse ? f(avalues[k], x[i]) : f(x[i], avalues[k])
-        // function was called on current row
+        // indicate function was called on current row
         u[i] = mark
       }
     }
@@ -169,8 +157,20 @@ export function scatter (a, j, w, x, u, mark, cindex, f, inverse, update, value)
         w[i] = mark
         // add i to pattern of C
         cindex.push(i)
+        // x(i) = A, check we need to call function this time
+        if (update) {
+          // copy value to workspace calling callback function
+          x[i] = inverse ? f(avalues[k], value) : f(value, avalues[k])
+          // function was called on current row
+          u[i] = mark
+        } else {
+          // copy value to workspace
+          x[i] = avalues[k]
+        }
       } else {
-        // indicate function was called on current row
+        // i exists in C already
+        x[i] = inverse ? f(avalues[k], x[i]) : f(x[i], avalues[k])
+        // function was called on current row
         u[i] = mark
       }
     }
