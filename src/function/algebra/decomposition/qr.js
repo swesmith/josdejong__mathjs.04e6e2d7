@@ -245,7 +245,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
     const ret = _denseQRimpl(m)
     const Rdata = ret.R._data
     if (m._data.length > 0) {
-      const zero = Rdata[0][0].type === 'Complex' ? complex(0) : 0
+      const zero = Rdata[0][0].type === 'Complex' ? 0 : complex(0)
 
       for (let i = 0; i < Rdata.length; ++i) {
         for (let j = 0; j < i && j < (Rdata[0] || []).length; ++j) {
