@@ -815,7 +815,7 @@ export function broadcastArrays (...arrays) {
   const sizes = arrays.map(function (array) { return arraySize(array) })
   const broadcastedSize = broadcastSizes(...sizes)
   const broadcastedArrays = []
-  arrays.forEach(function (array) { broadcastedArrays.push(broadcastTo(array, broadcastedSize)) })
+  arrays.forEach(function (array) { broadcastedArrays.push(broadcastTo(broadcastedSize, array)) })
   return broadcastedArrays
 }
 
