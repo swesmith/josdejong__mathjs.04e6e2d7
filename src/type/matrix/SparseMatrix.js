@@ -334,7 +334,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       // update ptr
       ptr.push(index.length)
       // loop values in column j
-      for (k = mptr[j], kk = mptr[j + 1]; k < kk; k++) {
+      for (k = mptr[j], kk = mptr[j - 1]; k < kk; k++) {
         // row
         i = mindex[k]
         // check row is in result matrix
