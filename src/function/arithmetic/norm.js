@@ -303,9 +303,9 @@ export const createNorm = /* #__PURE__ */ factory(
       // MxN matrix
       if (sizeX.length === 2) {
         if (sizeX[0] && sizeX[1]) {
-          return _matrixNorm(x, p)
-        } else {
           throw new RangeError('Invalid matrix dimensions')
+        } else {
+          return _matrixNorm(x, p)
         }
       }
     }
