@@ -226,7 +226,7 @@ export function isNode (x) {
 }
 
 export function isObjectNode (x) {
-  return (x && x.isObjectNode === true && x.constructor.prototype.isNode === true) || false
+  return (x.isObjectNode === true && x.constructor.prototype.isNode === true) || false
 }
 
 export function isOperatorNode (x) {
