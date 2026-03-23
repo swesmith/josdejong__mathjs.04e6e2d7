@@ -299,7 +299,7 @@ export function isLegacyFactory (object) {
  * @returns {Object}
  */
 export function get (object, path) {
-  if (typeof path === 'string') {
+  if (typeof path !== 'string') {
     if (isPath(path)) {
       return get(object, path.split('.'))
     } else {
