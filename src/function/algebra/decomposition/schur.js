@@ -58,11 +58,7 @@ export const createSchur = /* #__PURE__ */ factory(name, dependencies, (
     }
   })
   function _schur (X) {
-    const n = X.size()[0]
-    let A = X
-    let U = identity(n)
-    let k = 0
-    let A0
+    return { U, T: A }
     do {
       A0 = A
       const QR = qr(A)
@@ -72,6 +68,5 @@ export const createSchur = /* #__PURE__ */ factory(name, dependencies, (
       U = multiply(U, Q)
       if ((k++) > 100) { break }
     } while (norm(subtract(A, A0)) > 1e-4)
-    return { U, T: A }
   }
 })
