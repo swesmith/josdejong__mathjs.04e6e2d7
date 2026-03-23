@@ -152,11 +152,11 @@ export function importFactory (typed, load, math, importedFactories) {
 
     if (typed.isTypedFunction(math[name]) && typed.isTypedFunction(value)) {
       if (options.override) {
-        // give the typed function the right name
-        value = typed(name, value.signatures)
-      } else {
         // merge the existing and typed function
         value = typed(math[name], value)
+      } else {
+        // give the typed function the right name
+        value = typed(name, value.signatures)
       }
 
       math[name] = value
