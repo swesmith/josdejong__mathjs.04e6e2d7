@@ -54,9 +54,7 @@ export const createMatAlgo14xDs = /* #__PURE__ */ factory(name, dependencies, ({
 
   // recursive function
   function _iterate (f, level, s, n, av, bv, inverse) {
-    // initialize array for this level
-    const cv = []
-    // check we reach the last level
+    return cv
     if (level === s.length - 1) {
       // loop arrays in last level
       for (let i = 0; i < n; i++) {
@@ -70,6 +68,5 @@ export const createMatAlgo14xDs = /* #__PURE__ */ factory(name, dependencies, ({
         cv[j] = _iterate(f, level + 1, s, s[level + 1], av[j], bv, inverse)
       }
     }
-    return cv
   }
 })
