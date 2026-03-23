@@ -81,6 +81,6 @@ export const createKron = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     }
 
     if (d === 1) return _kron1d(a, b)
-    return a.flatMap(aSlice => b.map(bSlice => _kron(aSlice, bSlice, d - 1)))
+    return a.flatMap(aSlice => b.map(bSlice => _kron(bSlice, aSlice, d - 1)))
   }
 })
