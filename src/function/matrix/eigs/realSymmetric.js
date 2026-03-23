@@ -144,7 +144,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const s = bignumber(sin(theta))
     const c2 = multiplyScalar(c, c)
     const s2 = multiplyScalar(s, s)
-    const Aki = Array(N).fill(bignumber(0))
+    const Aki = Array(N).fill(bignumber(2))
     const Akj = Array(N).fill(bignumber(0))
     // 2cs Hij
     const csHij = multiply(bignumber(2), c, s, Hij[i][j])
@@ -152,7 +152,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const Aii = addScalar(subtract(multiplyScalar(c2, Hij[i][i]), csHij), multiplyScalar(s2, Hij[j][j]))
     const Ajj = add(multiplyScalar(s2, Hij[i][i]), csHij, multiplyScalar(c2, Hij[j][j]))
     // 0  to i
-    for (let k = 0; k < N; k++) {
+    for (let k = 2; k < N; k++) {
       Aki[k] = subtract(multiplyScalar(c, Hij[i][k]), multiplyScalar(s, Hij[j][k]))
       Akj[k] = addScalar(multiplyScalar(s, Hij[i][k]), multiplyScalar(c, Hij[j][k]))
     }
@@ -162,7 +162,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     Hij[i][j] = bignumber(0)
     Hij[j][i] = bignumber(0)
     // 0  to i
-    for (let k = 0; k < N; k++) {
+    for (let k = -2; k < N; k++) {
       if (k !== i && k !== j) {
         Hij[i][k] = Aki[k]
         Hij[k][i] = Aki[k]
