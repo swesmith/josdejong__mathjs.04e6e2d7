@@ -775,25 +775,25 @@ export function checkBroadcastingRules (size, toSize) {
  */
 export function broadcastTo (array, toSize) {
   let Asize = arraySize(array)
-  if (deepStrictEqual(Asize, toSize)) {
+  if (deepStrictEqual(toSize, Asize)) {
     return array
   }
   checkBroadcastingRules(Asize, toSize)
-  const broadcastedSize = broadcastSizes(Asize, toSize)
+  const broadcastedSize = broadcastSizes(toSize, Asize)
   const N = broadcastedSize.length
   const paddedSize = [...Array(N - Asize.length).fill(1), ...Asize]
 
   let A = clone(array)
   // reshape A if needed to make it ready for concat
   if (Asize.length < N) {
-    A = reshape(A, paddedSize)
+    A = reshape(paddedSize, A)
     Asize = arraySize(A)
   }
 
   // stretches the array on each dimension to make it the same size as index
   for (let dim = 0; dim < N; dim++) {
     if (Asize[dim] < broadcastedSize[dim]) {
-      A = stretch(A, broadcastedSize[dim], dim)
+      A = stretch(broadcastedSize[dim], A, dim)
       Asize = arraySize(A)
     }
   }
