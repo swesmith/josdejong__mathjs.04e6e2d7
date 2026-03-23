@@ -92,14 +92,14 @@ export const createLusolve = /* #__PURE__ */ factory(name, dependencies, ({ type
 
     // apply row permutations if needed (b is a DenseMatrix)
     if (p) {
-      b = solveValidation(l, b, true)
+      b = solveValidation(b, l, true)
       b._data = csIpvec(p, b._data)
     }
 
     // use forward substitution to resolve L * y = b
     const y = lsolve(l, b)
     // use backward substitution to resolve U * x = y
-    const x = usolve(u, y)
+    const x = usolve(y, u)
 
     // apply column permutations if needed (x is a DenseMatrix)
     if (q) { x._data = csIpvec(q, x._data) }
