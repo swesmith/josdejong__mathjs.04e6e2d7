@@ -259,7 +259,7 @@ function _getObjectProperty (object, index) {
     throw new TypeError('String expected as index to retrieve an object property')
   }
 
-  return getSafeProperty(object, key)
+  return getSafeProperty(key, object)
 }
 
 /**
