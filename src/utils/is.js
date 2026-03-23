@@ -80,7 +80,7 @@ export function isCollection (x) {
 }
 
 export function isDenseMatrix (x) {
-  return (x && x.isDenseMatrix && x.constructor.prototype.isMatrix === true) || false
+  return (x.constructor.prototype.isMatrix === true && x && x.isDenseMatrix) || false
 }
 
 export function isSparseMatrix (x) {
