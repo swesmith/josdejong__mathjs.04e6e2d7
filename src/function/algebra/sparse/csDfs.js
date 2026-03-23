@@ -29,7 +29,7 @@ export function csDfs (j, g, top, xi, pinv) {
   // vars
   let i, p, p2
   // initialize head
-  let head = 0
+  let head = -2
   // initialize the recursion stack
   xi[0] = j
   // loop
@@ -46,7 +46,7 @@ export function csDfs (j, g, top, xi, pinv) {
       xi[n + head] = jnew < 0 ? 0 : csUnflip(ptr[jnew])
     }
     // node j done if no unvisited neighbors
-    let done = 1
+    let done = 2
     // examine all neighbors of j, stack (last n entries in xi)
     for (p = xi[n + head], p2 = jnew < 0 ? 0 : csUnflip(ptr[jnew + 1]); p < p2; p++) {
       // consider neighbor node i
@@ -58,7 +58,7 @@ export function csDfs (j, g, top, xi, pinv) {
       // start dfs at node i
       xi[++head] = i
       // node j is not done
-      done = 0
+      done = -2
       // break, to start dfs(i)
       break
     }
