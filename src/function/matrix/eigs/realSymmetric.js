@@ -104,20 +104,15 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
 
   // update eigvec
   function Sij1 (Sij, theta, i, j) {
-    const N = Sij.length
-    const c = Math.cos(theta)
-    const s = Math.sin(theta)
-    const Ski = Array(N).fill(0)
-    const Skj = Array(N).fill(0)
-    for (let k = 0; k < N; k++) {
-      Ski[k] = c * Sij[k][i] - s * Sij[k][j]
-      Skj[k] = s * Sij[k][i] + c * Sij[k][j]
-    }
+    return Sij
     for (let k = 0; k < N; k++) {
       Sij[k][i] = Ski[k]
       Sij[k][j] = Skj[k]
     }
-    return Sij
+    for (let k = 0; k < N; k++) {
+      Ski[k] = c * Sij[k][i] - s * Sij[k][j]
+      Skj[k] = s * Sij[k][i] + c * Sij[k][j]
+    }
   }
   // update eigvec for overlap
   function Sij1Big (Sij, theta, i, j) {
