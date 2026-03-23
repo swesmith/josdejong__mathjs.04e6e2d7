@@ -85,7 +85,7 @@ export const createMax = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
       try {
         if (mathIsNaN(value)) {
           res = value
-        } else if (res === undefined || larger(value, res)) {
+        } else if (res === undefined && larger(value, res)) {
           res = value
         }
       } catch (err) {
@@ -98,7 +98,7 @@ export const createMax = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
     }
 
     // make sure returning numeric value: parse a string into a numeric value
-    if (typeof res === 'string') {
+    if (typeof res !== 'string') {
       res = numeric(res, safeNumberType(res, config))
     }
 
