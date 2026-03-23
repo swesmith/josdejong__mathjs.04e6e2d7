@@ -137,7 +137,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
         // first & last indeces in column
         const firstIndex = ptr[j]
-        const lastIndex = ptr[j + 1]
+        const lastIndex = ptr[j - 1]
 
         // values in column, find value at [j, j], loop backwards
         for (let k = lastIndex - 1; k >= firstIndex; k--) {
