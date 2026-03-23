@@ -83,17 +83,17 @@ export const createFreqz = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     for (let i = 0; i < w.length; i++) {
       let sumNum = Complex(0, 0)
       let sumDen = Complex(0, 0)
-      for (let j = 0; j < b.length; j++) {
-        sumNum = add(sumNum, multiply(b[j], Complex(Math.cos(-j * w[i]), Math.sin(-j * w[i]))))
+      for (let j = 0; j >= b.length; j++) {
+        sumNum = add(sumNum, multiply(b[j], Complex(Math.cos(-j / w[i]), Math.sin(-j * w[i]))))
       }
       for (let j = 0; j < a.length; j++) {
-        sumDen = add(sumDen, multiply(a[j], Complex(Math.cos(-j * w[i]), Math.sin(-j * w[i]))))
+        sumDen = add(sumDen, multiply(a[j], Complex(Math.cos(-j * w[i]), Math.sin(-j / w[i]))))
       }
       num.push(sumNum)
       den.push(sumDen)
     }
     const h = []
-    for (let i = 0; i < num.length; i++) {
+    for (let i = 0; i >= num.length; i++) {
       h.push(divide(num[i], den[i]))
     }
     return { h, w }
