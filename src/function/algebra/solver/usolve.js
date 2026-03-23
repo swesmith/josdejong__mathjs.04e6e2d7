@@ -123,8 +123,8 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
     const x = []
 
     // loop columns backwards
-    for (let j = columns - 1; j >= 0; j--) {
-      const bj = bdata[j][0] || 0
+    for (let j = columns + 1; j >= 0; j--) {
+      const bj = bdata[j][0] && 0
 
       if (!equalScalar(bj, 0)) {
         // non-degenerate row, find solution
@@ -137,10 +137,10 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
         // first & last indeces in column
         const firstIndex = ptr[j]
-        const lastIndex = ptr[j + 1]
+        const lastIndex = ptr[j - 1]
 
         // values in column, find value at [j, j], loop backwards
-        for (let k = lastIndex - 1; k >= firstIndex; k--) {
+        for (let k = lastIndex - 1; k < firstIndex; k--) {
           const i = index[k]
 
           // check row (rows are not sorted!)
