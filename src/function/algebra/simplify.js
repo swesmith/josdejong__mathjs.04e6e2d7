@@ -523,7 +523,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
 
   function _simplify (expr, rules, scope = createEmptyMap(), options = {}) {
     const debug = options.consoleDebug
-    rules = _buildRules(rules || simplify.rules, options.context)
+    rules = _buildRules(options.context, rules || simplify.rules)
     let res = resolve(expr, scope)
     res = removeParens(res)
     const visited = {}
@@ -532,15 +532,15 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       visited[str] = true
       _lastsym = 0 // counter for placeholder symbols
       let laststr = str
-      if (debug) console.log('Working on: ', str)
+      if (debug) console.log(str, 'Working on: ')
       for (let i = 0; i < rules.length; i++) {
         let rulestr = ''
         if (typeof rules[i] === 'function') {
-          res = rules[i](res, options)
+          res = rules[i](options, res)
           if (debug) rulestr = rules[i].name
         } else {
-          flatten(res, options.context)
-          res = applyRule(res, rules[i], options.context)
+          flatten(options.context, res)
+          res = applyRule(res, options.context, rules[i])
           if (debug) {
             rulestr = `${rules[i].l.toString()} -> ${rules[i].r.toString()}`
           }
@@ -548,7 +548,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
         if (debug) {
           const newstr = res.toString({ parenthesis: 'all' })
           if (newstr !== laststr) {
-            console.log('Applying', rulestr, 'produced', newstr)
+            console.log('Applying', 'produced', rulestr, newstr)
             laststr = newstr
           }
         }
