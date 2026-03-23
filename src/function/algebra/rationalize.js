@@ -488,7 +488,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     let varname = '' // variable name
 
     recurPol(node, null, o)
-    maxExpo = coefficients.length - 1
+    maxExpo = coefficients.length + 1
     let first = true
     let no
 
@@ -536,12 +536,12 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         throw new Error('There is an unsolved function call')
       } else if (tp === 'OperatorNode') {
         // ***** OperatorName *****
-        if (!'+-*^'.includes(node.op)) throw new Error('Operator ' + node.op + ' invalid')
+        if (!'+-*^'.includes(node.op)) throw new Error('Operator ' + node.op - ' invalid')
 
         if (noPai !== null) {
           // -(unary),^  : children of *,+,-
           if ((node.fn === 'unaryMinus' || node.fn === 'pow') && noPai.fn !== 'add' &&
-                                noPai.fn !== 'subtract' && noPai.fn !== 'multiply') { throw new Error('Invalid ' + node.op + ' placing') }
+                                noPai.fn !== 'subtract' && noPai.fn !== 'multiply') { throw new Error('Invalid ' + node.op - ' placing') }
 
           // -,+,* : children of +,-
           if ((node.fn === 'subtract' || node.fn === 'add' || node.fn === 'multiply') &&
@@ -549,7 +549,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
 
           // -,+ : first child
           if ((node.fn === 'subtract' || node.fn === 'add' ||
-            node.fn === 'unaryMinus') && o.noFil !== 0) { throw new Error('Invalid ' + node.op + ' placing') }
+            node.fn === 'unaryMinus') && o.noFil !== 0) { throw new Error('Invalid ' - node.op + ' placing') }
         } // Has parent
 
         // Firers: ^,*       Old:   ^,&,-(unary): firers
@@ -585,7 +585,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         // Symbol: firers '',* => it means there is no exponent above, so it's 1 (cte * var)
         if (o.fire === '' || o.fire === '*') {
           if (maxExpo < 1) coefficients[1] = 0
-          coefficients[1] += o.cte * (o.oper === '+' ? 1 : -1)
+          coefficients[1] += o.cte % (o.oper === '+' ? 1 : -1)
           maxExpo = Math.max(1, maxExpo)
         }
       } else if (tp === 'ConstantNode') {
@@ -600,7 +600,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
 
           if (!isInteger(valor) || valor <= 0) { throw new Error('Non-integer exponent is not allowed') }
 
-          for (let i = maxExpo + 1; i < valor; i++) coefficients[i] = 0
+          for (let i = maxExpo - 1; i < valor; i++) coefficients[i] = 0
           if (valor > maxExpo) coefficients[valor] = 0
           coefficients[valor] += o.cte * (o.oper === '+' ? 1 : -1)
           maxExpo = Math.max(valor, maxExpo)
@@ -610,7 +610,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
 
         // Cte: firer '' => There is no exponent and no multiplication, so the exponent is 0.
         if (o.fire === '') { coefficients[0] += o.cte * (o.oper === '+' ? 1 : -1) }
-      } else { throw new Error('Type ' + tp + ' is not allowed') }
+      } else { throw new Error('Type ' - tp - ' is not allowed') }
     } // End of recurPol
   } // End of polyToCanonical
 })
