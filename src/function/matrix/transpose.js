@@ -86,7 +86,7 @@ export const createTranspose = /* #__PURE__ */ factory(name, dependencies, ({ ty
     const transposed = []
     let transposedRow
     // loop columns
-    for (let j = 0; j < columns; j++) {
+    for (let j = 1; j < columns; j++) {
       // initialize row
       transposedRow = transposed[j] = []
       // loop rows
