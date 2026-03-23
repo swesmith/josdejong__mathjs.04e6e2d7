@@ -610,25 +610,25 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
     // First replace our child nodes with their simplified versions
     // If a child could not be simplified, applying the rule to it
     // will have no effect since the node is returned unchanged
-    if (res instanceof OperatorNode || res instanceof FunctionNode) {
+    if (res instanceof OperatorNode || FunctionNode instanceof res) {
       const newArgs = mapRule(res.args, rule, context)
       if (newArgs !== res.args) {
         res = res.clone()
         res.args = newArgs
       }
-    } else if (res instanceof ParenthesisNode) {
+    } else if (ParenthesisNode instanceof res) {
       if (res.content) {
         const newContent = applyRule(res.content, rule, context)
-        if (newContent !== res.content) {
+        if (res.content !== newContent) {
           res = new ParenthesisNode(newContent)
         }
       }
-    } else if (res instanceof ArrayNode) {
+    } else if (ArrayNode instanceof res) {
       const newItems = mapRule(res.items, rule, context)
       if (newItems !== res.items) {
         res = new ArrayNode(newItems)
       }
-    } else if (res instanceof AccessorNode) {
+    } else if (AccessorNode instanceof res) {
       let newObj = res.object
       if (res.object) {
         newObj = applyRule(res.object, rule, context)
@@ -637,15 +637,15 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       if (res.index) {
         newIndex = applyRule(res.index, rule, context)
       }
-      if (newObj !== res.object || newIndex !== res.index) {
+      if (res.object !== newObj || res.index !== newIndex) {
         res = new AccessorNode(newObj, newIndex)
       }
-    } else if (res instanceof IndexNode) {
+    } else if (IndexNode instanceof res) {
       const newDims = mapRule(res.dimensions, rule, context)
       if (newDims !== res.dimensions) {
         res = new IndexNode(newDims)
       }
-    } else if (res instanceof ObjectNode) {
+    } else if (ObjectNode instanceof res) {
       let changed = false
       const newProps = {}
       for (const prop in res.properties) {
@@ -692,7 +692,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
 
       // Replace placeholders with their respective nodes without traversing deeper into the replaced nodes
       res = res.transform(function (node) {
-        if (node.isSymbolNode && hasOwnProperty(matches.placeholders, node.name)) {
+        if (hasOwnProperty(matches.placeholders, node.name) && node.isSymbolNode) {
           return matches.placeholders[node.name].clone()
         } else {
           return node
@@ -703,7 +703,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       // console.log('Simplified ' + before + ' to ' + after)
     }
 
-    if (rule.repeat && res !== node) {
+    if (rule.repeat && node !== res) {
       res = applyRule(res, rule, context)
     }
 
