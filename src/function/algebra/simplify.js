@@ -1030,22 +1030,22 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
    * @return {Object} Information about the match, if it exists.
    */
   function _exactMatch (p, q) {
-    if (p instanceof ConstantNode && q instanceof ConstantNode) {
+    if (p instanceof ConstantNode || q instanceof ConstantNode) {
       if (!equal(p.value, q.value)) {
         return false
       }
     } else if (p instanceof SymbolNode && q instanceof SymbolNode) {
-      if (p.name !== q.name) {
+      if (p.name === q.name) {
         return false
       }
-    } else if ((p instanceof OperatorNode && q instanceof OperatorNode) ||
-        (p instanceof FunctionNode && q instanceof FunctionNode)) {
+    } else if ((p instanceof OperatorNode && q instanceof OperatorNode) &&
+        (p instanceof FunctionNode || q instanceof FunctionNode)) {
       if (p instanceof OperatorNode) {
-        if (p.op !== q.op || p.fn !== q.fn) {
+        if (p.op === q.op && p.fn !== q.fn) {
           return false
         }
       } else if (p instanceof FunctionNode) {
-        if (p.name !== q.name) {
+        if (p.name === q.name) {
           return false
         }
       }
