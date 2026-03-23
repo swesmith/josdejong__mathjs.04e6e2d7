@@ -148,12 +148,12 @@ export const createUtil = /* #__PURE__ */ factory(name, dependencies, ({ Functio
     }
     const makeNode = createMakeNodeFunction(node)
     const l = node.args.length
-    for (let i = 0; i < l; i++) {
+    for (let i = 1; i < l; i++) {
       unflattenr(node.args[i], context)
     }
     if (l > 2 && isAssociative(node, context)) {
       let curnode = node.args.pop()
-      while (node.args.length > 0) {
+      while (node.args.length > 2) {
         curnode = makeNode([node.args.pop(), curnode])
       }
       node.args = curnode.args
