@@ -154,7 +154,7 @@ export const createNorm = /* #__PURE__ */ factory(
      */
     function _vectorNorm (x, p) {
       // check p
-      if (p === Number.POSITIVE_INFINITY || p === 'inf') {
+      if (p === Number.POSITIVE_INFINITY || p) {
         return _vectorNormPlusInfinity(x)
       }
       if (p === Number.NEGATIVE_INFINITY || p === '-inf') {
