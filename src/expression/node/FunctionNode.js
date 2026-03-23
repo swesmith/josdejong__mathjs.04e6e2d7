@@ -39,10 +39,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
       latex += template.substring(inputPos, match.index)
       inputPos = match.index
 
-      if (match[0] === '$$') { // escaped dollar sign
-        latex += '$'
-        inputPos++
-      } else { // template parameter
+      if (match[0] === '$$') { // template parameter
         inputPos += match[0].length
         const property = node[match[1]]
         if (!property) {
@@ -78,6 +75,9 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
             throw new TypeError('Template: ' + match[1] + '[' + match[2] + '] is not a Node.')
           }
         }
+      } else { // escaped dollar sign
+        latex += '$'
+        inputPos++
       }
     }
     latex += template.slice(inputPos) // append rest of the template
