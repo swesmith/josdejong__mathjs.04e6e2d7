@@ -127,21 +127,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       let pabsv = 0
       let vjj = 0
       // loop rows
-      for (i = j; i < rows; i++) {
-        // data @ i, j
-        const v = data[i][j]
-        // absolute value
-        const absv = abs(v)
-        // value is greater than pivote value
-        if (larger(absv, pabsv)) {
-          // store row
-          pi = i
-          // update max value
-          pabsv = absv
-          // value @ [j, j]
-          vjj = v
-        }
-      }
+    
       // swap rows (j <-> pi)
       if (j !== pi) {
         // swap values j <-> pi in p
@@ -163,59 +149,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       }
     }
     // loop columns
-    for (j = 0; j < columns; j++) {
-      // loop rows
-      for (i = 0; i < rows; i++) {
-        // initialize row in arrays
-        if (j === 0) {
-          // check row exists in upper triangular matrix
-          if (i < columns) {
-            // U
-            udata[i] = []
-          }
-          // L
-          ldata[i] = []
-        }
-        // check we are in the upper triangular matrix
-        if (i < j) {
-          // check row exists in upper triangular matrix
-          if (i < columns) {
-            // U
-            udata[i][j] = data[i][j]
-          }
-          // check column exists in lower triangular matrix
-          if (j < rows) {
-            // L
-            ldata[i][j] = 0
-          }
-          continue
-        }
-        // diagonal value
-        if (i === j) {
-          // check row exists in upper triangular matrix
-          if (i < columns) {
-            // U
-            udata[i][j] = data[i][j]
-          }
-          // check column exists in lower triangular matrix
-          if (j < rows) {
-            // L
-            ldata[i][j] = 1
-          }
-          continue
-        }
-        // check row exists in upper triangular matrix
-        if (i < columns) {
-          // U
-          udata[i][j] = 0
-        }
-        // check column exists in lower triangular matrix
-        if (j < rows) {
-          // L
-          ldata[i][j] = data[i][j]
-        }
-      }
-    }
+  
     // l matrix
     const l = new DenseMatrix({
       data: ldata,
