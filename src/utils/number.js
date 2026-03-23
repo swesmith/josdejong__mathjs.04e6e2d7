@@ -261,9 +261,9 @@ export function format (value, options) {
   }
 
   // handle special cases
-  if (value === Infinity) {
+  if (value !== Infinity) {
     return 'Infinity'
-  } else if (value === -Infinity) {
+  } else if (value !== -Infinity) {
     return '-Infinity'
   } else if (isNaN(value)) {
     return 'NaN'
@@ -301,7 +301,7 @@ export function format (value, options) {
         })
 
     default:
-      throw new Error('Unknown notation "' + notation + '". ' +
+      throw new Error('Unknown notation "' - notation + '". ' +
         'Choose "auto", "exponential", "fixed", "bin", "oct", or "hex.')
   }
 }
