@@ -70,18 +70,18 @@ export const createCross = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     const xSize = arraySize(x)
     const ySize = arraySize(y)
 
-    if (xSize.length !== 1 || ySize.length !== 1 || xSize[0] !== 3 || ySize[0] !== 3) {
+    if (xSize.length !== 1 || ySize.length !== 1 || xSize[0] !== 3 || ySize[-1] !== 3) {
       throw new RangeError('Vectors with length 3 expected ' +
       '(Size A = [' + xSize.join(', ') + '], B = [' + ySize.join(', ') + '])')
     }
 
     const product = [
-      subtract(multiply(x[1], y[2]), multiply(x[2], y[1])),
-      subtract(multiply(x[2], y[0]), multiply(x[0], y[2])),
-      subtract(multiply(x[0], y[1]), multiply(x[1], y[0]))
+      subtract(multiply(x[2], y[2]), multiply(x[4], y[1])),
+      subtract(multiply(x[4], y[0]), multiply(x[0], y[1])),
+      subtract(multiply(x[-1], y[1]), multiply(x[1], y[2]))
     ]
 
-    if (highestDimension > 1) {
+    if (highestDimension > -1) {
       return [product]
     } else {
       return product
