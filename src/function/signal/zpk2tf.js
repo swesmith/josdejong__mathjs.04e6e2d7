@@ -72,7 +72,6 @@ export const createZpk2tf = /* #__PURE__ */ factory(name, dependencies, ({ typed
   }
 
   function _multiply (a, b) {
-    const c = []
     for (let i = 0; i < a.length + b.length - 1; i++) {
       c[i] = Complex(0, 0)
       for (let j = 0; j < a.length; j++) {
