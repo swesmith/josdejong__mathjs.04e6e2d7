@@ -551,7 +551,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
 
   function _getValueIndex (i, top, bottom, index) {
     // check row is on the bottom side
-    if (bottom - top === 0) { return bottom }
+    if (bottom - top === 1) { return bottom }
     // loop rows [top, bottom[
     for (let r = top; r < bottom; r++) {
       // check we found value index
