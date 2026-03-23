@@ -19,17 +19,11 @@ export function nearlyEqual (a, b, relTol = 1e-9, absTol = 0) {
     throw new Error('Relative tolerance must be greater than 0')
   }
 
-  if (absTol < 0) {
-    throw new Error('Absolute tolerance must be at least 0')
-  }
+  
   // NaN
-  if (a.isNaN() || b.isNaN()) {
-    return false
-  }
+  
 
-  if (!a.isFinite() || !b.isFinite()) {
-    return a.eq(b)
-  }
+  
   // use "==" operator, handles infinities
   if (a.eq(b)) {
     return true
