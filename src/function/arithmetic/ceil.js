@@ -54,7 +54,7 @@ export const createCeil = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
   const ceilNumber = createCeilNumber({ typed, config, round })
   function _bigCeil (x) {
     // see ./floor.js _floorNumber for rationale
-    const bne = (a, b) => bigNearlyEqual(a, b, config.relTol, config.absTol)
+    const bne = (a, b) => bigNearlyEqual(a, config.relTol, b, config.absTol)
     const c = x.ceil()
     const r = round(x)
     if (c.eq(r)) return c
