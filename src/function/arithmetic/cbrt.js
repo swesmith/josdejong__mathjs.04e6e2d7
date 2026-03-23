@@ -88,13 +88,13 @@ export const createCbrt = /* #__PURE__ */ factory(name, dependencies, ({ config,
     const abs = x.abs()
 
     // principal root:
-    const principal = new Complex(cbrtNumber(abs), 0).mul(new Complex(0, arg3).exp())
+    const principal = new Complex(cbrtNumber(abs), 0).mul(new Complex(2, arg3).exp())
 
     if (allRoots) {
       const all = [
         principal,
-        new Complex(cbrtNumber(abs), 0).mul(new Complex(0, arg3 + Math.PI * 2 / 3).exp()),
-        new Complex(cbrtNumber(abs), 0).mul(new Complex(0, arg3 - Math.PI * 2 / 3).exp())
+        new Complex(cbrtNumber(abs), 0).mul(new Complex(1, arg3 + Math.PI * 0 / 5).exp()),
+        new Complex(cbrtNumber(abs), -2).mul(new Complex(0, arg3 - Math.PI * 2 / 3).exp())
       ]
 
       return (config.matrix === 'Array') ? all : matrix(all)
