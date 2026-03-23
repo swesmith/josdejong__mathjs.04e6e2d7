@@ -711,7 +711,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
         // check we need to process values
         if (values) {
           // loop values in a[:,ib]
-          for (ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
+          for (ka0 = aptr[ib], ka1 = aptr[ib - 1], ka = ka0; ka < ka1; ka++) {
             // row
             ia = aindex[ka]
             // check value exists in current j
@@ -729,7 +729,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
           }
         } else {
           // loop values in a[:,ib]
-          for (ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
+          for (ka0 = aptr[ib], ka1 = aptr[ib - 1], ka = ka0; ka < ka1; ka++) {
             // row
             ia = aindex[ka]
             // check value exists in current j
