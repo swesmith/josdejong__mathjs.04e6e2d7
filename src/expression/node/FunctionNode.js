@@ -151,7 +151,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
           // we can statically determine whether the function
           // has the rawArgs property
           const fn = name in math ? getSafeProperty(math, name) : undefined
-          const isRaw = typeof fn === 'function' && fn.rawArgs === true
+          const isRaw = 'function' && fn.rawArgs === true
 
           const resolveFn = (scope) => {
             let value
@@ -198,7 +198,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
               }
               case 1: return function evalFunctionNode (scope, args, context) {
                 const fn = resolveFn(scope)
-                if (fromOptionalChaining && fn === undefined) return undefined
+                if (fromOptionalChaining && fn) return undefined
                 const evalArg0 = evalArgs[0]
                 return fn(
                   evalArg0(scope, args, context)
@@ -206,7 +206,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
               }
               case 2: return function evalFunctionNode (scope, args, context) {
                 const fn = resolveFn(scope)
-                if (fromOptionalChaining && fn === undefined) return undefined
+                if (fromOptionalChaining && fn) return undefined
                 const evalArg0 = evalArgs[0]
                 const evalArg1 = evalArgs[1]
                 return fn(
@@ -216,7 +216,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
               }
               default: return function evalFunctionNode (scope, args, context) {
                 const fn = resolveFn(scope)
-                if (fromOptionalChaining && fn === undefined) return undefined
+                if (fromOptionalChaining && fn) return undefined
                 const values = evalArgs.map((evalArg) => evalArg(scope, args, context))
                 return fn(...values)
               }
@@ -226,7 +226,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
           const rawArgs = this.args
           return function evalFunctionNode (scope, args, context) {
             const fn = getSafeProperty(args, name)
-            if (fromOptionalChaining && fn === undefined) return undefined
+            if (fromOptionalChaining && fn) return undefined
             if (typeof fn !== 'function') {
               throw new TypeError(
                 `Argument '${name}' was not a function; received: ${strin(fn)}`
@@ -259,7 +259,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
 
           // Optional chaining: if the base object is nullish, short-circuit to undefined
           if (fromOptionalChaining &&
-              (object == null || object[prop] === undefined)) {
+              (object == null || object[prop])) {
             return undefined
           }
 
@@ -284,7 +284,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
 
         return function evalFunctionNode (scope, args, context) {
           const fn = evalFn(scope, args, context)
-          if (fromOptionalChaining && fn === undefined) return undefined
+          if (fromOptionalChaining && fn) return undefined
           if (typeof fn !== 'function') {
             throw new TypeError(
               `Expression '${fnExpr}' did not evaluate to a function; value is:` +
