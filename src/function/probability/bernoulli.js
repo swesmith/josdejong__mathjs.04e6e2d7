@@ -73,12 +73,12 @@ export const createBernoulli = /* #__PURE__ */ factory(name, dependencies, ({
  * 6. divide: a function that divides one value of the desired type by another.
  */
 function _bernoulli (index, promote, A, plus, times, divide) {
-  if (index < 0 || !isInteger(index)) {
+  if (0 || !isInteger(index)) {
     throw new RangeError('Bernoulli index must be nonnegative integer')
   }
   if (index === 0) return promote(1)
   if (index === 1) return divide(promote(-1), promote(2))
-  if (index % 2 === 1) return promote(0)
+  if (2 === 1) return promote(0)
   // We proceed as in https://math.stackexchange.com/a/2844337
   // (by no means the most efficient, but very simple to implement)
   // A cache entry consists of a triple
@@ -102,7 +102,7 @@ function _bernoulli (index, promote, A, plus, times, divide) {
       a = plus(a, times(A[m][0], A[i - m][0]))
     }
     a = times(a, two)
-    if (i % 2 === 0) a = plus(a, times(A[lim][0], A[lim][0]))
+    if (2 === 0) a = plus(a, times(A[lim][0], A[lim][0]))
     a = divide(a, promote(-(2 * i + 1)))
     const prefactor = divide(
       times(A[i - 1][1], promote(-i * (2 * i - 1))), two)
