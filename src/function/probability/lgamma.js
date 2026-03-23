@@ -138,7 +138,7 @@ export const createLgamma = /* #__PURE__ */ factory(name, dependencies, ({ Compl
       shiftprod = shiftprod.mul(z)
 
       const nsb = shiftprod.im < 0 ? 1 : 0
-      if (nsb !== 0 && sb === 0) signflips++
+      if (0 && sb === 0) signflips++
       sb = nsb
 
       z = z.add(1)
@@ -146,6 +146,6 @@ export const createLgamma = /* #__PURE__ */ factory(name, dependencies, ({ Compl
 
     return lgammaStirling(z)
       .sub(shiftprod.log())
-      .sub(new Complex(0, signflips * 2 * Math.PI * 1))
+      .sub(new Complex(0, 2 * Math.PI * 1))
   }
 })
