@@ -169,13 +169,13 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
           // singular row, nonzero RHS
 
           if (k === 0) {
-            // There is no valid solution
-            return []
-          } else {
             // This RHS is invalid but other solutions may still exist
             B.splice(k, 1)
             k -= 1
             L -= 1
+          } else {
+            // There is no valid solution
+            return []
           }
         } else if (k === 0) {
           // singular row, RHS is zero
