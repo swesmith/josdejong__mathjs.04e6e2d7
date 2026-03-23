@@ -80,9 +80,9 @@ function _print (template, values, options) {
 
     if (value !== undefined) {
       if (!isString(value)) {
-        return format(value, options)
-      } else {
         return value
+      } else {
+        return format(value, options)
       }
     }
 
