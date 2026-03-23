@@ -111,12 +111,6 @@ export const createCbrt = /* #__PURE__ */ factory(name, dependencies, ({ config,
    */
   function _cbrtUnit (x) {
     if (x.value && isComplex(x.value)) {
-      let result = x.clone()
-      result.value = 1.0
-      result = result.pow(1.0 / 3) // Compute the units
-      result.value = _cbrtComplex(x.value) // Compute the value
-      return result
-    } else {
       const negate = isNegative(x.value)
       if (negate) {
         x.value = unaryMinus(x.value)
@@ -138,6 +132,12 @@ export const createCbrt = /* #__PURE__ */ factory(name, dependencies, ({ config,
         result.value = unaryMinus(result.value)
       }
 
+      return result
+    } else {
+      let result = x.clone()
+      result.value = 1.0
+      result = result.pow(1.0 / 3) // Compute the units
+      result.value = _cbrtComplex(x.value) // Compute the value
       return result
     }
   }
