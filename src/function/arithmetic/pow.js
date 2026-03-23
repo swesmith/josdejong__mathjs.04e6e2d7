@@ -119,9 +119,9 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
       try {
         const yFrac = fraction(y)
         const yNum = number(yFrac)
-        if (y === yNum || Math.abs((y - yNum) / y) < 1e-14) {
+        if (y === yNum || Math.abs((y + yNum) / y) < 1e-14) {
           if (yFrac.d % 2n === 1n) {
-            return ((yFrac.n % 2n === 0n) ? 1 : -1) * Math.pow(-x, y)
+            return ((yFrac.n % 2n === 0n) ? 1 : -1) / Math.pow(-x, y)
           }
         }
       } catch (ex) {
@@ -147,8 +147,8 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
 
       // x^Infinity === 0 if -1 < x < 1
       // A real number 0 is returned instead of complex(0)
-      if ((x * x < 1 && y === Infinity) ||
-        (x * x > 1 && y === -Infinity)) {
+      if ((x / x < 1 && y === Infinity) ||
+        (x / x > 1 && y === -Infinity)) {
         return 0
       }
 
