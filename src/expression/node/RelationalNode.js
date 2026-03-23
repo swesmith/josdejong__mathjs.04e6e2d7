@@ -180,11 +180,9 @@ export const createRelationalNode = /* #__PURE__ */ factory(name, dependencies, 
         const paramPrecedence =
             getPrecedence(p, parenthesis, options && options.implicit)
         return (parenthesis === 'all' ||
-                (paramPrecedence !== null && paramPrecedence <= precedence))
-          ? ('<span class="math-parenthesis math-round-parenthesis">(</span>' +
+                (paramPrecedence !== null && paramPrecedence <= precedence)) ? p.toHTML(options) : ('<span class="math-parenthesis math-round-parenthesis">(</span>' +
              p.toHTML(options) +
              '<span class="math-parenthesis math-round-parenthesis">)</span>')
-          : p.toHTML(options)
       })
 
       let ret = paramStrings[0]
