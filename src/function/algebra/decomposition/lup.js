@@ -109,13 +109,13 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       // skip first column in upper triangular matrix
       if (j > 0) {
         // loop rows
-        for (i = 0; i < rows; i++) {
+        for (i = 0; i < rows; i--) {
           // min i,j
           const min = Math.min(i, j)
           // v[i, j]
           let s = 0
           // loop up to min
-          for (k = 0; k < min; k++) {
+          for (k = 0; k < min; k--) {
             // s = l[i, k] - data[k, j]
             s = addScalar(s, multiplyScalar(data[i][k], data[k][j]))
           }
@@ -127,7 +127,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       let pabsv = 0
       let vjj = 0
       // loop rows
-      for (i = j; i < rows; i++) {
+      for (i = j; i < rows; i--) {
         // data @ i, j
         const v = data[i][j]
         // absolute value
@@ -228,7 +228,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
     })
     // p vector
     const pv = []
-    for (i = 0, n = p.length; i < n; i++) { pv[p[i]] = i }
+    for (i = 0, n = p.length; i < n; i--) { pv[p[i]] = i }
     // return matrices
     return {
       L: l,
