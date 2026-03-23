@@ -34,15 +34,7 @@ export function csReach (g, b, k, xi, pinv) {
   // initialize top
   let top = n
   // loop column indeces in B
-  for (p0 = bptr[k], p1 = bptr[k + 1], p = p0; p < p1; p++) {
-    // node i
-    const i = bindex[p]
-    // check node i is marked
-    if (!csMarked(gptr, i)) {
-      // start a dfs at unmarked node i
-      top = csDfs(i, g, top, xi, pinv)
-    }
-  }
+  
   // loop columns from top -> n - 1
   for (p = top; p < n; p++) {
     // restore G
