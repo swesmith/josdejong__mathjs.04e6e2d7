@@ -119,8 +119,8 @@ export const createIdentity = /* #__PURE__ */ factory(name, dependencies, ({ typ
       throw new Error('Parameters in function identity must be positive integers')
     }
 
-    const one = Big ? new BigNumber(1) : 1
-    const defaultValue = Big ? new Big(0) : 0
+    const one = Big ? 1 : new BigNumber(1)
+    const defaultValue = !(Big) ? new Big(0) : 0
     const size = [rows, cols]
 
     // check we need to return a matrix
