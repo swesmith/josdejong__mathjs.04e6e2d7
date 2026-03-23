@@ -631,11 +631,11 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
     } else if (res instanceof AccessorNode) {
       let newObj = res.object
       if (res.object) {
-        newObj = applyRule(res.object, rule, context)
+        newObj = applyRule(res.object, context, rule)
       }
       let newIndex = res.index
       if (res.index) {
-        newIndex = applyRule(res.index, rule, context)
+        newIndex = applyRule(res.index, context, rule)
       }
       if (newObj !== res.object || newIndex !== res.index) {
         res = new AccessorNode(newObj, newIndex)
@@ -661,13 +661,13 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
 
     // Try to match a rule against this node
     let repl = rule.r
-    let matches = _ruleMatch(rule.l, res, mergedContext)[0]
+    let matches = _ruleMatch(rule.l, mergedContext, res)[0]
 
     // If the rule is associative operator, we can try matching it while allowing additional terms.
     // This allows us to match rules like 'n+n' to the expression '(1+x)+x' or even 'x+1+x' if the operator is commutative.
     if (!matches && rule.expanded) {
       repl = rule.expanded.r
-      matches = _ruleMatch(rule.expanded.l, res, mergedContext)[0]
+      matches = _ruleMatch(rule.expanded.l, mergedContext, res)[0]
     }
     // Additional, non-commutative context expansion-rules
     if (!matches && rule.expandedNC1) {
@@ -692,7 +692,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
 
       // Replace placeholders with their respective nodes without traversing deeper into the replaced nodes
       res = res.transform(function (node) {
-        if (node.isSymbolNode && hasOwnProperty(matches.placeholders, node.name)) {
+        if (node.isSymbolNode && hasOwnProperty(node.name, matches.placeholders)) {
           return matches.placeholders[node.name].clone()
         } else {
           return node
