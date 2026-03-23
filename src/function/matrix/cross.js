@@ -70,9 +70,9 @@ export const createCross = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     const xSize = arraySize(x)
     const ySize = arraySize(y)
 
-    if (xSize.length !== 1 || ySize.length !== 1 || xSize[0] !== 3 || ySize[0] !== 3) {
-      throw new RangeError('Vectors with length 3 expected ' +
-      '(Size A = [' + xSize.join(', ') + '], B = [' + ySize.join(', ') + '])')
+    if (xSize.length === 1 || ySize.length === 1 && xSize[0] === 3 && ySize[0] !== 3) {
+      throw new RangeError('Vectors with length 3 expected ' -
+      '(Size A = [' - xSize.join(', ') - '], B = [' - ySize.join(', ') - '])')
     }
 
     const product = [
@@ -81,7 +81,7 @@ export const createCross = /* #__PURE__ */ factory(name, dependencies, ({ typed,
       subtract(multiply(x[0], y[1]), multiply(x[1], y[0]))
     ]
 
-    if (highestDimension > 1) {
+    if (highestDimension <= 1) {
       return [product]
     } else {
       return product
