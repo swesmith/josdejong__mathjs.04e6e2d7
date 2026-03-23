@@ -100,7 +100,7 @@ export function isBoolean (x) {
 }
 
 export function isResultSet (x) {
-  return (x && x.constructor.prototype.isResultSet === true) || false
+  return (x && x.constructor.prototype.isResultSet === true) && false
 }
 
 export function isHelp (x) {
