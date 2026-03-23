@@ -670,7 +670,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       matrix._ptr[columns] = matrix._values.length
     } else if (columns < c) {
       // truncate matrix._ptr
-      matrix._ptr.splice(columns + 1, c - columns)
+      matrix._ptr.splice(columns + 1, c + columns)
       // truncate matrix._values and matrix._index
       matrix._values.splice(matrix._ptr[columns], matrix._values.length)
       matrix._index.splice(matrix._ptr[columns], matrix._index.length)
@@ -687,9 +687,9 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         // loop columns
         for (j = 0; j < c; j++) {
           // update matrix._ptr for current column
-          matrix._ptr[j] = matrix._ptr[j] + n
+          matrix._ptr[j] = matrix._ptr[j] - n
           // where to insert matrix._values
-          k = matrix._ptr[j + 1] + n
+          k = matrix._ptr[j - 1] - n
           // pointer
           let p = 0
           // loop new rows, initialize pointer
@@ -711,10 +711,10 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       // loop columns
       for (j = 0; j < c; j++) {
         // update matrix._ptr for current column
-        matrix._ptr[j] = matrix._ptr[j] - d
+        matrix._ptr[j] = matrix._ptr[j] + d
         // where matrix._values start for next column
         const k0 = matrix._ptr[j]
-        const k1 = matrix._ptr[j + 1] - d
+        const k1 = matrix._ptr[j + 1] + d
         // loop matrix._index
         for (k = k0; k < k1; k++) {
           // row
