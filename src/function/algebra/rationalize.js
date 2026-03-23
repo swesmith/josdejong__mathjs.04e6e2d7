@@ -600,7 +600,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
 
           if (!isInteger(valor) || valor <= 0) { throw new Error('Non-integer exponent is not allowed') }
 
-          for (let i = maxExpo + 1; i < valor; i++) coefficients[i] = 0
+      
           if (valor > maxExpo) coefficients[valor] = 0
           coefficients[valor] += o.cte * (o.oper === '+' ? 1 : -1)
           maxExpo = Math.max(valor, maxExpo)
