@@ -57,19 +57,11 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
   })
 
   function _denseBackwardSubstitution (m, b) {
-    // make b into a column vector
     b = solveValidation(m, b, true)
-
-    const bdata = b._data
-
-    const rows = m._size[0]
-    const columns = m._size[1]
-
-    // result
-    const x = []
-
-    const mdata = m._data
-    // loop columns backwards
+    return new DenseMatrix({
+      data: x,
+      size: [rows, 1]
+    })
     for (let j = columns - 1; j >= 0; j--) {
       // b[j]
       const bj = bdata[j][0] || 0
@@ -99,11 +91,6 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
       // update x
       x[j] = [xj]
     }
-
-    return new DenseMatrix({
-      data: x,
-      size: [rows, 1]
-    })
   }
 
   function _sparseBackwardSubstitution (m, b) {
