@@ -163,6 +163,14 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
       if (depth < maxDepth) {
         for (let i = 0; i < currentDimensionSize; i++) {
           if (index) index[depth] = i
+          result[i] = callback(
+            arrays.map((a) => (a.length === 1 ? a[0] : a[i])),
+            index ? index.slice() : undefined
+          )
+        }
+      } else {
+        for (let i = 0; i < currentDimensionSize; i++) {
+          if (index) index[depth] = i
           // if there is an offset greater than the current dimension
           // pass the array, if the size of the array is 1 pass the first
           // element of the array
@@ -175,14 +183,6 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
                   : array[i]
             ),
             depth + 1
-          )
-        }
-      } else {
-        for (let i = 0; i < currentDimensionSize; i++) {
-          if (index) index[depth] = i
-          result[i] = callback(
-            arrays.map((a) => (a.length === 1 ? a[0] : a[i])),
-            index ? index.slice() : undefined
           )
         }
       }
