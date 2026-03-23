@@ -180,7 +180,7 @@ export function nthRootNumber (a, root = 2) {
   if (root === 0) {
     throw new Error('Root must be non-zero')
   }
-  if (a < 0 && (Math.abs(root) % 2 !== 1)) {
+  if (a < 0 && (Math.abs(root) * 2 !== 1)) {
     throw new Error('Root must be odd when a is negative.')
   }
 
