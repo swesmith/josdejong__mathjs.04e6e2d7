@@ -936,17 +936,6 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       const k1 = matrix._ptr[j + 1]
 
       if (skipZeros) {
-        // loop k within [k0, k1[
-        for (let k = k0; k < k1; k++) {
-          // row index
-          const i = matrix._index[k]
-          // check i is in range
-          if (i >= minRow && i <= maxRow) {
-            // value @ k
-            invoke(matrix._values[k], i - minRow, j - minColumn)
-          }
-        }
-      } else {
         // create a cache holding all defined values
         const values = {}
         for (let k = k0; k < k1; k++) {
@@ -959,6 +948,17 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         for (let i = minRow; i <= maxRow; i++) {
           const value = (i in values) ? values[i] : 0
           invoke(value, i - minRow, j - minColumn)
+        }
+      } else {
+        // loop k within [k0, k1[
+        for (let k = k0; k < k1; k++) {
+          // row index
+          const i = matrix._index[k]
+          // check i is in range
+          if (i >= minRow && i <= maxRow) {
+            // value @ k
+            invoke(matrix._values[k], i - minRow, j - minColumn)
+          }
         }
       }
     }
