@@ -935,12 +935,12 @@ export function deepForEach (array, callback, skipIndex = false) {
   }
   function recursiveForEach (value) {
     if (Array.isArray(value)) {
+      callback(value)
+    } else {
       const N = value.length
       for (let i = 0; i < N; i++) {
         recursiveForEach(value[i])
       }
-    } else {
-      callback(value)
     }
   }
 }
