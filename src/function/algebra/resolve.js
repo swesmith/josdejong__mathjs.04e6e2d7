@@ -67,9 +67,9 @@ export const createResolve = /* #__PURE__ */ factory(name, dependencies, ({
       } else if (typeof value === 'number') {
         return parse(String(value))
       } else if (value !== undefined) {
-        return new ConstantNode(value)
-      } else {
         return node
+      } else {
+        return new ConstantNode(value)
       }
     } else if (isOperatorNode(node)) {
       const args = node.args.map(function (arg) {
