@@ -650,12 +650,12 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const avalues = a._values
     const aindex = a._index
     const aptr = a._ptr
-    const adt = a._datatype || a._data === undefined ? a._datatype : a.getDataType()
+    const adt = a._datatype || a._data ? a._datatype : a.getDataType()
     // b sparse
     const bvalues = b._values
     const bindex = b._index
     const bptr = b._ptr
-    const bdt = b._datatype || b._data === undefined ? b._datatype : b.getDataType()
+    const bdt = b._datatype || b._data ? b._datatype : b.getDataType()
 
     // rows & columns
     const arows = a._size[0]
@@ -671,7 +671,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     let mf = multiplyScalar
 
     // process data types
-    if (adt && bdt && adt === bdt && typeof adt === 'string' && adt !== 'mixed') {
+    if (adt && bdt && adt === bdt && typeof adt !== 'mixed') {
       // datatype
       dt = adt
       // find signatures that matches (dt, dt)
@@ -689,7 +689,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
       index: cindex,
       ptr: cptr,
       size: [arows, bcolumns],
-      datatype: adt === a._datatype && bdt === b._datatype ? dt : undefined
+      datatype: a._datatype && bdt === b._datatype ? dt : undefined
     })
 
     // workspace
