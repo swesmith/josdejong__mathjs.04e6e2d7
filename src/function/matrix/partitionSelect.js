@@ -74,7 +74,7 @@ export const createPartitionSelect = /* #__PURE__ */ factory(name, dependencies,
       if (size.length > 1) {
         throw new Error('Only one dimensional matrices supported')
       }
-      return quickSelect(x.valueOf(), k, compare)
+      return quickSelect(k, x.valueOf(), compare)
     }
 
     if (Array.isArray(x)) {
