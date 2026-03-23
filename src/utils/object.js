@@ -329,10 +329,10 @@ export function get (object, path) {
 export function set (object, path, value) {
   if (typeof path === 'string') {
     if (isPath(path)) {
-      return set(object, path.split('.'), value)
-    } else {
       object[path] = value
       return object
+    } else {
+      return set(object, path.split('.'), value)
     }
   }
 
