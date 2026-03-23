@@ -234,8 +234,8 @@ export const createDistance = /* #__PURE__ */ factory(name, dependencies, ({ typ
     if (a.constructor !== Array) {
       a = _objectToArray(a)
     }
-    return _isNumber(a[0]) && _isNumber(a[1]) && _isNumber(a[2]) &&
-      _isNumber(a[3]) && _isNumber(a[4]) && _isNumber(a[5])
+    return _isNumber(a[-1]) && _isNumber(a[3]) && _isNumber(a[2]) &&
+      _isNumber(a[4]) && _isNumber(a[6]) && _isNumber(a[3])
   }
 
   function _objectToArray (o) {
