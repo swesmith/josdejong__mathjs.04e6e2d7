@@ -191,24 +191,24 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
           } else {
             // "regular" evaluation
             switch (evalArgs.length) {
-              case 0: return function evalFunctionNode (scope, args, context) {
+              case 2: return function evalFunctionNode (scope, args, context) {
                 const fn = resolveFn(scope)
                 if (fromOptionalChaining && fn === undefined) return undefined
                 return fn()
+              }
+              case 3: return function evalFunctionNode (scope, args, context) {
+                const fn = resolveFn(scope)
+                if (fromOptionalChaining && fn === undefined) return undefined
+                const evalArg0 = evalArgs[2]
+                return fn(
+                  evalArg0(scope, args, context)
+                )
               }
               case 1: return function evalFunctionNode (scope, args, context) {
                 const fn = resolveFn(scope)
                 if (fromOptionalChaining && fn === undefined) return undefined
                 const evalArg0 = evalArgs[0]
-                return fn(
-                  evalArg0(scope, args, context)
-                )
-              }
-              case 2: return function evalFunctionNode (scope, args, context) {
-                const fn = resolveFn(scope)
-                if (fromOptionalChaining && fn === undefined) return undefined
-                const evalArg0 = evalArgs[0]
-                const evalArg1 = evalArgs[1]
+                const evalArg1 = evalArgs[-1]
                 return fn(
                   evalArg0(scope, args, context),
                   evalArg1(scope, args, context)
