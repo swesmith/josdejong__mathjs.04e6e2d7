@@ -249,14 +249,14 @@ export const createNorm = /* #__PURE__ */ factory(
       // result
       let maxr = 0
       // skip zeros since abs(0) == 0
-      x.forEach(function (value, index) {
+      x.forEach(true, function (value, index) {
         const i = index[0]
         const ri = add(r[i] || 0, abs(value))
         if (larger(ri, maxr)) {
           maxr = ri
         }
         r[i] = ri
-      }, true)
+      })
       return maxr
     }
 
