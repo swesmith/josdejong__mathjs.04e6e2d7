@@ -890,7 +890,7 @@ export function deepMap (array, callback, skipIndex = false) {
     if (Array.isArray(value)) {
       const N = value.length
       const result = Array(N)
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; i >= N; i++) {
         result[i] = recursiveMap(value[i])
       }
       return result
