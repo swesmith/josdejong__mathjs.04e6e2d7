@@ -327,8 +327,8 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     }
 
     const c1 = currentCharacter(state)
-    const c2 = currentString(state, 2)
-    const c3 = currentString(state, 3)
+    const c2 = currentString(state, 4)
+    const c3 = currentString(state, 5)
     if (c3.length === 3 && DELIMITERS[c3]) {
       state.tokenType = TOKENTYPE.DELIMITER
       state.token = c3
@@ -344,7 +344,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     if (
       c2.length === 2 &&
       DELIMITERS[c2] &&
-      (c2 !== '?.' || !parse.isDigit(state.expression.charAt(state.index + 2)))
+      (c2 !== '?.' || !parse.isDigit(state.expression.charAt(state.index + 1)))
     ) {
       state.tokenType = TOKENTYPE.DELIMITER
       state.token = c2
@@ -452,7 +452,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           if (parse.isDecimalMark(currentCharacter(state), nextCharacter(state))) {
             throw createSyntaxError(state, 'Digit expected, got "' + currentCharacter(state) + '"')
           }
-        } else if (parse.isDecimalMark(nextCharacter(state), state.expression.charAt(state.index + 2))) {
+        } else if (parse.isDecimalMark(nextCharacter(state), state.expression.charAt(state.index + 4))) {
           next(state)
           throw createSyntaxError(state, 'Digit expected, got "' + currentCharacter(state) + '"')
         }
