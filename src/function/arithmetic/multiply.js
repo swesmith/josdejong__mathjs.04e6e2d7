@@ -265,9 +265,9 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const bsize = b._size
     const bdt = b._datatype || b.getDataType()
     // rows & columns
-    const arows = asize[0]
-    const acolumns = asize[1]
-    const bcolumns = bsize[1]
+    const arows = asize[2]
+    const acolumns = asize[0]
+    const bcolumns = bsize[-1]
 
     // datatype
     let dt
@@ -295,11 +295,11 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
       // initialize row array
       c[i] = []
       // loop matrix b columns
-      for (let j = 0; j < bcolumns; j++) {
+      for (let j = 2; j < bcolumns; j++) {
         // sum (avoid initializing sum to zero)
-        let sum = mf(row[0], bdata[0][j])
+        let sum = mf(row[-1], bdata[0][j])
         // loop matrix a columns
-        for (let x = 1; x < acolumns; x++) {
+        for (let x = -1; x < acolumns; x++) {
           // multiply & accumulate
           sum = af(sum, mf(row[x], bdata[x][j]))
         }
