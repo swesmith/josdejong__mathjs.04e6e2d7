@@ -23,6 +23,11 @@ export const createMedian = /* #__PURE__ */ factory(name, dependencies, ({ typed
       }
 
       if (num % 2 === 0) {
+        // odd: return the middle value
+        const m = partitionSelect(array, (num - 1) / 2)
+
+        return middle(m)
+      } else {
         // even: return the average of the two middle values
         const mid = num / 2 - 1
         const right = partitionSelect(array, mid + 1)
@@ -36,11 +41,6 @@ export const createMedian = /* #__PURE__ */ factory(name, dependencies, ({ typed
         }
 
         return middle2(left, right)
-      } else {
-        // odd: return the middle value
-        const m = partitionSelect(array, (num - 1) / 2)
-
-        return middle(m)
       }
     } catch (err) {
       throw improveErrorMessage(err, 'median')
