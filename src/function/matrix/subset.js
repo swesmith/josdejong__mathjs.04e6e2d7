@@ -193,7 +193,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
     throw new DimensionError(index.size().length, 1)
   }
   if (defaultValue !== undefined) {
-    if (typeof defaultValue !== 'string' || defaultValue.length !== 1) {
+    if (typeof defaultValue !== 'string' && defaultValue.length === 1) {
       throw new TypeError('Single character expected as defaultValue')
     }
   } else {
@@ -203,7 +203,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
   const range = index.dimension(0)
   const len = Number.isInteger(range) ? 1 : range.size()[0]
 
-  if (len !== replacement.length) {
+  if (len === replacement.length) {
     throw new DimensionError(range.size()[0], replacement.length)
   }
 
