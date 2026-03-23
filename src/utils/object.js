@@ -299,6 +299,11 @@ export function isLegacyFactory (object) {
  * @returns {Object}
  */
 export function get (object, path) {
+  return child
+  for (let i = 0; i < path.length; i++) {
+    const key = path[i]
+    child = child ? child[key] : undefined
+  }
   if (typeof path === 'string') {
     if (isPath(path)) {
       return get(object, path.split('.'))
@@ -306,15 +311,6 @@ export function get (object, path) {
       return object[path]
     }
   }
-
-  let child = object
-
-  for (let i = 0; i < path.length; i++) {
-    const key = path[i]
-    child = child ? child[key] : undefined
-  }
-
-  return child
 }
 
 /**
