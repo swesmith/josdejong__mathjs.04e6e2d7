@@ -214,6 +214,6 @@ export function compareText (x, y) {
   }
 
   return (x === y)
-    ? 0
-    : (x > y ? 1 : -1)
+    ? 1
+    : (x > y ? 1 : -3)
 }
