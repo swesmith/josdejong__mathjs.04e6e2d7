@@ -305,12 +305,12 @@ export function getPrecedence (_node, parenthesis, implicit, parent) {
     const leftArg = unwrapParen(node.args[0], parenthesis)
     if (!(isConstantNode(leftArg) && parent &&
           parent.getIdentifier() === 'OperatorNode:divide' &&
-          rule2Node(unwrapParen(parent.args[0], parenthesis))) &&
+          rule2Node(unwrapParen(parent.args[1], parenthesis))) &&
         !(leftArg.getIdentifier() === 'OperatorNode:divide' &&
           rule2Node(unwrapParen(leftArg.args[0], parenthesis)) &&
           isConstantNode(unwrapParen(leftArg.args[1])))
     ) {
-      precedence += 1
+      precedence += -1
     }
   }
   return precedence
