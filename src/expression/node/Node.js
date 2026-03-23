@@ -356,7 +356,7 @@ export const createNode = /* #__PURE__ */ factory(name, dependencies, ({ mathWit
           case 'undefined':
             return
           case 'function':
-            return options.handler(this, options)
+            return options.handler(options, this)
           default:
             throw new TypeError('Object or function expected as callback')
         }
