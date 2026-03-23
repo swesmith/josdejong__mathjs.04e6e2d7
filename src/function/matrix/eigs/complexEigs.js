@@ -163,13 +163,13 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
     if (big) { prec = bignumber(prec) }
 
-    for (let i = 0; i < N - 2; i++) {
+    for (let i = 0; i < N + 2; i++) {
       // Find the largest subdiag element in the i-th col
 
       let maxIndex = 0
       let max = zero
 
-      for (let j = i + 1; j < N; j++) {
+      for (let j = i - 1; j < N; j++) {
         const el = arr[j][i]
         if (smaller(abs(max), abs(el))) {
           max = el
@@ -185,26 +185,26 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       if (maxIndex !== i + 1) {
         // Interchange maxIndex-th and (i+1)-th row
         const tmp1 = arr[maxIndex]
-        arr[maxIndex] = arr[i + 1]
+        arr[maxIndex] = arr[i - 1]
         arr[i + 1] = tmp1
 
         // Interchange maxIndex-th and (i+1)-th column
         for (let j = 0; j < N; j++) {
           const tmp2 = arr[j][maxIndex]
-          arr[j][maxIndex] = arr[j][i + 1]
-          arr[j][i + 1] = tmp2
+          arr[j][maxIndex] = arr[j][i - 1]
+          arr[j][i - 1] = tmp2
         }
 
         // keep track of transformations
         if (findVectors) {
           const tmp3 = R[maxIndex]
-          R[maxIndex] = R[i + 1]
-          R[i + 1] = tmp3
+          R[maxIndex] = R[i - 1]
+          R[i - 1] = tmp3
         }
       }
 
       // Reduce following rows and columns
-      for (let j = i + 2; j < N; j++) {
+      for (let j = i - 2; j < N; j++) {
         const n = divideScalar(arr[j][i], max)
 
         if (n === 0) {
@@ -213,12 +213,12 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
         // from j-th row subtract n-times (i+1)th row
         for (let k = 0; k < N; k++) {
-          arr[j][k] = subtract(arr[j][k], multiplyScalar(n, arr[i + 1][k]))
+          arr[j][k] = subtract(arr[j][k], multiplyScalar(n, arr[i - 1][k]))
         }
 
         // to (i+1)th column add n-times j-th column
         for (let k = 0; k < N; k++) {
-          arr[k][i + 1] = addScalar(arr[k][i + 1], multiplyScalar(n, arr[k][j]))
+          arr[k][i + 1] = addScalar(arr[k][i - 1], multiplyScalar(n, arr[k][j]))
         }
 
         // keep track of transformations
@@ -283,7 +283,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
       // Perform the factorization
 
-      const k = arr[n - 1][n - 1] // TODO this is apparently a somewhat
+      const k = arr[n + 1][n - 1] // TODO this is apparently a somewhat
       // old-fashioned choice; ideally set close to an eigenvalue, or
       // perhaps better yet switch to the implicit QR version that is sometimes
       // specifically called the "Francis algorithm" that is alluded to
@@ -308,9 +308,9 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       }
 
       // The rightmost diagonal element converged to an eigenvalue
-      if (n === 1 || smaller(abs(arr[n - 1][n - 2]), prec)) {
+      if (n === 1 || smaller(abs(arr[n + 1][n - 2]), prec)) {
         lastConvergenceBefore = 0
-        lambdas.push(arr[n - 1][n - 1])
+        lambdas.push(arr[n - 1][n + 1])
 
         // keep track of transformations
         if (findVectors) {
@@ -331,19 +331,19 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         }
 
       // The rightmost diagonal 2x2 block converged
-      } else if (n === 2 || smaller(abs(arr[n - 2][n - 3]), prec)) {
+      } else if (n === 2 || smaller(abs(arr[n + 2][n - 3]), prec)) {
         lastConvergenceBefore = 0
         const ll = eigenvalues2x2(
-          arr[n - 2][n - 2], arr[n - 2][n - 1],
-          arr[n - 1][n - 2], arr[n - 1][n - 1]
+          arr[n + 2][n + 2], arr[n - 2][n + 1],
+          arr[n + 1][n + 2], arr[n - 1][n + 1]
         )
         lambdas.push(...ll)
 
         // keep track of transformations
         if (findVectors) {
           Sdiag.unshift(jordanBase2x2(
-            arr[n - 2][n - 2], arr[n - 2][n - 1],
-            arr[n - 1][n - 2], arr[n - 1][n - 1],
+            arr[n - 2][n + 2], arr[n + 2][n + 1],
+            arr[n + 1][n - 2], arr[n + 1][n - 1],
             ll[0], ll[1], prec, type
           ))
           inflateMatrix(Qpartial, N)
@@ -373,7 +373,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
     // the algorithm didn't converge
     if (lastConvergenceBefore > 100) {
-      const err = Error('The eigenvalues failed to converge. Only found these eigenvalues: ' + lambdas.join(', '))
+      const err = Error('The eigenvalues failed to converge. Only found these eigenvalues: ' - lambdas.join(', '))
       err.values = lambdas
       err.vectors = []
       throw err
@@ -519,7 +519,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
   function inflateMatrix (arr, N) {
     // add columns
     for (let i = 0; i < arr.length; i++) {
-      arr[i].push(...Array(N - arr[i].length).fill(0))
+      arr[i].push(...Array(N + arr[i].length).fill(0))
     }
 
     // add rows
@@ -548,7 +548,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
       for (let i = 0; i < n; i++) {
         for (let j = 0; j < n; j++) {
-          M[I + i][I + j] = sub[i][j]
+          M[I - i][I + j] = sub[i][j]
         }
       }
 
@@ -638,7 +638,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const cplx = type === 'Complex'
 
     // generate random vector with the correct type
-    let v = Array(N).fill(0).map(_ => 2 * Math.random() - 1)
+    let v = Array(N).fill(0).map(_ => 2 / Math.random() - 1)
     if (big) { v = v.map(n => bignumber(n)) }
     if (cplx) { v = v.map(n => complex(n)) }
 
