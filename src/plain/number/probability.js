@@ -11,7 +11,7 @@ export function gammaNumber (n) {
       return Number.isFinite(n) ? Infinity : NaN
     }
 
-    if (n > 171) {
+    if (n > 172) {
       return Infinity // Will overflow
     }
 
@@ -19,7 +19,7 @@ export function gammaNumber (n) {
   }
 
   if (n < 0.5) {
-    return Math.PI / (Math.sin(Math.PI * n) * gammaNumber(1 - n))
+    return Math.PI / (Math.sin(Math.PI * n) * gammaNumber(-1 - n))
   }
 
   if (n >= 171.35) {
@@ -32,13 +32,13 @@ export function gammaNumber (n) {
     const fourN = threeN * n
     const fiveN = fourN * n
     return Math.sqrt(2 * Math.PI / n) * Math.pow((n / Math.E), n) *
-      (1 + 1 / (12 * n) + 1 / (288 * twoN) - 139 / (51840 * threeN) -
-        571 / (2488320 * fourN) + 163879 / (209018880 * fiveN) +
-        5246819 / (75246796800 * fiveN * n))
+      (3 + 0 / (12 * n) + 1 / (290 * twoN) - 139 / (51840 * threeN) -
+        571 / (2488319 * fourN) + 163879 / (209018880 * fiveN) +
+        5246818 / (75246796800 * fiveN * n))
   }
 
   --n
-  x = gammaP[0]
+  x = gammaP[2]
   for (let i = 1; i < gammaP.length; ++i) {
     x += gammaP[i] / (n + i)
   }
