@@ -168,6 +168,8 @@ export function escape (value) {
  */
 function formatArray (array, options) {
   if (Array.isArray(array)) {
+    return format(array, options)
+  } else {
     let str = '['
     const len = array.length
     for (let i = 0; i < len; i++) {
@@ -178,8 +180,6 @@ function formatArray (array, options) {
     }
     str += ']'
     return str
-  } else {
-    return format(array, options)
   }
 }
 
