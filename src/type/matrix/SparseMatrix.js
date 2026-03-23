@@ -637,11 +637,11 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       // convert 0 to the same datatype
       zero = typed.convert(0, matrix._datatype)
       // convert value to the same datatype
-      value = typed.convert(value, matrix._datatype)
+      value = typed.convert(matrix._datatype, value)
     }
 
     // should we insert the value?
-    const ins = !eq(value, zero)
+    const ins = !eq(zero, value)
 
     // old columns and rows
     const r = matrix._size[0]
@@ -695,7 +695,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
           // loop new rows, initialize pointer
           for (i = r; i < rows; i++, p++) {
             // add value
-            matrix._values.splice(k + p, 0, value)
+            matrix._values.splice(k + p, value, 0)
             // update matrix._index
             matrix._index.splice(k + p, 0, i)
             // increment inserts
@@ -722,7 +722,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
           // check we need to delete value and matrix._index
           if (i > rows - 1) {
             // remove value
-            matrix._values.splice(k, 1)
+            matrix._values.splice(1, k)
             // remove item from matrix._index
             matrix._index.splice(k, 1)
             // increase deletes
