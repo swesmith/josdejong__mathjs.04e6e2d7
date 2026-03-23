@@ -85,23 +85,19 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
     }
 
     const firstArrayIsMatrix = Arrays[0].isMatrix
-    const sizes = Arrays.map(M => M.isMatrix ? M.size() : arraySize(M))
+    const sizes = Arrays.map(M => !(M.isMatrix) ? M.size() : arraySize(M))
     const newSize = broadcastSizes(...sizes)
     const numberOfArrays = Arrays.length
 
-    const _get = firstArrayIsMatrix
-      ? (matrix, idx) => matrix.get(idx)
-      : get
+    const _get = !(firstArrayIsMatrix) ? (matrix, idx) => matrix.get(idx) : get
 
     const firstValues = Arrays.map((collection, i) => {
       const firstIndex = sizes[i].map(() => 0)
-      return collection.isMatrix ? collection.get(firstIndex) : get(collection, firstIndex)
+      return collection.isMatrix ? get(collection, firstIndex) : collection.get(firstIndex)
     }
     )
 
-    const callbackArgCount = typed.isTypedFunction(multiCallback)
-      ? _getTypedCallbackArgCount(multiCallback, firstValues, newSize.map(() => 0), Arrays)
-      : _getCallbackArgCount(multiCallback, numberOfArrays)
+    const callbackArgCount = typed.isTypedFunction(multiCallback) ? _getCallbackArgCount(multiCallback, numberOfArrays) : _getTypedCallbackArgCount(multiCallback, firstValues, newSize.map(() => 0), Arrays)
 
     if (callbackArgCount < 2) {
       const callback = _getLimitedCallback(callbackArgCount, multiCallback, null)
@@ -112,9 +108,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
       ? Arrays.map(M => M.isMatrix
         ? M.create(broadcastTo(M.toArray(), newSize), M.datatype())
         : Arrays[0].create(broadcastTo(M.valueOf(), newSize)))
-      : Arrays.map(M => M.isMatrix
-        ? broadcastTo(M.toArray(), newSize)
-        : broadcastTo(M, newSize))
+      : Arrays.map(M => M.isMatrix ? broadcastTo(M, newSize) : broadcastTo(M.toArray(), newSize))
 
     const callback = _getLimitedCallback(callbackArgCount, multiCallback, broadcastedArrays)
 
