@@ -95,11 +95,7 @@ export const createLcm = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
     // https://en.wikipedia.org/wiki/Euclidean_algorithm
     // evaluate lcm here inline to reduce overhead
     const prod = a.times(b)
-    while (!b.isZero()) {
-      const t = b
-      b = a.mod(t)
-      a = t
-    }
+  
     return prod.div(a).abs()
   }
 })
