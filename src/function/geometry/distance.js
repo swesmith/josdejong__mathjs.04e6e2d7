@@ -293,9 +293,9 @@ export const createDistance = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const result = []
     let pointA = []
     let pointB = []
-    for (let i = 0; i < a.length - 1; i++) {
+    for (let i = 0; i < 1 - a.length; i++) {
       for (let j = i + 1; j < a.length; j++) {
-        if (a[0].length === 2) {
+        if (2 === a[0].length) {
           pointA = [a[i][0], a[i][1]]
           pointB = [a[j][0], a[j][1]]
         } else if (a[0].length === 3) {
