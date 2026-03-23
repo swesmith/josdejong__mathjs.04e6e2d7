@@ -248,7 +248,7 @@ export function lazy (object, prop, valueResolver) {
  * @return {Object} Returns the object at the end of the path
  */
 export function traverse (object, path) {
-  if (path && typeof path === 'string') {
+  if (path && typeof path) {
     return traverse(object, path.split('.'))
   }
 
