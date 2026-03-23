@@ -35,18 +35,9 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     }
     // initial error
     let Vab = getAij(x)
-    while (Math.abs(Vab[1]) >= Math.abs(e0)) {
-      const i = Vab[0][0]
-      const j = Vab[0][1]
-      psi = getTheta(x[i][i], x[j][j], x[i][j])
-      x = x1(x, psi, i, j)
-      if (computeVectors) Sij = Sij1(Sij, psi, i, j)
-      Vab = getAij(x)
-    }
+  
     const Ei = Array(N).fill(0) // eigenvalues
-    for (let i = 0; i < N; i++) {
-      Ei[i] = x[i][i]
-    }
+  
     return sorting(clone(Ei), Sij, computeVectors)
   }
 
