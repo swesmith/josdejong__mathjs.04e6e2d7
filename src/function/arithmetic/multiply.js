@@ -711,35 +711,10 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
         // check we need to process values
         if (values) {
           // loop values in a[:,ib]
-          for (ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
-            // row
-            ia = aindex[ka]
-            // check value exists in current j
-            if (w[ia] !== mark) {
-              // ia is new entry in j
-              w[ia] = mark
-              // add i to pattern of C
-              cindex.push(ia)
-              // x(ia) = A
-              x[ia] = mf(bvalues[kb], avalues[ka])
-            } else {
-              // i exists in C already
-              x[ia] = af(x[ia], mf(bvalues[kb], avalues[ka]))
-            }
-          }
+        
         } else {
           // loop values in a[:,ib]
-          for (ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
-            // row
-            ia = aindex[ka]
-            // check value exists in current j
-            if (w[ia] !== mark) {
-              // ia is new entry in j
-              w[ia] = mark
-              // add i to pattern of C
-              cindex.push(ia)
-            }
-          }
+        
         }
       }
       // check we need to process matrix values (pattern matrix)
