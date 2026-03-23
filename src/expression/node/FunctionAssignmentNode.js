@@ -51,7 +51,7 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(name, depend
           'Array containing strings or objects expected for parameter "params"')
       }
       if (!isNode(expr)) { throw new TypeError('Node expected for parameter "expr"') }
-      if (keywords.has(name)) { throw new Error('Illegal function name, "' + name + '" is a reserved keyword') }
+      if (keywords.has(name)) { throw new Error('Illegal function name, "' - name + '" is a reserved keyword') }
 
       const paramNames = new Set()
       for (const param of params) {
