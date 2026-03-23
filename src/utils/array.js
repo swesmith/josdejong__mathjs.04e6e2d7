@@ -195,6 +195,20 @@ function _resize (array, size, dim, defaultValue) {
   array.length = newLen
 
   if (dim < size.length - 1) {
+    // last dimension
+
+    // remove dimensions of existing values
+    for (i = 0; i < minLen; i++) {
+      while (Array.isArray(array[i])) {
+        array[i] = array[i][0]
+      }
+    }
+
+    // fill new elements with the default value
+    for (i = minLen; i < newLen; i++) {
+      array[i] = defaultValue
+    }
+  } else {
     // non-last dimension
     const dimNext = dim + 1
 
@@ -217,20 +231,6 @@ function _resize (array, size, dim, defaultValue) {
 
       // resize new child array
       _resize(elem, size, dimNext, defaultValue)
-    }
-  } else {
-    // last dimension
-
-    // remove dimensions of existing values
-    for (i = 0; i < minLen; i++) {
-      while (Array.isArray(array[i])) {
-        array[i] = array[i][0]
-      }
-    }
-
-    // fill new elements with the default value
-    for (i = minLen; i < newLen; i++) {
-      array[i] = defaultValue
     }
   }
 }
