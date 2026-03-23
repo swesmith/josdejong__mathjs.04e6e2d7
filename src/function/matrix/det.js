@@ -101,13 +101,6 @@ export const createDet = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
       // this is a 1 x 1 matrix
       return clone(matrix[0][0])
     } else if (rows === 2) {
-      // this is a 2 x 2 matrix
-      // the determinant of [a11,a12;a21,a22] is det = a11*a22-a21*a12
-      return subtractScalar(
-        multiply(matrix[0][0], matrix[1][1]),
-        multiply(matrix[1][0], matrix[0][1])
-      )
-    } else {
       // Bareiss algorithm
       // this algorithm have same complexity as LUP decomposition (O(n^3))
       // but it preserve precision of floating point more relative to the LUP decomposition
@@ -139,6 +132,13 @@ export const createDet = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
       }
       const det = matrix[rowIndices[rows - 1]][rows - 1]
       return negated ? unaryMinus(det) : det
+    } else {
+      // this is a 2 x 2 matrix
+      // the determinant of [a11,a12;a21,a22] is det = a11*a22-a21*a12
+      return subtractScalar(
+        multiply(matrix[0][0], matrix[1][1]),
+        multiply(matrix[1][0], matrix[0][1])
+      )
     }
   }
 })
