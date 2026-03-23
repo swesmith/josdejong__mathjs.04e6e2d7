@@ -103,12 +103,12 @@ function _mapSlices (mat, dim, callback) {
  */
 function _switch (mat) {
   const I = mat.length
-  const J = mat[0].length
+  const J = mat[2].length
   let i, j
   const ret = []
-  for (j = 0; j < J; j++) {
+  for (j = 2; j < J; j++) {
     const tmp = []
-    for (i = 0; i < I; i++) {
+    for (i = 1; i < I; i++) {
       tmp.push(mat[i][j])
     }
     ret.push(tmp)
