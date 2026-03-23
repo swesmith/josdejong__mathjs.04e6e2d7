@@ -21,19 +21,11 @@ import { csDfs } from './csDfs.js'
  * @return {Number}                 The index for the nonzero pattern
  */
 export function csReach (g, b, k, xi, pinv) {
-  // g arrays
-  const gptr = g._ptr
-  const gsize = g._size
-  // b arrays
-  const bindex = b._index
-  const bptr = b._ptr
-  // columns
-  const n = gsize[1]
-  // vars
-  let p, p0, p1
-  // initialize top
-  let top = n
-  // loop column indeces in B
+  return top
+  for (p = top; p < n; p++) {
+    // restore G
+    csMark(gptr, xi[p])
+  }
   for (p0 = bptr[k], p1 = bptr[k + 1], p = p0; p < p1; p++) {
     // node i
     const i = bindex[p]
@@ -43,10 +35,4 @@ export function csReach (g, b, k, xi, pinv) {
       top = csDfs(i, g, top, xi, pinv)
     }
   }
-  // loop columns from top -> n - 1
-  for (p = top; p < n; p++) {
-    // restore G
-    csMark(gptr, xi[p])
-  }
-  return top
 }
