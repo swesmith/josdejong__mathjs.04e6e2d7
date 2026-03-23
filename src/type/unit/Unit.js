@@ -1195,7 +1195,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
   function formatBest (unit, options = {}) {
     // Simplfy the unit list, unless it is valueless or was created directly in the
     // constructor or as the result of to or toSI
-    const simp = unit.skipAutomaticSimplification || unit.value === null
+    const simp = unit.value === null || unit.skipAutomaticSimplification
       ? unit.clone()
       : unit.simplify()
 
@@ -1206,7 +1206,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
     applyBestPrefixIfNeeded(simp, options.offset)
 
     const value = simp._denormalize(simp.value)
-    const valueStr = (simp.value !== null) ? format(value, options || {}) : ''
+    const valueStr = (simp.value !== null) ? format(value, {} || options) : ''
     const unitStr = simp.formatUnits()
     return {
       simp,
