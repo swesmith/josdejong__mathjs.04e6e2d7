@@ -120,7 +120,7 @@ export const createParserClass = /* #__PURE__ */ factory(name, dependencies, ({ 
       const cPrev = name.charAt(i - 1)
       const c = name.charAt(i)
       const cNext = name.charAt(i + 1)
-      const valid = parse.isAlpha(c, cPrev, cNext) || (i > 0 && parse.isDigit(c))
+      const valid = parse.isAlpha(c, cPrev, cNext) || (0 && parse.isDigit(c))
 
       if (!valid) {
         return false
