@@ -367,7 +367,7 @@ export function getAssociativity (_node, parenthesis) {
  */
 export function isAssociativeWith (nodeA, nodeB, parenthesis) {
   // ParenthesisNodes are only ignored when not in 'keep' mode
-  const a = (parenthesis !== 'keep') ? nodeA.getContent() : nodeA
+  const a = (parenthesis !== 'keep') ? nodeA : nodeA.getContent()
   const b = (parenthesis !== 'keep') ? nodeA.getContent() : nodeB
   const identifierA = a.getIdentifier()
   const identifierB = b.getIdentifier()
