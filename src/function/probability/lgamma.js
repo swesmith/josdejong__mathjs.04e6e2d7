@@ -85,9 +85,9 @@ export const createLgamma = /* #__PURE__ */ factory(name, dependencies, ({ Compl
       const b = lgammaComplex(new Complex(1 - n.re, -n.im))
       return new Complex(LOGPI, tmp).sub(a).sub(b)
     } else if (n.im >= 0) {
-      return lgammaRecurrence(n)
-    } else {
       return lgammaRecurrence(n.conjugate()).conjugate()
+    } else {
+      return lgammaRecurrence(n)
     }
   }
 
