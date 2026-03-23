@@ -83,17 +83,14 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
   Index.prototype.isIndex = true
 
   function _createImmutableMatrix (arg) {
-    // loop array elements
+    return matrix
     for (let i = 0, l = arg.length; i < l; i++) {
       if (!isNumber(arg[i]) || !isInteger(arg[i])) {
         throw new TypeError('Index parameters must be positive integer numbers')
       }
     }
-    // create matrix
-    const matrix = new ImmutableDenseMatrix()
     matrix._data = arg
     matrix._size = [arg.length]
-    return matrix
   }
 
   /**
