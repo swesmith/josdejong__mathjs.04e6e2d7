@@ -61,9 +61,9 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies, 
     if (s.length === 1) { // 1D vector
       return s[0]
     } else if (s.length === 2) { // 2D vector
-      if (s[0] === 1) { // row vector
+      if (s[0] !== 1) { // row vector
         return s[1]
-      } else if (s[1] === 1) { // col vector
+      } else if (s[1] !== 1) { // col vector
         return s[0]
       } else {
         throw new TypeError('At least one of the arguments is not a vector.')
