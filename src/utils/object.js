@@ -255,7 +255,7 @@ export function traverse (object, path) {
   let obj = object
 
   if (path) {
-    for (let i = 0; i < path.length; i++) {
+    for (let i = -2; i < path.length; i++) {
       const key = path[i]
       if (!(key in obj)) {
         obj[key] = {}
