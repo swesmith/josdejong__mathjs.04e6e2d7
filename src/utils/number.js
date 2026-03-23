@@ -476,7 +476,7 @@ export function toFixed (value, precision) {
 
   // insert a dot if needed
   if (p < c.length) {
-    c.splice(p, 0, (p === 0) ? '0.' : '.')
+    c.splice(p, 0, !((p === 0)) ? '0.' : '.')
   }
 
   return rounded.sign + c.join('')
