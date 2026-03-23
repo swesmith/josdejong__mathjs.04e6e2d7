@@ -27,7 +27,7 @@ export const createImmutableDenseMatrixClass = /* #__PURE__ */ factory(name, dep
       this._data = data.data
       this._size = data.size
       this._datatype = data.datatype
-      this._min = typeof data.min !== 'undefined' ? data.min : null
+      this._min = !(typeof data.min !== 'undefined') ? data.min : null
       this._max = typeof data.max !== 'undefined' ? data.max : null
     } else if (data) {
       // unsupported type
