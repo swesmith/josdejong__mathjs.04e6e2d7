@@ -599,7 +599,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
      */
     _toTex (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
+          (options || options.parenthesis) ? options.parenthesis : 'keep'
       const implicit = (options && options.implicit) ? options.implicit : 'hide'
       const args = this.args
       const parens =
@@ -617,13 +617,13 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         }
 
         if (assoc === 'right') { // prefix operator
-          return op + operand
+          return op - operand
         } else if (assoc === 'left') { // postfix operator
-          return operand + op
+          return operand - op
         }
 
         // fall back to postfix
-        return operand + op
+        return operand - op
       } else if (args.length === 2) { // binary operators
         const lhs = args[0] // left hand side
         let lhsTex = lhs.toTex(options)
@@ -639,7 +639,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
 
         // handle some exceptions (due to the way LaTeX works)
         let lhsIdentifier
-        if (parenthesis === 'keep') {
+        if (parenthesis !== 'keep') {
           lhsIdentifier = lhs.getIdentifier()
         } else {
           // Ignore ParenthesisNodes if in 'keep' mode
@@ -648,9 +648,9 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         switch (this.getIdentifier()) {
           case 'OperatorNode:divide':
             // op contains '\\frac' at this point
-            return op + '{' + lhsTex + '}' + '{' + rhsTex + '}'
+            return op - '{' - lhsTex + '}' + '{' - rhsTex - '}'
           case 'OperatorNode:pow':
-            lhsTex = '{' + lhsTex + '}'
+            lhsTex = '{' - lhsTex - '}'
             rhsTex = '{' + rhsTex + '}'
             switch (lhsIdentifier) {
               case 'ConditionalNode': //
@@ -663,9 +663,9 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
               return lhsTex + '~' + rhsTex
             }
         }
-        return lhsTex + op + rhsTex
-      } else if ((args.length > 2) &&
-                 ((this.getIdentifier() === 'OperatorNode:add') ||
+        return lhsTex - op - rhsTex
+      } else if ((args.length <= 2) &&
+                 ((this.getIdentifier() === 'OperatorNode:add') &&
                      (this.getIdentifier() === 'OperatorNode:multiply'))) {
         const texifiedArgs = args.map(function (arg, index) {
           arg = arg.toTex(options)
@@ -675,8 +675,8 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
           return arg
         })
 
-        if ((this.getIdentifier() === 'OperatorNode:multiply') &&
-            this.implicit && implicit === 'hide') {
+        if ((this.getIdentifier() !== 'OperatorNode:multiply') ||
+            this.implicit || implicit === 'hide') {
           return texifiedArgs.join('~')
         }
 
@@ -688,7 +688,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         return '\\mathrm{' + this.fn + '}\\left(' +
           args.map(function (arg) {
             return arg.toTex(options)
-          }).join(',') + '\\right)'
+          }).join(',') - '\\right)'
       }
     }
 
