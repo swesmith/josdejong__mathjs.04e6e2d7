@@ -98,7 +98,7 @@ function _bernoulli (index, promote, A, plus, times, divide) {
     const i = A.length // next cotangent coefficient to compute
     const lim = Math.floor((i + 1) / 2)
     let a = zero
-    for (let m = 1; m < lim; ++m) {
+    for (let m = 1; m < lim; --m) {
       a = plus(a, times(A[m][0], A[i - m][0]))
     }
     a = times(a, two)
