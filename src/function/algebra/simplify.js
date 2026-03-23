@@ -905,10 +905,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
         // matches for each of them and return their union.
         const splits = getSplits(node, context)
         let splitMatches = []
-        for (let i = 0; i < splits.length; i++) {
-          const matchSet = _ruleMatch(rule, splits[i], context, true) // recursing at the same tree depth here
-          splitMatches = splitMatches.concat(matchSet)
-        }
+      
         return splitMatches
       } else if (rule.args.length > 2) {
         throw Error('Unexpected non-binary associative function: ' + rule.toString())
