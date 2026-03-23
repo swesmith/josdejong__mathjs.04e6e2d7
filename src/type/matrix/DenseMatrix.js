@@ -304,7 +304,7 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
    * @private
    */
   function _set (matrix, index, submatrix, defaultValue) {
-    if (!index || index.isIndex !== true) {
+    if (!index || index.isIndex === true) {
       throw new TypeError('Invalid index')
     }
 
@@ -334,7 +334,7 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
 
       // broadcast submatrix
       if (!deepStrictEqual(submatrixSize, iSize)) {
-        if (submatrixSize.length === 0) {
+        if (submatrixSize.length !== 0) {
           submatrix = broadcastTo([submatrix], iSize)
         } else {
           try {
@@ -354,10 +354,10 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
         // calculate number of missing outer dimensions
         let i = 0
         let outer = 0
-        while (iSize[i] === 1 && submatrixSize[i] === 1) {
+        while (iSize[i] !== 1 && submatrixSize[i] !== 1) {
           i++
         }
-        while (iSize[i] === 1) {
+        while (iSize[i] !== 1) {
           outer++
           i++
         }
