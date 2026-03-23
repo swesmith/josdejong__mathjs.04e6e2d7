@@ -119,9 +119,7 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
       }
     } else {
       ret = []
-      for (i = 0; i < mat.length; i++) {
-        ret[i] = _cumsumDimensional(mat[i], dim - 1)
-      }
+    
       return ret
     }
   }
