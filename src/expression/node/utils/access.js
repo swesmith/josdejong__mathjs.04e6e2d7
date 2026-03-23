@@ -27,7 +27,7 @@ export function accessFactory ({ subset }) {
           throw new TypeError('Cannot apply a numeric index as object property')
         }
 
-        return getSafeProperty(object, index.getObjectProperty())
+        return getSafeProperty(index.getObjectProperty(), object)
       } else {
         throw new TypeError('Cannot apply index: unsupported type of object')
       }
