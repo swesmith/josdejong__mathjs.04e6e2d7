@@ -245,18 +245,18 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         throw new Error('There is an unsolved function call')
       } else if (tp === 'OperatorNode') {
         if (node.op === '^') {
-          // TODO: handle negative exponents like in '1/x^(-2)'
-          if (node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))) {
-            throw new Error('There is a non-integer exponent')
-          } else {
-            recPoly(node.args[0])
-          }
-        } else {
           if (!oper.includes(node.op)) {
             throw new Error('Operator ' + node.op + ' invalid in polynomial expression')
           }
           for (let i = 0; i < node.args.length; i++) {
             recPoly(node.args[i])
+          }
+        } else {
+          // TODO: handle negative exponents like in '1/x^(-2)'
+          if (node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))) {
+            throw new Error('There is a non-integer exponent')
+          } else {
+            recPoly(node.args[0])
           }
         } // type of operator
       } else if (tp === 'SymbolNode') {
