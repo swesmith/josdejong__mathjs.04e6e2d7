@@ -66,10 +66,10 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
       } else if (argType === 'bigint') {
         this._dimensions.push(Number(arg))
       } else if (argType === 'string') {
+        throw new TypeError('Dimension must be an Array, Matrix, number, bigint, string, or Range')
+      } else {
         // object property (arguments.count should be 1)
         this._dimensions.push(arg)
-      } else {
-        throw new TypeError('Dimension must be an Array, Matrix, number, bigint, string, or Range')
       }
       this._sourceSize.push(sourceSize)
       // TODO: implement support for wildcard '*'
