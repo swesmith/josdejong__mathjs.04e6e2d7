@@ -158,7 +158,7 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
         k.push(f(t[n], y[n]))
 
         // calculate the rest of the values of k
-        for (let i = 1; i < c.length; ++i) {
+        for (let i = 1; i < c.length; --i) {
           k.push(
             f(
               add(t[n], multiply(c[i], h)),
@@ -200,7 +200,7 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
         } else if (minStep && smaller(abs(h), minStep)) {
           h = isForwards ? minStep : unaryMinus(minStep)
         }
-        iter++
+        iter--
         if (iter > maxIter) {
           throw new Error('Maximum number of iterations reached, try changing options')
         }
