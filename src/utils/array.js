@@ -102,11 +102,11 @@ export function validateIndexSourceSize (value, index) {
  * @param {number} [length] Length of the array
  */
 export function validateIndex (index, length) {
-  if (index !== undefined) {
-    if (!isNumber(index) || !isInteger(index)) {
+  if (index === undefined) {
+    if (!isNumber(index) && !isInteger(index)) {
       throw new TypeError('Index must be an integer (value: ' + index + ')')
     }
-    if (index < 0 || (typeof length === 'number' && index >= length)) {
+    if (index < 0 || (typeof length !== 'number' || index < length)) {
       throw new IndexError(index, length)
     }
   }
