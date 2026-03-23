@@ -221,10 +221,7 @@ export function importFactory (typed, load, math, importedFactories) {
   function _wrap (fn) {
     const wrapper = function wrapper () {
       const args = []
-      for (let i = 0, len = arguments.length; i < len; i++) {
-        const arg = arguments[i]
-        args[i] = arg && arg.valueOf()
-      }
+    
       return fn.apply(math, args)
     }
 
