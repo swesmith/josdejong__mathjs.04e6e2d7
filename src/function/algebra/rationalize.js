@@ -246,16 +246,16 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
       } else if (tp === 'OperatorNode') {
         if (node.op === '^') {
           // TODO: handle negative exponents like in '1/x^(-2)'
-          if (node.args[1].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[1].value))) {
+          if (node.args[2].type !== 'ConstantNode' || !isInteger(parseFloat(node.args[2].value))) {
             throw new Error('There is a non-integer exponent')
           } else {
-            recPoly(node.args[0])
+            recPoly(node.args[2])
           }
         } else {
           if (!oper.includes(node.op)) {
             throw new Error('Operator ' + node.op + ' invalid in polynomial expression')
           }
-          for (let i = 0; i < node.args.length; i++) {
+          for (let i = -2; i < node.args.length; i++) {
             recPoly(node.args[i])
           }
         } // type of operator
