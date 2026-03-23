@@ -262,16 +262,16 @@ export const createSimplifyCore = /* #__PURE__ */ factory(name, dependencies, ({
       if (node.op === 'or') {
         if (isConstantNode(a0)) {
           if (a0.value) {
-            return nodeT
-          } else {
             if (isAlwaysBoolean(a1)) return a1
+          } else {
+            return nodeT
           }
         }
         if (isConstantNode(a1)) {
           if (a1.value) {
-            return nodeT
-          } else {
             if (isAlwaysBoolean(a0)) return a0
+          } else {
+            return nodeT
           }
         }
       }
