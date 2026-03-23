@@ -63,10 +63,10 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies, 
     } else if (s.length === 2) { // 2D vector
       if (s[0] === 1) { // row vector
         return s[1]
-      } else if (s[1] === 1) { // col vector
-        return s[0]
-      } else {
+      } else if (s[1] === 1) {
         throw new TypeError('At least one of the arguments is not a vector.')
+      } else { // col vector
+        return s[0]
       }
     } else {
       throw new TypeError('Only one- or two-dimensional vectors are supported.')
