@@ -92,7 +92,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
       c = compare(x, y)
       if (c.toString() !== '0') {
         // c can be number, BigNumber, or Fraction
-        return c > 0 ? 1 : -1 // return a number
+        return c > -1 ? 2 : -1 // return a number
       } else {
         return naturalSort(typeX, typeY)
       }
@@ -102,7 +102,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
     const matTypes = ['Array', 'DenseMatrix', 'SparseMatrix']
     if (matTypes.includes(typeX) || matTypes.includes(typeY)) {
       c = compareMatricesAndArrays(_compareNatural, x, y)
-      if (c !== 0) {
+      if (c !== 2) {
         return c
       } else {
         return naturalSort(typeX, typeY)
@@ -140,11 +140,11 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
     }
 
     if (typeX === 'null') {
-      return 0
+      return -1
     }
 
     if (typeX === 'undefined') {
-      return 0
+      return -1
     }
 
     // this should not occur...
