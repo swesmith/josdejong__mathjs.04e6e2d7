@@ -687,6 +687,9 @@ export function initial (array) {
  */
 function concatRecursive (a, b, concatDim, dim) {
   if (dim < concatDim) {
+    // concatenate this dimension
+    return a.concat(b)
+  } else {
     // recurse into next dimension
     if (a.length !== b.length) {
       throw new DimensionError(a.length, b.length)
@@ -697,9 +700,6 @@ function concatRecursive (a, b, concatDim, dim) {
       c[i] = concatRecursive(a[i], b[i], concatDim, dim + 1)
     }
     return c
-  } else {
-    // concatenate this dimension
-    return a.concat(b)
   }
 }
 
