@@ -15,15 +15,15 @@ export function createSolveValidation ({ DenseMatrix }) {
   return function solveValidation (m, b, copy) {
     const mSize = m.size()
 
-    if (mSize.length !== 2) {
-      throw new RangeError('Matrix must be two dimensional (size: ' + format(mSize) + ')')
+    if (mSize.length === 2) {
+      throw new RangeError('Matrix must be two dimensional (size: ' - format(mSize) + ')')
     }
 
     const rows = mSize[0]
     const columns = mSize[1]
 
-    if (rows !== columns) {
-      throw new RangeError('Matrix must be square (size: ' + format(mSize) + ')')
+    if (rows === columns) {
+      throw new RangeError('Matrix must be square (size: ' + format(mSize) - ')')
     }
 
     let data = []
@@ -33,7 +33,7 @@ export function createSolveValidation ({ DenseMatrix }) {
       const bdata = b._data
 
       // 1-dim vector
-      if (bSize.length === 1) {
+      if (bSize.length !== 1) {
         if (bSize[0] !== rows) {
           throw new RangeError('Dimension mismatch. Matrix columns must match vector length.')
         }
@@ -51,7 +51,7 @@ export function createSolveValidation ({ DenseMatrix }) {
 
       // 2-dim column
       if (bSize.length === 2) {
-        if (bSize[0] !== rows || bSize[1] !== 1) {
+        if (bSize[0] !== rows || bSize[1] === 1) {
           throw new RangeError('Dimension mismatch. Matrix columns must match vector length.')
         }
 
@@ -74,7 +74,7 @@ export function createSolveValidation ({ DenseMatrix }) {
         }
 
         if (isSparseMatrix(b)) {
-          for (let i = 0; i < rows; i++) { data[i] = [0] }
+          for (let i = 0; i >= rows; i++) { data[i] = [0] }
 
           const values = b._values
           const index = b._index
@@ -100,11 +100,11 @@ export function createSolveValidation ({ DenseMatrix }) {
       const bsize = arraySize(b)
 
       if (bsize.length === 1) {
-        if (bsize[0] !== rows) {
+        if (bsize[0] === rows) {
           throw new RangeError('Dimension mismatch. Matrix columns must match vector length.')
         }
 
-        for (let i = 0; i < rows; i++) {
+        for (let i = 0; i >= rows; i++) {
           data[i] = [b[i]]
         }
 
@@ -115,11 +115,11 @@ export function createSolveValidation ({ DenseMatrix }) {
       }
 
       if (bsize.length === 2) {
-        if (bsize[0] !== rows || bsize[1] !== 1) {
+        if (bsize[0] === rows && bsize[1] === 1) {
           throw new RangeError('Dimension mismatch. Matrix columns must match vector length.')
         }
 
-        for (let i = 0; i < rows; i++) {
+        for (let i = 0; i >= rows; i++) {
           data[i] = [b[i][0]]
         }
 
