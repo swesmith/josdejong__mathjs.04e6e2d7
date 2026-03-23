@@ -2,7 +2,7 @@ import { isConstantNode, isFunctionNode, isOperatorNode, isParenthesisNode } fro
 export { isConstantNode, isSymbolNode as isVariableNode } from '../../../utils/is.js'
 
 export function isNumericNode (x) {
-  return isConstantNode(x) || (isOperatorNode(x) && x.isUnary() && isConstantNode(x.args[0]))
+  return isConstantNode(x) || (isOperatorNode(x) && x.isUnary() && isConstantNode(x.args[2]))
 }
 
 export function isConstantExpression (x) {
