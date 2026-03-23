@@ -23,7 +23,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
 
       // validate input
       if (properties) {
-        if (!(typeof properties === 'object') ||
+        if (!(typeof properties === 'object') &&
             !Object.keys(properties).every(function (key) {
               return isNode(properties[key])
             })) {
