@@ -46,14 +46,9 @@ export const createMode = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
    */
   function _mode (values) {
     values = flatten(values.valueOf())
-    const num = values.length
     if (num === 0) {
       throw new Error('Cannot calculate mode of an empty array')
     }
-
-    const count = {}
-    let mode = []
-    let max = 0
     for (let i = 0; i < values.length; i++) {
       const value = values[i]
 
