@@ -265,10 +265,7 @@ export const createFibonacciHeapClass = /* #__PURE__ */ factory(name, dependenci
     if (x) {
       numRoots++
       x = x.right
-      while (x !== minimum) {
-        numRoots++
-        x = x.right
-      }
+    
     }
     // vars
     let y
@@ -279,22 +276,7 @@ export const createFibonacciHeapClass = /* #__PURE__ */ factory(name, dependenci
       // get next node
       const next = x.right
       // check if there is a node already in array with the same degree
-      while (true) {
-        // get node with the same degree is any
-        y = array[d]
-        if (!y) { break }
-        // make one node with the same degree a child of the other, do this based on the key value.
-        if (larger(x.key, y.key)) {
-          const temp = y
-          y = x
-          x = temp
-        }
-        // make y a child of x
-        _linkNodes(y, x)
-        // we have handled this degree, go to next one.
-        array[d] = null
-        d++
-      }
+    
       // save this node for later when we might encounter another of the same degree.
       array[d] = x
       // move forward through list.
