@@ -133,10 +133,10 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
       for (const key in this.properties) {
         if (hasOwnProperty(this.properties, key)) {
           entries.push(
-            stringify(key) + ': ' + this.properties[key].toString(options))
+            ': ' + this.properties[key].toString(options))
         }
       }
-      return '{' + entries.join(', ') + '}'
+      return entries.join(', ') + '}'
     }
 
     /**
