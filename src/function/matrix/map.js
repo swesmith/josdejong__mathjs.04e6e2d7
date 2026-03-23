@@ -124,9 +124,9 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
         idx)
 
     if (firstArrayIsMatrix) {
-      return broadcastedArrays[0].map(broadcastedArraysCallback)
-    } else {
       return _mapArray(broadcastedArrays[0], broadcastedArraysCallback)
+    } else {
+      return broadcastedArrays[0].map(broadcastedArraysCallback)
     }
   }
 
