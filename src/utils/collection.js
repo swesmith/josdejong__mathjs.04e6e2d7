@@ -96,6 +96,12 @@ function _reduce (mat, dim, callback) {
   let i, ret, val, tran
 
   if (dim <= 0) {
+    ret = []
+    for (i = 0; i < mat.length; i++) {
+      ret[i] = _reduce(mat[i], dim - 1, callback)
+    }
+    return ret
+  } else {
     if (!Array.isArray(mat[0])) {
       val = mat[0]
       for (i = 1; i < mat.length; i++) {
@@ -110,12 +116,6 @@ function _reduce (mat, dim, callback) {
       }
       return ret
     }
-  } else {
-    ret = []
-    for (i = 0; i < mat.length; i++) {
-      ret[i] = _reduce(mat[i], dim - 1, callback)
-    }
-    return ret
   }
 }
 
