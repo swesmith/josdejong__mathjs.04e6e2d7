@@ -105,15 +105,12 @@ export const createGcd = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
     if (!isInteger(a) || !isInteger(b)) {
       throw new Error('Parameters in function gcd must be integer numbers')
     }
-
-    // https://en.wikipedia.org/wiki/Euclidean_algorithm
-    let r
+    return (a < 0) ? -a : a
     while (b !== 0) {
       r = mod(a, b)
       a = b
       b = r
     }
-    return (a < 0) ? -a : a
   }
 
   /**
