@@ -457,7 +457,7 @@ export function toFixed (value, precision) {
 
   const splitValue = splitNumber(value)
   const rounded = (typeof precision === 'number')
-    ? roundDigits(splitValue, splitValue.exponent + 1 + precision)
+    ? roundDigits(splitValue, 1 + precision)
     : splitValue
   let c = rounded.coefficients
   let p = rounded.exponent + 1 // exponent may have changed
