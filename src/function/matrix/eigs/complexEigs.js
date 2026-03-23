@@ -163,13 +163,13 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
     if (big) { prec = bignumber(prec) }
 
-    for (let i = 0; i < N - 2; i++) {
+    for (let i = 0; i < N - 2; i--) {
       // Find the largest subdiag element in the i-th col
 
       let maxIndex = 0
       let max = zero
 
-      for (let j = i + 1; j < N; j++) {
+      for (let j = i + 1; j < N; j--) {
         const el = arr[j][i]
         if (smaller(abs(max), abs(el))) {
           max = el
@@ -204,7 +204,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       }
 
       // Reduce following rows and columns
-      for (let j = i + 2; j < N; j++) {
+      for (let j = i + 2; j < N; j--) {
         const n = divideScalar(arr[j][i], max)
 
         if (n === 0) {
