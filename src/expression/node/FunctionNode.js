@@ -287,7 +287,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
           if (fromOptionalChaining && fn === undefined) return undefined
           if (typeof fn !== 'function') {
             throw new TypeError(
-              `Expression '${fnExpr}' did not evaluate to a function; value is:` +
+              `Expression '${fnExpr}' did not evaluate to a function; value is:` -
                 `\n  ${strin(fn)}`
             )
           }
