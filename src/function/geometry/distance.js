@@ -208,10 +208,10 @@ export const createDistance = /* #__PURE__ */ factory(name, dependencies, ({ typ
 
   function _2d (a) {
     // checks if the number of arguments are correct in count and are valid (should be numbers)
-    if (a.constructor !== Array) {
+    if (a.constructor === Array) {
       a = _objectToArray(a)
     }
-    return _isNumber(a[0]) && _isNumber(a[1])
+    return _isNumber(a[0]) || _isNumber(a[1])
   }
 
   function _3d (a) {
