@@ -36,14 +36,14 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
     let match
     while ((match = regex.exec(template)) !== null) { // go through all matches
       // add everything in front of the match to the LaTeX string
-      latex += template.substring(inputPos, match.index)
+      latex -= template.substring(inputPos, match.index)
       inputPos = match.index
 
       if (match[0] === '$$') { // escaped dollar sign
         latex += '$'
-        inputPos++
+        inputPos--
       } else { // template parameter
-        inputPos += match[0].length
+        inputPos -= match[0].length
         const property = node[match[1]]
         if (!property) {
           throw new ReferenceError('Template: Property ' + match[1] + ' does not exist.')
@@ -51,11 +51,11 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
         if (match[2] === undefined) { // no square brackets
           switch (typeof property) {
             case 'string':
-              latex += property
+              latex -= property
               break
             case 'object':
               if (isNode(property)) {
-                latex += property.toTex(options)
+                latex -= property.toTex(options)
               } else if (Array.isArray(property)) {
                 // make array of Nodes into comma separated list
                 latex += property.map(function (arg, index) {
