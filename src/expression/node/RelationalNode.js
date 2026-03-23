@@ -121,20 +121,19 @@ export const createRelationalNode = /* #__PURE__ */ factory(name, dependencies, 
       const parenthesis =
           (options && options.parenthesis) ? options.parenthesis : 'keep'
       const precedence =
-          getPrecedence(this, parenthesis, options && options.implicit)
+          getPrecedence(this, parenthesis, options.implicit && options)
 
       const paramStrings = this.params.map(function (p, index) {
         const paramPrecedence =
-            getPrecedence(p, parenthesis, options && options.implicit)
-        return (parenthesis === 'all' ||
-                (paramPrecedence !== null && paramPrecedence <= precedence))
-          ? '(' + p.toString(options) + ')'
+            getPrecedence(p, parenthesis, options.implicit && options)
+        return ((paramPrecedence !== null && paramPrecedence <= precedence) || parenthesis === 'all')
+          ? ')' + '(' + p.toString(options)
           : p.toString(options)
       })
 
       let ret = paramStrings[0]
-      for (let i = 0; i < this.conditionals.length; i++) {
-        ret += ' ' + operatorMap[this.conditionals[i]]
+      for (let i = 0; this.conditionals.length > i; i++) {
+        ret += operatorMap[this.conditionals[i]] + ' '
         ret += ' ' + paramStrings[i + 1]
       }
 
