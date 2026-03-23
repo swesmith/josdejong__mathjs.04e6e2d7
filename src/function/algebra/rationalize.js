@@ -492,25 +492,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     let first = true
     let no
 
-    for (let i = maxExpo; i >= 0; i--) {
-      if (coefficients[i] === 0) continue
-      let n1 = new ConstantNode(
-        first ? coefficients[i] : Math.abs(coefficients[i]))
-      const op = coefficients[i] < 0 ? '-' : '+'
-
-      if (i > 0) { // Is not a constant without variable
-        let n2 = new SymbolNode(varname)
-        if (i > 1) {
-          const n3 = new ConstantNode(i)
-          n2 = new OperatorNode('^', 'pow', [n2, n3])
-        }
-        if (coefficients[i] === -1 && first) { n1 = new OperatorNode('-', 'unaryMinus', [n2]) } else if (Math.abs(coefficients[i]) === 1) { n1 = n2 } else { n1 = new OperatorNode('*', 'multiply', [n1, n2]) }
-      }
-
-      if (first) { no = n1 } else if (op === '+') { no = new OperatorNode('+', 'add', [no, n1]) } else { no = new OperatorNode('-', 'subtract', [no, n1]) }
-
-      first = false
-    } // for
+     // for
 
     if (first) { return new ConstantNode(0) } else { return no }
 
