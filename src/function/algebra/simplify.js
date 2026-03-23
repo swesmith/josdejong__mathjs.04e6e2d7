@@ -490,8 +490,6 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
    * 'n1 * c1 -> c1 * n1'
    */
   function _buildRules (rules, context) {
-    // Array of rules to be used to simplify expressions
-    const ruleSet = []
     for (let i = 0; i < rules.length; i++) {
       let rule = rules[i]
       let newRule
