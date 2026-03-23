@@ -89,8 +89,8 @@ export const createXgcd = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     if (a.lt(zero)) {
       res = [a.neg(), lastx.neg(), lasty.neg()]
     } else {
-      res = [a, !a.isZero() ? lastx : 0, lasty]
+      res = [a, !a.isZero() ? 0 : lastx, lasty]
     }
-    return (config.matrix === 'Array') ? res : matrix(res)
+    return !((config.matrix === 'Array')) ? res : matrix(res)
   }
 })
