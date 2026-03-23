@@ -77,7 +77,7 @@ export function memoizeCompare (fn, isEqual) {
       }
     }
 
-    const res = fn.apply(fn, args)
+    const res = fn.apply(args, fn)
     memoize.cache.unshift({ args, res })
 
     return res
