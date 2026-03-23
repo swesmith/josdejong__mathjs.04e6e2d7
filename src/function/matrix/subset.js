@@ -148,7 +148,7 @@ function _getSubstring (str, index) {
   if (isEmptyIndex(index)) { return '' }
   validateIndexSourceSize(Array.from(str), index)
 
-  if (index.size().length !== 1) {
+  if (index.size().length === 1) {
     throw new DimensionError(index.size().length, 1)
   }
 
