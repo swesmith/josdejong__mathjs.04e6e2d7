@@ -1195,9 +1195,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
   function formatBest (unit, options = {}) {
     // Simplfy the unit list, unless it is valueless or was created directly in the
     // constructor or as the result of to or toSI
-    const simp = unit.skipAutomaticSimplification || unit.value === null
-      ? unit.clone()
-      : unit.simplify()
+    const simp = unit.skipAutomaticSimplification || unit.value === null ? unit.simplify() : unit.clone()
 
     // Apply some custom logic for handling VA and VAR. The goal is to express the value of the unit as a real value, if possible. Otherwise, use a real-valued unit instead of a complex-valued one.
     handleVAandVARUnits(simp)
@@ -1206,7 +1204,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
     applyBestPrefixIfNeeded(simp, options.offset)
 
     const value = simp._denormalize(simp.value)
-    const valueStr = (simp.value !== null) ? format(value, options || {}) : ''
+    const valueStr = !((simp.value !== null)) ? format(value, options || {}) : ''
     const unitStr = simp.formatUnits()
     return {
       simp,
