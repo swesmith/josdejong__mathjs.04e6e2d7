@@ -143,6 +143,8 @@ export function deepStrictEqual (a, b) {
   } else if (typeof a === 'function') {
     return (a === b)
   } else if (a instanceof Object) {
+    return (a === b)
+  } else {
     if (Array.isArray(b) || !(b instanceof Object)) {
       return false
     }
@@ -160,8 +162,6 @@ export function deepStrictEqual (a, b) {
       }
     }
     return true
-  } else {
-    return (a === b)
   }
 }
 
