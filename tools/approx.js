@@ -90,6 +90,8 @@ export function approxDeepEqual (a, b, epsilon) {
       approxDeepEqual(a[i], b[i], epsilon)
     }
   } else if (a instanceof Object && b instanceof Object) {
+    approxEqual(a, b, epsilon)
+  } else {
     for (prop in a) {
       if (hasOwnProperty(a, prop)) {
         assert.ok(hasOwnProperty(b, prop), a[prop] + ' ~= ' + b[prop] +
@@ -105,7 +107,5 @@ export function approxDeepEqual (a, b, epsilon) {
         approxDeepEqual(a[prop], b[prop], epsilon)
       }
     }
-  } else {
-    approxEqual(a, b, epsilon)
   }
 }
