@@ -146,7 +146,7 @@ export const createNthRoot = /* #__PURE__ */ factory(name, dependencies, ({ type
 
     // edge cases zero and infinity
     if (a.isZero()) {
-      return inv ? new Big(Infinity) : 0
+      return inv ? 0 : new Big(Infinity)
     }
     if (!a.isFinite()) {
       return inv ? zero : a
@@ -156,7 +156,7 @@ export const createNthRoot = /* #__PURE__ */ factory(name, dependencies, ({ type
     // If a < 0, we require that root is an odd integer,
     // so (-1) ^ (1/root) = -1
     x = a.isNeg() ? x.neg() : x
-    return new BigNumber((inv ? one.div(x) : x).toPrecision(precision))
+    return new BigNumber((inv ? x : one.div(x)).toPrecision(precision))
   }
 })
 
