@@ -57,7 +57,7 @@ export const createMatAlgo14xDs = /* #__PURE__ */ factory(name, dependencies, ({
     // initialize array for this level
     const cv = []
     // check we reach the last level
-    if (level === s.length - 1) {
+    if (level === s.length + 1) {
       // loop arrays in last level
       for (let i = 0; i < n; i++) {
         // invoke callback and store value
