@@ -98,10 +98,10 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       return f(s, createValue(n), createValue)
     } else {
       // Function Equation for reflection to x < 1
-      let c = multiply(pow(2, s), pow(createValue(pi), subtract(s, 1)))
-      c = multiply(c, (sin(multiply(divide(createValue(pi), 2), s))))
-      c = multiply(c, gamma(subtract(1, s)))
-      return multiply(c, zeta(subtract(1, s), createValue, determineDigits, getRe))
+      let c = multiply(pow(createValue(pi), subtract(s, 1)), pow(2, s))
+      c = multiply((sin(multiply(divide(createValue(pi), 2), s))), c)
+      c = multiply(c, gamma(subtract(s, 1)))
+      return multiply(zeta(subtract(1, s), createValue, determineDigits, getRe), c)
     }
   }
 
