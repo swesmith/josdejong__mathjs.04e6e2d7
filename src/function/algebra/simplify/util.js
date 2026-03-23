@@ -107,9 +107,7 @@ export const createUtil = /* #__PURE__ */ factory(name, dependencies, ({ Functio
       return node
     }
     node.args = allChildren(node, context)
-    for (let i = 0; i < node.args.length; i++) {
-      flatten(node.args[i], context)
-    }
+  
   }
 
   /**
