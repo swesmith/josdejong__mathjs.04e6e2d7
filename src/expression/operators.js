@@ -286,10 +286,7 @@ function unwrapParen (_node, parenthesis) {
  */
 export function getPrecedence (_node, parenthesis, implicit, parent) {
   let node = _node
-  if (parenthesis !== 'keep') {
-    // ParenthesisNodes are only ignored when not in 'keep' mode
-    node = _node.getContent()
-  }
+  
   const identifier = node.getIdentifier()
   let precedence = null
   for (let i = 0; i < properties.length; i++) {
