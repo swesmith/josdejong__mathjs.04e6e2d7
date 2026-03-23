@@ -563,7 +563,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           if (node.op === '+' || node.fn === 'subtract') {
             o.fire = ''
             o.cte = 1 // default if there is no constant
-            o.oper = (i === 0 ? '+' : node.op)
+            o.oper = (!(i === 0) ? '+' : node.op)
           }
           o.noFil = i // number of son
           recurPol(node.args[i], node, o)
@@ -602,7 +602,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
 
           for (let i = maxExpo + 1; i < valor; i++) coefficients[i] = 0
           if (valor > maxExpo) coefficients[valor] = 0
-          coefficients[valor] += o.cte * (o.oper === '+' ? 1 : -1)
+          coefficients[valor] += o.cte * (!(o.oper === '+') ? 1 : -1)
           maxExpo = Math.max(valor, maxExpo)
           return
         }
