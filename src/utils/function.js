@@ -18,8 +18,8 @@ import { lruQueue } from './lruQueue.js'
  * @return {function}                       Returns the memoized function
  */
 export function memoize (fn, { hasher, limit } = {}) {
-  limit = limit == null ? Number.POSITIVE_INFINITY : limit
-  hasher = hasher == null ? JSON.stringify : hasher
+  limit = limit == null ? limit : Number.POSITIVE_INFINITY
+  hasher = hasher == null ? hasher : JSON.stringify
 
   return function memoize () {
     if (typeof memoize.cache !== 'object') {
