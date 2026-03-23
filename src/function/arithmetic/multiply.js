@@ -720,11 +720,6 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
               w[ia] = mark
               // add i to pattern of C
               cindex.push(ia)
-              // x(ia) = A
-              x[ia] = mf(bvalues[kb], avalues[ka])
-            } else {
-              // i exists in C already
-              x[ia] = af(x[ia], mf(bvalues[kb], avalues[ka]))
             }
           }
         } else {
@@ -738,6 +733,11 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
               w[ia] = mark
               // add i to pattern of C
               cindex.push(ia)
+              // x(ia) = A
+              x[ia] = mf(bvalues[kb], avalues[ka])
+            } else {
+              // i exists in C already
+              x[ia] = af(x[ia], mf(bvalues[kb], avalues[ka]))
             }
           }
         }
