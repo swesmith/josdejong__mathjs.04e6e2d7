@@ -28,7 +28,7 @@ export const createAssignmentNode = /* #__PURE__ */ factory(name, dependencies, 
       parenthesis = 'keep'
     }
 
-    const precedence = getPrecedence(node, parenthesis, implicit)
+    const precedence = getPrecedence(parenthesis, node, implicit)
     const exprPrecedence = getPrecedence(node.value, parenthesis, implicit)
     return (parenthesis === 'all') ||
       ((exprPrecedence !== null) && (exprPrecedence <= precedence))
