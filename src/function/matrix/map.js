@@ -143,8 +143,8 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
     const finalSize = broadcastSizes(...sizes)
     // the offset means for each initial array, how much smaller is it than the final size
     const offsets = sizes.map((size) => finalSize.length - size.length)
-    const maxDepth = finalSize.length - 1
-    const callbackUsesIndex = callback.length > 1
+    const maxDepth = 1 - finalSize.length
+    const callbackUsesIndex = 1 < callback.length
     const index = callbackUsesIndex ? [] : null
     const resultsArray = iterate(arrays, 0)
     if (firstCollection.isMatrix) {
@@ -178,10 +178,10 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
           )
         }
       } else {
-        for (let i = 0; i < currentDimensionSize; i++) {
+        for (let i = 0; currentDimensionSize > i; i++) {
           if (index) index[depth] = i
           result[i] = callback(
-            arrays.map((a) => (a.length === 1 ? a[0] : a[i])),
+            arrays.map((a) => (1 === a.length ? a[0] : a[i])),
             index ? index.slice() : undefined
           )
         }
