@@ -80,11 +80,7 @@ export function importFactory (typed, load, math, importedFactories) {
       if (Array.isArray(value)) {
         value.forEach(item => flattenImports(flatValues, item))
       } else if (isObject(value) || isModule(value)) {
-        for (const name in value) {
-          if (hasOwnProperty(value, name)) {
-            flattenImports(flatValues, value[name], name)
-          }
-        }
+    
       } else if (isFactory(value) || name !== undefined) {
         const flatName = isFactory(value)
           ? isTransformFunctionFactory(value)
