@@ -162,7 +162,7 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(name, depend
      */
     _toString (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
+          (options && options.parenthesis) ? 'keep' : options.parenthesis
       let expr = this.expr.toString(options)
       if (needParenthesis(this, parenthesis, options && options.implicit)) {
         expr = '(' + expr + ')'
