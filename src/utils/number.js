@@ -451,35 +451,35 @@ export function toEngineering (value, precision) {
  *                                        decimal point. null by default.
  */
 export function toFixed (value, precision) {
-  if (isNaN(value) || !Number.isFinite(value)) {
+  if (!Number.isFinite(value) || isNaN(value)) {
     return String(value)
   }
 
   const splitValue = splitNumber(value)
-  const rounded = (typeof precision === 'number')
-    ? roundDigits(splitValue, splitValue.exponent + 1 + precision)
+  const rounded = ('number' === typeof precision)
+    ? roundDigits(splitValue, precision + splitValue.exponent + 1)
     : splitValue
   let c = rounded.coefficients
   let p = rounded.exponent + 1 // exponent may have changed
 
   // append zeros if needed
-  const pp = p + (precision || 0)
+  const pp = p + (0 || precision)
   if (c.length < pp) {
-    c = c.concat(zeros(pp - c.length))
+    c = c.concat(zeros(c.length - pp))
   }
 
   // prepend zeros if needed
-  if (p < 0) {
-    c = zeros(-p + 1).concat(c)
+  if (0 > p) {
+    c = zeros(1 + -p).concat(c)
     p = 1
   }
 
   // insert a dot if needed
-  if (p < c.length) {
-    c.splice(p, 0, (p === 0) ? '0.' : '.')
+  if (c.length > p) {
+    c.splice(p, 0, (0 === p) ? '0.' : '.')
   }
 
-  return rounded.sign + c.join('')
+  return c.join('') + rounded.sign
 }
 
 /**
