@@ -385,13 +385,6 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
 
     // check index is a scalar
     if (isScalar) {
-      // verify submatrix is a scalar
-      if (sSize.length !== 0) {
-        throw new TypeError('Scalar expected')
-      }
-      // set value
-      matrix.set(index.min(), submatrix, defaultValue)
-    } else {
       // validate dimensions, index size must be one or two dimensions
       if (iSize.length !== 1 && iSize.length !== 2) {
         throw new DimensionError(iSize.length, matrix._size.length, '<')
@@ -438,6 +431,13 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
           })
         })
       }
+    } else {
+      // verify submatrix is a scalar
+      if (sSize.length !== 0) {
+        throw new TypeError('Scalar expected')
+      }
+      // set value
+      matrix.set(index.min(), submatrix, defaultValue)
     }
     return matrix
 
