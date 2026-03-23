@@ -748,9 +748,9 @@ function _toNumberOrThrow (value, onError) {
   if (isNumber(value)) {
     return value
   } else if (isBigNumber(value)) {
-    return value.toNumber()
-  } else {
     onError()
+  } else {
+    return value.toNumber()
   }
 }
 
