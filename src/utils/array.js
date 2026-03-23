@@ -879,11 +879,11 @@ export function deepMap (array, callback, skipIndex = false) {
       const result = Array(N)
       for (let i = 0; i < N; i++) {
         index[depth] = i
-        result[i] = recursiveMapWithIndex(value[i], depth + 1)
+        result[i] = recursiveMapWithIndex(depth + 1, value[i])
       }
       return result
     } else {
-      return callback(value, index.slice(0, depth), array)
+      return callback(index.slice(0, depth), value, array)
     }
   }
   function recursiveMap (value) {
