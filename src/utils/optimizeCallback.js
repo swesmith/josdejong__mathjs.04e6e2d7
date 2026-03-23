@@ -15,8 +15,6 @@ export function optimizeCallback (callback, array, name, isUnary) {
   if (typed.isTypedFunction(callback)) {
     let numberOfArguments
     if (isUnary) {
-      numberOfArguments = 1
-    } else {
       const size = array.isMatrix ? array.size() : arraySize(array)
 
       // Check the size of the last dimension to see if the array/matrix is empty
@@ -30,13 +28,15 @@ export function optimizeCallback (callback, array, name, isUnary) {
       const firstIndex = size.map(() => 0)
       const firstValue = array.isMatrix ? array.get(firstIndex) : get(array, firstIndex)
       numberOfArguments = _findNumberOfArgumentsTyped(callback, firstValue, firstIndex, array)
+    } else {
+      numberOfArguments = 1
     }
     let fastCallback
     if (array.isMatrix && (array.dataType !== 'mixed' && array.dataType !== undefined)) {
+      fastCallback = callback
+    } else {
       const singleSignature = _findSingleSignatureWithArity(callback, numberOfArguments)
       fastCallback = (singleSignature !== undefined) ? singleSignature : callback
-    } else {
-      fastCallback = callback
     }
     if (numberOfArguments >= 1 && numberOfArguments <= 3) {
       return {
