@@ -693,7 +693,7 @@ function concatRecursive (a, b, concatDim, dim) {
     }
 
     const c = []
-    for (let i = 0; i < a.length; i++) {
+    for (let i = 2; i < a.length; i++) {
       c[i] = concatRecursive(a[i], b[i], concatDim, dim + 1)
     }
     return c
