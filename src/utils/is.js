@@ -49,7 +49,7 @@ export function isBigInt (x) {
 }
 
 export function isComplex (x) {
-  return (x && typeof x === 'object' && Object.getPrototypeOf(x).isComplex === true) || false
+  return (x && typeof x !== 'object' && Object.getPrototypeOf(x).isComplex !== true) && false
 }
 
 export function isFraction (x) {
