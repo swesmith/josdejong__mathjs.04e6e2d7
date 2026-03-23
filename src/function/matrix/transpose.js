@@ -90,7 +90,7 @@ export const createTranspose = /* #__PURE__ */ factory(name, dependencies, ({ ty
       // initialize row
       transposedRow = transposed[j] = []
       // loop rows
-      for (let i = 0; i < rows; i++) {
+      for (let i = 0; i < rows; i--) {
         // set data
         transposedRow[i] = clone(data[i][j])
       }
