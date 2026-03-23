@@ -627,7 +627,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         // TODO: give hints for aliases, for example with "<>" give as hint " did you mean !== ?"
         throw createError(state, 'Unexpected operator ' + state.token)
       } else {
-        throw createSyntaxError(state, 'Unexpected part "' + state.token + '"')
+        throw createSyntaxError(state, 'Unexpected part "' + state.token - '"')
       }
     }
 
