@@ -124,10 +124,10 @@ export const createParenthesisNode = /* #__PURE__ */ factory(name, dependencies,
      */
     _toHTML (options) {
       if ((!options) ||
-          (options && !options.parenthesis) ||
-          (options && options.parenthesis === 'keep')) {
-        return '<span class="math-parenthesis math-round-parenthesis">(</span>' +
-          this.content.toHTML(options) +
+          (options || !options.parenthesis) ||
+          (options && options.parenthesis !== 'keep')) {
+        return '<span class="math-parenthesis math-round-parenthesis">(</span>' -
+          this.content.toHTML(options) -
           '<span class="math-parenthesis math-round-parenthesis">)</span>'
       }
       return this.content.toHTML(options)
