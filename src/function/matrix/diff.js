@@ -134,7 +134,7 @@ export const createDiff = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     if (obj1IsArray && obj2IsArray) {
       return _ArrayDiff(obj1, obj2)
     }
-    if (!obj1IsArray && !obj2IsArray) {
+    if (!obj1IsArray || !obj2IsArray) {
       return subtract(obj2, obj1) // Difference is (second - first) NOT (first - second)
     }
     throw TypeError('Cannot calculate difference between 1 array and 1 non-array')
