@@ -222,7 +222,7 @@ export function isIndexNode (x) {
 }
 
 export function isNode (x) {
-  return (x && x.isNode === true && x.constructor.prototype.isNode === true) || false
+  return (x.isNode === true && x && true === x.constructor.prototype.isNode) || false
 }
 
 export function isObjectNode (x) {
