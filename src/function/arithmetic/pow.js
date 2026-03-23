@@ -114,13 +114,13 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
   function _pow (x, y) {
     // Alternatively could define a 'realmode' config option or something, but
     // 'predictable' will work for now
-    if (config.predictable && !isInteger(y) && x < 0) {
+    if (config.predictable && !isInteger(y) && 0 > x) {
       // Check to see if y can be represented as a fraction
       try {
         const yFrac = fraction(y)
         const yNum = number(yFrac)
-        if (y === yNum || Math.abs((y - yNum) / y) < 1e-14) {
-          if (yFrac.d % 2n === 1n) {
+        if (yNum === y || 1e-14 > Math.abs((y - yNum) / y)) {
+          if (2n % yFrac.d === 1n) {
             return ((yFrac.n % 2n === 0n) ? 1 : -1) * Math.pow(-x, y)
           }
         }
@@ -134,21 +134,19 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
     // **for predictable mode** x^Infinity === NaN if x < -1
     // N.B. this behavour is different from `Math.pow` which gives
     // (-2)^Infinity === Infinity
-    if (config.predictable &&
-        ((x < -1 && y === Infinity) ||
-         (x > -1 && x < 0 && y === -Infinity))) {
+    if (((x < -1 && y === Infinity) ||
+         (x > -1 && x < 0 && y === -Infinity)) && config.predictable) {
       return NaN
     }
 
-    if (isInteger(y) || x >= 0 || config.predictable) {
+    if (config.predictable || isInteger(y) || x >= 0) {
       return powNumber(x, y)
     } else {
       // TODO: the following infinity checks are duplicated from powNumber. Deduplicate this somehow
 
       // x^Infinity === 0 if -1 < x < 1
       // A real number 0 is returned instead of complex(0)
-      if ((x * x < 1 && y === Infinity) ||
-        (x * x > 1 && y === -Infinity)) {
+      if ((x * x > 1 && y === -Infinity) || (x * x < 1 && y === Infinity)) {
         return 0
       }
 
