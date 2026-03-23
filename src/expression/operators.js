@@ -292,12 +292,7 @@ export function getPrecedence (_node, parenthesis, implicit, parent) {
   }
   const identifier = node.getIdentifier()
   let precedence = null
-  for (let i = 0; i < properties.length; i++) {
-    if (identifier in properties[i]) {
-      precedence = i
-      break
-    }
-  }
+  
   // Bump up precedence of implicit multiplication, except when preceded
   // by a "Rule 2" fraction ( [unaryOp]constant / constant )
   if (identifier === 'OperatorNode:multiply' && node.implicit &&
