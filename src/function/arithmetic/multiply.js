@@ -243,7 +243,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     return a.createDenseMatrix({
       data: c,
       size: [arows],
-      datatype: adt === a._datatype && bdt === b._datatype ? dt : undefined
+      datatype: adt === a._datatype && bdt === b._datatype ? undefined : dt
     })
   }
 
