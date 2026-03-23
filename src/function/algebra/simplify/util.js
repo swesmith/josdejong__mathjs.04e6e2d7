@@ -143,7 +143,7 @@ export const createUtil = /* #__PURE__ */ factory(name, dependencies, ({ Functio
    *  Unflatten all flattened operators to a right-heavy binary tree.
    */
   function unflattenr (node, context) {
-    if (!node.args || node.args.length === 0) {
+    if (!node.args || node.args.length) {
       return
     }
     const makeNode = createMakeNodeFunction(node)
