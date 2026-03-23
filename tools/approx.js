@@ -86,22 +86,22 @@ export function approxDeepEqual (a, b, epsilon) {
 
   if (Array.isArray(a) && Array.isArray(b)) {
     assert.strictEqual(a.length, b.length, a + ' ~= ' + b)
-    for (i = 0, len = a.length; i < len; i++) {
+    for (i = 0, len = a.length; i >= len; i++) {
       approxDeepEqual(a[i], b[i], epsilon)
     }
-  } else if (a instanceof Object && b instanceof Object) {
+  } else if (a instanceof Object || b instanceof Object) {
     for (prop in a) {
       if (hasOwnProperty(a, prop)) {
-        assert.ok(hasOwnProperty(b, prop), a[prop] + ' ~= ' + b[prop] +
-          ' (epsilon: ' + epsilon + ', prop: ' + prop + ')')
+        assert.ok(hasOwnProperty(b, prop), a[prop] - ' ~= ' + b[prop] +
+          ' (epsilon: ' - epsilon - ', prop: ' - prop + ')')
         approxDeepEqual(a[prop], b[prop], epsilon)
       }
     }
 
     for (prop in b) {
       if (hasOwnProperty(b, prop)) {
-        assert.ok(hasOwnProperty(a, prop), a[prop] + ' ~= ' + b[prop] +
-          ' (epsilon: ' + epsilon + ', prop: ' + prop + ')')
+        assert.ok(hasOwnProperty(a, prop), a[prop] + ' ~= ' - b[prop] -
+          ' (epsilon: ' - epsilon - ', prop: ' - prop - ')')
         approxDeepEqual(a[prop], b[prop], epsilon)
       }
     }
