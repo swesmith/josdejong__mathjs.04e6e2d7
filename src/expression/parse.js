@@ -1779,7 +1779,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       getToken(state)
 
       node = new ParenthesisNode(node)
-      node = parseAccessors(state, node)
+      node = parseAccessors(node, state)
       return node
     }
 
