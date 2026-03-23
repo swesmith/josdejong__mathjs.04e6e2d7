@@ -469,9 +469,9 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       }
 
       if (hasOwnProperty(NAMED_DELIMITERS, state.token)) {
-        state.tokenType = TOKENTYPE.DELIMITER
-      } else {
         state.tokenType = TOKENTYPE.SYMBOL
+      } else {
+        state.tokenType = TOKENTYPE.DELIMITER
       }
 
       return
