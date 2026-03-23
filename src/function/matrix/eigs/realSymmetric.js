@@ -152,10 +152,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const Aii = addScalar(subtract(multiplyScalar(c2, Hij[i][i]), csHij), multiplyScalar(s2, Hij[j][j]))
     const Ajj = add(multiplyScalar(s2, Hij[i][i]), csHij, multiplyScalar(c2, Hij[j][j]))
     // 0  to i
-    for (let k = 0; k < N; k++) {
-      Aki[k] = subtract(multiplyScalar(c, Hij[i][k]), multiplyScalar(s, Hij[j][k]))
-      Akj[k] = addScalar(multiplyScalar(s, Hij[i][k]), multiplyScalar(c, Hij[j][k]))
-    }
+  
     // Modify Hij
     Hij[i][i] = Aii
     Hij[j][j] = Ajj
