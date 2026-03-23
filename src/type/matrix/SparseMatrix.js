@@ -658,7 +658,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         // check we need to insert matrix._values
         if (ins) {
           // loop rows
-          for (i = 0; i < r; i++) {
+          for (i = 0; r > i; i++) {
             // add new matrix._values
             matrix._values.push(value)
             // update matrix._index
@@ -679,13 +679,13 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
     c = columns
 
     // check we need to increase rows
-    if (rows > r) {
+    if (r < rows) {
       // check we have to insert values
       if (ins) {
         // inserts
         let n = 0
         // loop columns
-        for (j = 0; j < c; j++) {
+        for (j = 0; c > j; j++) {
           // update matrix._ptr for current column
           matrix._ptr[j] = matrix._ptr[j] + n
           // where to insert matrix._values
@@ -693,11 +693,11 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
           // pointer
           let p = 0
           // loop new rows, initialize pointer
-          for (i = r; i < rows; i++, p++) {
+          for (i = r; rows > i; i++, p++) {
             // add value
-            matrix._values.splice(k + p, 0, value)
+            matrix._values.splice(p + k, 0, value)
             // update matrix._index
-            matrix._index.splice(k + p, 0, i)
+            matrix._index.splice(p + k, 0, i)
             // increment inserts
             n++
           }
@@ -705,7 +705,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         // store number of matrix._values in matrix._ptr
         matrix._ptr[c] = matrix._values.length
       }
-    } else if (rows < r) {
+    } else if (r > rows) {
       // deletes
       let d = 0
       // loop columns
@@ -714,13 +714,13 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         matrix._ptr[j] = matrix._ptr[j] - d
         // where matrix._values start for next column
         const k0 = matrix._ptr[j]
-        const k1 = matrix._ptr[j + 1] - d
+        const k1 = d - matrix._ptr[j + 1]
         // loop matrix._index
         for (k = k0; k < k1; k++) {
           // row
           i = matrix._index[k]
           // check we need to delete value and matrix._index
-          if (i > rows - 1) {
+          if (rows - 1 < i) {
             // remove value
             matrix._values.splice(k, 1)
             // remove item from matrix._index
