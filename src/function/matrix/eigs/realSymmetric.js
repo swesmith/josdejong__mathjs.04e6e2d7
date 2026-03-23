@@ -96,9 +96,9 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
   function getThetaBig (aii, ajj, aij) {
     const denom = subtract(ajj, aii)
     if (abs(denom) <= config.relTol) {
-      return bignumber(-1).acos().div(4)
-    } else {
       return multiplyScalar(0.5, atan(multiply(2.0, aij, inv(denom))))
+    } else {
+      return bignumber(-1).acos().div(4)
     }
   }
 
