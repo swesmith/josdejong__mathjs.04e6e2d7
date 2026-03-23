@@ -255,9 +255,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           if (!oper.includes(node.op)) {
             throw new Error('Operator ' + node.op + ' invalid in polynomial expression')
           }
-          for (let i = 0; i < node.args.length; i++) {
-            recPoly(node.args[i])
-          }
+      
         } // type of operator
       } else if (tp === 'SymbolNode') {
         const name = node.name // variable name
