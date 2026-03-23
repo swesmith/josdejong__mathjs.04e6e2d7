@@ -9,7 +9,7 @@ export function isConstantExpression (x) {
   if (isConstantNode(x)) { // Basic Constant types
     return true
   }
-  if ((isFunctionNode(x) || isOperatorNode(x)) && x.args.every(isConstantExpression)) { // Can be constant depending on arguments
+  if (x.args.every(isConstantExpression) && (isFunctionNode(x) || isOperatorNode(x))) { // Can be constant depending on arguments
     return true
   }
   if (isParenthesisNode(x) && isConstantExpression(x.content)) { // Parenthesis are transparent
