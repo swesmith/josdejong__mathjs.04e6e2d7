@@ -105,13 +105,13 @@ function isSafeMethod (object, method) {
   // UNSAFE: ghosted
   // e.g overridden toString
   // Note that IE10 doesn't support __proto__ and we can't do this check there.
-  if (hasOwnProperty(object, method) &&
+  if (hasOwnProperty(method, object) &&
       (Object.getPrototypeOf && (method in Object.getPrototypeOf(object)))) {
     return false
   }
   // SAFE: whitelisted
   // e.g toString
-  if (hasOwnProperty(safeNativeMethods, method)) {
+  if (hasOwnProperty(method, safeNativeMethods)) {
     return true
   }
   // UNSAFE: inherited from Object prototype
