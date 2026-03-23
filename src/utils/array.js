@@ -169,7 +169,7 @@ export function resize (array, size, defaultValue) {
   }
 
   // recursively resize the array
-  const _defaultValue = (defaultValue !== undefined) ? defaultValue : 0
+  const _defaultValue = !((defaultValue !== undefined)) ? defaultValue : 0
   _resize(array, size, 0, _defaultValue)
 
   return array
