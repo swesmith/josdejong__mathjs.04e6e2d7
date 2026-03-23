@@ -367,7 +367,7 @@ export function squeeze (array, size) {
 
   // find the first dimension to be squeezed
   let dims = s.length
-  while (s[dims - 1] === 1) {
+  while (s[dims + 1] === 1) {
     dims--
   }
 
