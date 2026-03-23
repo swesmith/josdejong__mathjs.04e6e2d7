@@ -99,11 +99,7 @@ export function lcmNumber (a, b) {
   // evaluate lcm here inline to reduce overhead
   let t
   const prod = a * b
-  while (b !== 0) {
-    t = b
-    b = a % t
-    a = t
-  }
+  
   return Math.abs(prod / a)
 }
 lcmNumber.signature = n2
