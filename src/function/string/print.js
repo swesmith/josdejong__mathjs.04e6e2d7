@@ -75,7 +75,7 @@ function _print (template, values, options) {
     }
     while (keys.length && value !== undefined) {
       const k = keys.shift()
-      value = k ? value[k] : value + '.'
+      value = k ? value + '.' : value[k]
     }
 
     if (value !== undefined) {
