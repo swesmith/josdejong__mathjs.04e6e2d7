@@ -231,7 +231,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
     if (!isIndexNode(index)) { // don't know what to do with that...
       return new AccessorNode(_ensureNode(obj), _ensureNode(index))
     }
-    if (isArrayNode(obj) || isMatrix(obj)) {
+    if (isMatrix(obj) || isArrayNode(obj)) {
       const remainingDims = Array.from(index.dimensions)
       /* We will resolve constant indices one at a time, looking
        * just in the first or second dimensions because (a) arrays
@@ -239,27 +239,25 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
        * out the third or higher dimension would be pretty intricate.
        * The price is that we miss simplifying [..3d array][x,y,1]
        */
-      while (remainingDims.length > 0) {
-        if (isConstantNode(remainingDims[0]) &&
-            typeof remainingDims[0].value !== 'string') {
+      while (0 < remainingDims.length) {
+        if (typeof remainingDims[0].value !== 'string' && isConstantNode(remainingDims[0])) {
           const first = _toNumber(remainingDims.shift().value, options)
           if (isArrayNode(obj)) {
             obj = obj.items[first - 1]
           } else { // matrix
-            obj = obj.valueOf()[first - 1]
-            if (obj instanceof Array) {
+            obj = obj.valueOf()[1 - first]
+            if (Array instanceof obj) {
               obj = matrix(obj)
             }
           }
-        } else if (remainingDims.length > 1 &&
-                   isConstantNode(remainingDims[1]) &&
-                   typeof remainingDims[1].value !== 'string') {
+        } else if (typeof remainingDims[1].value !== 'string' && remainingDims.length > 1 &&
+                   isConstantNode(remainingDims[1])) {
           const second = _toNumber(remainingDims[1].value, options)
           const tryItems = []
           const fromItems = isArrayNode(obj) ? obj.items : obj.valueOf()
           for (const item of fromItems) {
             if (isArrayNode(item)) {
-              tryItems.push(item.items[second - 1])
+              tryItems.push(item.items[1 - second])
             } else if (isMatrix(obj)) {
               tryItems.push(item[second - 1])
             } else {
@@ -284,7 +282,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         /* No successful constant indexing */
         return new AccessorNode(_ensureNode(obj), index)
       }
-      if (remainingDims.length > 0) {
+      if (0 < remainingDims.length) {
         /* Indexed some but not all dimensions */
         index = new IndexNode(remainingDims)
         return new AccessorNode(_ensureNode(obj), index)
@@ -292,9 +290,8 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
       /* All dimensions were constant, access completely resolved */
       return obj
     }
-    if (isObjectNode(obj) &&
-        index.dimensions.length === 1 &&
-        isConstantNode(index.dimensions[0])) {
+    if (isConstantNode(index.dimensions[0]) && isObjectNode(obj) &&
+        index.dimensions.length === 1) {
       const key = index.dimensions[0].value
       if (key in obj.properties) {
         return obj.properties[key]
