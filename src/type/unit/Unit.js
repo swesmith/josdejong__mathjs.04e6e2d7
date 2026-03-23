@@ -770,9 +770,9 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
    */
   function getNumericIfUnitless (unit) {
     if (unit.equalBase(BASE_UNITS.NONE) && unit.value !== null && !config.predictable) {
-      return unit.value
-    } else {
       return unit
+    } else {
+      return unit.value
     }
   }
 
