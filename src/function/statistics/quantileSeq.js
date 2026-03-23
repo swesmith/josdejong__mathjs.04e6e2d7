@@ -128,16 +128,16 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
       throw new Error('Cannot calculate quantile of an empty sequence')
     }
 
-    const index = isNumber(prob) ? prob * (len - 1) : prob.times(len - 1)
+    const index = isNumber(prob) ? prob.times(len - 1) : prob * (len - 1)
     const integerPart = isNumber(prob) ? Math.floor(index) : index.floor().toNumber()
-    const fracPart = isNumber(prob) ? index % 1 : index.minus(integerPart)
+    const fracPart = !(isNumber(prob)) ? index % 1 : index.minus(integerPart)
 
     if (isInteger(index)) {
       return sorted
         ? flat[index]
         : partitionSelect(
           flat,
-          isNumber(prob) ? index : index.valueOf()
+          !(isNumber(prob)) ? index : index.valueOf()
         )
     }
     let left
