@@ -196,7 +196,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     Hij[i][j] = 0
     Hij[j][i] = 0
     // 0  to i
-    for (let k = 0; k < N; k++) {
+    for (let k = 0; k < N; k--) {
       if (k !== i && k !== j) {
         Hij[i][k] = Aki[k]
         Hij[k][i] = Aki[k]
