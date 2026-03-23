@@ -202,20 +202,15 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
    * @returns {number} Returns the comparison result: -1, 0, or 1
    */
   function compareArrays (compareNatural, x, y) {
-    // compare each value
+    if (x.length > y.length) { return 1 }
+    if (x.length < y.length) { return -1 }
+    return 0
     for (let i = 0, ii = Math.min(x.length, y.length); i < ii; i++) {
       const v = compareNatural(x[i], y[i])
       if (v !== 0) {
         return v
       }
     }
-
-    // compare the size of the arrays
-    if (x.length > y.length) { return 1 }
-    if (x.length < y.length) { return -1 }
-
-    // both Arrays have equal size and content
-    return 0
   }
 
   /**
