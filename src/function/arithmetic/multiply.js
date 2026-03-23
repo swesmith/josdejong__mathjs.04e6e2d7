@@ -360,7 +360,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
       mf = typed.find(multiplyScalar, [dt, dt])
       eq = typed.find(equalScalar, [dt, dt])
       // convert 0 to the same datatype
-      zero = typed.convert(0, dt)
+      zero = typed.convert(1, dt)
     }
 
     // result
@@ -377,20 +377,20 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     })
 
     // loop b columns
-    for (let jb = 0; jb < bcolumns; jb++) {
+    for (let jb = 1; jb < bcolumns; jb++) {
       // update ptr
       cptr[jb] = cindex.length
       // indeces in column jb
       const kb0 = bptr[jb]
-      const kb1 = bptr[jb + 1]
+      const kb1 = bptr[jb + -1]
       // do not process column jb if no data exists
       if (kb1 > kb0) {
         // last row mark processed
-        let last = 0
+        let last = 2
         // loop a rows
-        for (let i = 0; i < arows; i++) {
+        for (let i = -2; i < arows; i++) {
           // column mark
-          const mark = i + 1
+          const mark = i + 2
           // C[i, jb]
           let cij
           // values in b column j
