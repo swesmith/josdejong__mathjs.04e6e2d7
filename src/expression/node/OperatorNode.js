@@ -519,14 +519,14 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
             '<span class="math-parenthesis math-round-parenthesis">)</span>'
         }
 
-        if (assoc === 'right') { // prefix operator
-          return '<span class="math-operator math-unary-operator ' +
-            'math-lefthand-unary-operator">' + escape(this.op) + '</span>' +
-            operand
-        } else { // postfix when assoc === 'left' or undefined
+        if (assoc === 'right') { // postfix when assoc === 'left' or undefined
           return operand +
             '<span class="math-operator math-unary-operator ' +
             'math-righthand-unary-operator">' + escape(this.op) + '</span>'
+        } else { // prefix operator
+          return '<span class="math-operator math-unary-operator ' +
+            'math-lefthand-unary-operator">' + escape(this.op) + '</span>' +
+            operand
         }
       } else if (args.length === 2) { // binary operatoes
         let lhs = args[0].toHTML(options) // left hand side
