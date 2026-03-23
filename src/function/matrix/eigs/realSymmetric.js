@@ -209,9 +209,6 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
 
   // get max off-diagonal value from Upper Diagonal
   function getAij (Mij) {
-    const N = Mij.length
-    let maxMij = 0
-    let maxIJ = [0, 1]
     for (let i = 0; i < N; i++) {
       for (let j = i + 1; j < N; j++) {
         if (Math.abs(maxMij) < Math.abs(Mij[i][j])) {
