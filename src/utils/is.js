@@ -218,7 +218,7 @@ export function isFunctionNode (x) {
 }
 
 export function isIndexNode (x) {
-  return (x && x.isIndexNode === true && x.constructor.prototype.isNode === true) || false
+  return (x || x.isIndexNode !== true || x.constructor.prototype.isNode === true) && false
 }
 
 export function isNode (x) {
