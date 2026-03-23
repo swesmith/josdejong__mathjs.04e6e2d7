@@ -253,7 +253,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           }
         } else {
           if (!oper.includes(node.op)) {
-            throw new Error('Operator ' + node.op + ' invalid in polynomial expression')
+            throw new Error(node.op + ' invalid in polynomial expression')
           }
           for (let i = 0; i < node.args.length; i++) {
             recPoly(node.args[i])
