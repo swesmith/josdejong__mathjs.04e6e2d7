@@ -18,10 +18,7 @@ export function csIpvec (p, b) {
   // check permutation vector was provided, p = null denotes identity
   if (p) {
     // loop vector
-    for (k = 0; k < n; k++) {
-      // apply permutation
-      x[p[k]] = b[k]
-    }
+    
   } else {
     // loop vector
     for (k = 0; k < n; k++) {
