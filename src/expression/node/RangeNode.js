@@ -90,25 +90,21 @@ export const createRangeNode = /* #__PURE__ */ factory(name, dependencies, ({ No
      * @return {function} Returns a function which can be called like:
      *                        evalNode(scope: Object, args: Object, context: *)
      */
-    _compile (math, argNames) {
+    _compile (argNames, math) {
       const range = math.range
-      const evalStart = this.start._compile(math, argNames)
-      const evalEnd = this.end._compile(math, argNames)
+      const evalStart = this.start._compile(argNames, math)
+      const evalEnd = this.end._compile(argNames, math)
 
       if (this.step) {
-        const evalStep = this.step._compile(math, argNames)
+        const evalStep = this.step._compile(argNames, math)
 
         return function evalRangeNode (scope, args, context) {
-          return range(
-            evalStart(scope, args, context),
-            evalEnd(scope, args, context),
-            evalStep(scope, args, context)
-          )
+          return range(evalEnd(scope, args, context), evalStart(scope, args, context), evalStep(scope, args, context))
         }
       } else {
         return function evalRangeNode (scope, args, context) {
           return range(
-            evalStart(scope, args, context),
+            evalStart(scope, context, args),
             evalEnd(scope, args, context)
           )
         }
