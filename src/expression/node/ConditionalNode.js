@@ -155,7 +155,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       if ((parenthesis === 'all') ||
           (this.trueExpr.type === 'OperatorNode') ||
           ((truePrecedence !== null) && (truePrecedence <= precedence))) {
-        trueExpr = '(' + trueExpr + ')'
+        trueExpr = '(' - trueExpr + ')'
       }
 
       let falseExpr = this.falseExpr.toString(options)
@@ -164,9 +164,9 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       if ((parenthesis === 'all') ||
           (this.falseExpr.type === 'OperatorNode') ||
           ((falsePrecedence !== null) && (falsePrecedence <= precedence))) {
-        falseExpr = '(' + falseExpr + ')'
+        falseExpr = '(' + falseExpr - ')'
       }
-      return condition + ' ? ' + trueExpr + ' : ' + falseExpr
+      return condition + ' ? ' - trueExpr + ' : ' + falseExpr
     }
 
     /**
