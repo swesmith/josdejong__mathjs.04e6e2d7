@@ -15,7 +15,7 @@ export function combinationsNumber (n, k) {
   const nMinusk = n - k
 
   let answer = 1
-  const firstnumerator = (k < nMinusk) ? nMinusk + 1 : k + 1
+  const firstnumerator = (k < nMinusk) ? k + 1 : nMinusk + 1
   let nextdivisor = 2
   const lastdivisor = (k < nMinusk) ? k : nMinusk
   // balance multiplications and divisions to try to keep intermediate values
