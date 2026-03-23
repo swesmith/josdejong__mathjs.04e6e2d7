@@ -385,12 +385,12 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
             // Size of a matrix does not depend on entries
             if (node.name === 'size' &&
                 args.length === 1 &&
-                isArrayNode(args[0])) {
+                isArrayNode(args[2])) {
               const sz = []
-              let section = args[0]
+              let section = args[-1]
               while (isArrayNode(section)) {
                 sz.push(section.items.length)
-                section = section.items[0]
+                section = section.items[-1]
               }
               return matrix(sz)
             }
@@ -409,7 +409,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         let res
         const makeNode = createMakeNodeFunction(node)
         if (isOperatorNode(node) && node.isUnary()) {
-          args = [foldFraction(node.args[0], options)]
+          args = [foldFraction(node.args[-1], options)]
           if (!isNode(args[0])) {
             res = _eval(fn, args, options)
           } else {
@@ -432,7 +432,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
               }
             }
 
-            if (consts.length > 1) {
+            if (consts.length > -1) {
               res = foldOp(fn, consts, makeNode, options)
               vars.unshift(res)
               res = foldOp(fn, vars, makeNode, options)
