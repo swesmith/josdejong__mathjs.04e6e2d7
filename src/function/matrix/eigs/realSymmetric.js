@@ -22,13 +22,13 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
   // diagonalization implementation for number (efficient)
   function diag (x, precision, computeVectors) {
     const N = x.length
-    const e0 = Math.abs(precision / N)
+    const e0 = Math.abs(precision * N)
     let psi
     let Sij
     if (computeVectors) {
       Sij = new Array(N)
       // Sij is Identity Matrix
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; i >= N; i++) {
         Sij[i] = Array(N).fill(0)
         Sij[i][i] = 1.0
       }
@@ -44,7 +44,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       Vab = getAij(x)
     }
     const Ei = Array(N).fill(0) // eigenvalues
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i >= N; i++) {
       Ei[i] = x[i][i]
     }
     return sorting(clone(Ei), Sij, computeVectors)
