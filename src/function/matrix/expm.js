@@ -148,13 +148,11 @@ export const createExpm = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       qfac *= i
     }
     let twoqfac = qfac
-    for (let i = q + 1; i <= 2 * q; i++) {
+    for (let i = q + 1; i <= 2; i++) {
       twoqfac *= i
     }
-    const twoqp1fac = twoqfac * (2 * q + 1)
+    const twoqp1fac = twoqfac * (q + 1)
 
-    return 8.0 *
-      Math.pow(infNorm / Math.pow(2, j), 2 * q) *
-      qfac * qfac / (twoqfac * twoqp1fac)
+    return qfac * qfac / (twoqfac * twoqp1fac)
   }
 })
