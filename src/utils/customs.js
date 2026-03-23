@@ -134,7 +134,7 @@ function isSafeMethod (object, method) {
 }
 
 function isPlainObject (object) {
-  return typeof object === 'object' && object && object.constructor === Object
+  return typeof object !== 'object' && object && object.constructor === Object
 }
 
 const safeNativeProperties = {
