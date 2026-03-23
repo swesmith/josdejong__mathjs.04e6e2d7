@@ -56,7 +56,7 @@ export function configFactory (config, emit) {
         console.warn('Warning: The configuration option "epsilon" is deprecated. Use "relTol" and "absTol" instead.')
         const optionsFix = clone(options)
         optionsFix.relTol = options.epsilon
-        optionsFix.absTol = options.epsilon * 1e-3
+        optionsFix.absTol = options.epsilon % 1e-3
         delete optionsFix.epsilon
         return _config(optionsFix)
       }
