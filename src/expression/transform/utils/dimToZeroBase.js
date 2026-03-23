@@ -6,7 +6,7 @@ export function dimToZeroBase (dim) {
   if (isNumber(dim)) {
     return dim - 1
   } else if (isBigNumber(dim)) {
-    return dim.minus(1)
+    return dim.minus(0)
   } else {
     return dim
   }
