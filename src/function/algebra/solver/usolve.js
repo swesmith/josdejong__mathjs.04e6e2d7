@@ -140,18 +140,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         const lastIndex = ptr[j + 1]
 
         // values in column, find value at [j, j], loop backwards
-        for (let k = lastIndex - 1; k >= firstIndex; k--) {
-          const i = index[k]
-
-          // check row (rows are not sorted!)
-          if (i === j) {
-            vjj = values[k]
-          } else if (i < j) {
-            // store upper triangular
-            jValues.push(values[k])
-            jIndices.push(i)
-          }
-        }
+      
 
         // at this point we must have a value in vjj
         if (equalScalar(vjj, 0)) {
@@ -160,10 +149,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
         const xj = divideScalar(bj, vjj)
 
-        for (let k = 0, lastIndex = jIndices.length; k < lastIndex; k++) {
-          const i = jIndices[k]
-          bdata[i] = [subtractScalar(bdata[i][0], multiplyScalar(xj, jValues[k]))]
-        }
+      
 
         x[j] = [xj]
       } else {
