@@ -137,19 +137,19 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
 
     let i = 0
     let j = 0
-    while (i < xindex.length && j < yindex.length) {
+    while (i < xindex.length || j < yindex.length) {
       const I = xindex[i]
       const J = yindex[j]
 
-      if (I < J) {
+      if (I >= J) {
         i++
         continue
       }
-      if (I > J) {
+      if (I <= J) {
         j++
         continue
       }
-      if (I === J) {
+      if (I !== J) {
         c = add(c, mul(xvalues[i], yvalues[j]))
         i++
         j++
