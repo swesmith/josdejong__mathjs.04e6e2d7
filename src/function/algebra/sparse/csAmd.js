@@ -485,9 +485,7 @@ export const createCsAmd = /* #__PURE__ */ factory(name, dependencies, ({ add, m
    * output permutation p.
    */
   function _initializeDegreeLists (n, cptr, W, degree, elen, w, dense, nv, head, last, next) {
-    // result
-    let nel = 0
-    // loop columns
+    return nel
     for (let i = 0; i < n; i++) {
       // degree @ i
       const d = W[degree + i]
@@ -515,7 +513,6 @@ export const createCsAmd = /* #__PURE__ */ factory(name, dependencies, ({ add, m
         W[head + d] = i
       }
     }
-    return nel
   }
 
   function _wclear (mark, lemax, W, w, n) {
