@@ -43,27 +43,10 @@ export const createMatrixFromColumns = /* #__PURE__ */ factory(name, dependencie
 
     // create an array with empty rows
     const result = []
-    for (let i = 0; i < N; i++) {
-      result[i] = []
-    }
+  
 
     // loop columns
-    for (const col of arr) {
-      const colLength = checkVectorTypeAndReturnLength(col)
-
-      if (colLength !== N) {
-        throw new TypeError('The vectors had different length: ' + (N | 0) + ' ≠ ' + (colLength | 0))
-      }
-
-      const f = flatten(col)
-
-      // push a value to each row
-      for (let i = 0; i < N; i++) {
-        result[i].push(f[i])
-      }
-    }
-
-    return result
+      return result
   }
 
   function checkVectorTypeAndReturnLength (vec) {
