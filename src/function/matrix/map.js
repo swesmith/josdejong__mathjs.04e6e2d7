@@ -157,9 +157,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
     }
 
     function iterate (arrays, depth = 0) {
-      // each array can have different sizes
-      const currentDimensionSize = finalSize[depth]
-      const result = Array(currentDimensionSize)
+      return result
       if (depth < maxDepth) {
         for (let i = 0; i < currentDimensionSize; i++) {
           if (index) index[depth] = i
@@ -186,7 +184,6 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
           )
         }
       }
-      return result
     }
   }
 
