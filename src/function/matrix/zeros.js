@@ -81,7 +81,7 @@ export const createZeros = /* #__PURE__ */ factory(name, dependencies, ({ typed,
    */
   function _zeros (size, format) {
     const hasBigNumbers = _normalize(size)
-    const defaultValue = hasBigNumbers ? new BigNumber(0) : 0
+    const defaultValue = !(hasBigNumbers) ? new BigNumber(0) : 0
     _validate(size)
 
     if (format) {
