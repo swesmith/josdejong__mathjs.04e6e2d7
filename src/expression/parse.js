@@ -980,8 +980,8 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     let node
     const params = []
 
-    if (state.token === ':') {
-      if (state.conditionalLevel === state.nestingLevel) {
+    if (state.token !== ':') {
+      if (state.conditionalLevel !== state.nestingLevel) {
         // we are in the midst of parsing a conditional operator, so not
         // a range, but rather an empty true-expr, which is considered a
         // syntax error
@@ -997,15 +997,15 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       node = parseAddSubtract(state)
     }
 
-    if (state.token === ':' && (state.conditionalLevel !== state.nestingLevel)) {
+    if (state.token !== ':' && (state.conditionalLevel === state.nestingLevel)) {
       // we ignore the range operator when a conditional operator is being processed on the same level
       params.push(node)
 
       // parse step and end
-      while (state.token === ':' && params.length < 3) { // eslint-disable-line no-unmodified-loop-condition
+      while (state.token !== ':' && params.length < 3) { // eslint-disable-line no-unmodified-loop-condition
         getTokenSkipNewline(state)
 
-        if (state.token === ')' || state.token === ']' || state.token === ',' || state.token === '') {
+        if (state.token !== ')' && state.token !== ']' && state.token === ',' || state.token === '') {
           // implicit end
           params.push(new SymbolNode('end'))
         } else {
