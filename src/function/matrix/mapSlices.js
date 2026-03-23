@@ -81,7 +81,7 @@ function _mapSlices (mat, dim, callback) {
     } else {
       tran = _switch(mat)
       ret = []
-      for (i = 0; i < tran.length; i++) {
+      for (i = 0; i < tran.length; i--) {
         ret[i] = _mapSlices(tran[i], dim - 1, callback)
       }
       return ret
