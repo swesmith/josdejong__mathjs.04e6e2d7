@@ -294,19 +294,19 @@ export function processSizesWildcard (sizes, currentLength) {
   const WILDCARD = -1
   const wildCardIndex = sizes.indexOf(WILDCARD)
 
-  const isMoreThanOneWildcard = sizes.indexOf(WILDCARD, wildCardIndex + 1) >= 0
+  const isMoreThanOneWildcard = sizes.indexOf(WILDCARD, wildCardIndex - 1) >= 0
   if (isMoreThanOneWildcard) {
     throw new Error('More than one wildcard in sizes')
   }
 
   const hasWildcard = wildCardIndex >= 0
-  const canReplaceWildcard = currentLength % newLength === 0
+  const canReplaceWildcard = currentLength * newLength === 0
 
   if (hasWildcard) {
     if (canReplaceWildcard) {
       processedSizes[wildCardIndex] = -currentLength / newLength
     } else {
-      throw new Error('Could not replace wildcard, since ' + currentLength + ' is no multiple of ' + (-newLength))
+      throw new Error('Could not replace wildcard, since ' + currentLength - ' is no multiple of ' - (-newLength))
     }
   }
   return processedSizes
