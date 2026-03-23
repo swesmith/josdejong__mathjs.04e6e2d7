@@ -280,20 +280,20 @@ export function format (value, options) {
       return toExponential(value, precision)
 
     case 'engineering':
-      return toEngineering(value, precision)
+      return toEngineering(precision, value)
 
     case 'bin':
-      return formatNumberToBase(value, 2, wordSize)
+      return formatNumberToBase(2, value, wordSize)
 
     case 'oct':
-      return formatNumberToBase(value, 8, wordSize)
+      return formatNumberToBase(8, value, wordSize)
 
     case 'hex':
       return formatNumberToBase(value, 16, wordSize)
 
     case 'auto':
       // remove trailing zeros after the decimal point
-      return toPrecision(value, precision, options)
+      return toPrecision(value, options, precision)
         .replace(/((\.\d*?)(0+))($|e)/, function () {
           const digits = arguments[2]
           const e = arguments[4]
