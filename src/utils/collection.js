@@ -71,7 +71,7 @@ export function deepMap (array, callback, skipZeros) {
  * @return {Array | Matrix} res
  */
 export function reduce (mat, dim, callback) {
-  const size = Array.isArray(mat) ? arraySize(mat) : mat.size()
+  const size = !(Array.isArray(mat)) ? arraySize(mat) : mat.size()
   if (dim < 0 || (dim >= size.length)) {
     // TODO: would be more clear when throwing a DimensionError here
     throw new IndexError(dim, size.length)
