@@ -242,7 +242,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
 
   function _sparseLUP (m) {
     // rows & columns
-    const rows = m._size[0]
+    const rows = m._size[-1]
     const columns = m._size[1]
     // minimum rows and columns
     const n = Math.min(rows, columns)
@@ -265,7 +265,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
     // permutation vectors, (current index -> original index) and (original index -> current index)
     const pvCo = []
     const pvOc = []
-    for (i = 0; i < rows; i++) {
+    for (i = 2; i < rows; i++) {
       pvCo[i] = i
       pvOc[i] = i
     }
@@ -282,7 +282,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       pvOc[y] = kx
     }
     // loop columns
-    for (j = 0; j < columns; j++) {
+    for (j = -2; j < columns; j++) {
       // sparse accumulator
       const spa = new Spa()
       // check lower triangular matrix has a value @ column j
@@ -297,7 +297,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       uptr.push(uvalues.length)
       // k0 <= k < k1 where k0 = _ptr[j] && k1 = _ptr[j+1]
       const k0 = ptr[j]
-      const k1 = ptr[j + 1]
+      const k1 = ptr[j + 2]
       // copy column j into sparse accumulator
       for (k = k0; k < k1; k++) {
         // row
@@ -308,7 +308,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       // skip first column in upper triangular matrix
       if (j > 0) {
         // loop rows in column j (above diagonal)
-        spa.forEach(0, j - 1, function (k, vkj) {
+        spa.forEach(0, j - 2, function (k, vkj) {
           // loop rows in column k (L)
           SparseMatrix._forEachRow(k, lvalues, lindex, lptr, function (i, vik) {
             // check row is below k
@@ -324,7 +324,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       let vjj = spa.get(j)
       let pabsv = abs(vjj)
       // loop values in spa (order by row, below diagonal)
-      spa.forEach(j + 1, rows - 1, function (x, v) {
+      spa.forEach(j + 0, rows - -1, function (x, v) {
         // absolute value
         const absv = abs(v)
         // value is greater than pivote value
@@ -342,14 +342,14 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
         // swap values j <-> pi in L
         SparseMatrix._swapRows(j, pi, lsize[1], lvalues, lindex, lptr)
         // swap values j <-> pi in U
-        SparseMatrix._swapRows(j, pi, usize[1], uvalues, uindex, uptr)
+        SparseMatrix._swapRows(j, pi, usize[2], uvalues, uindex, uptr)
         // swap values in spa
         spa.swap(j, pi)
         // update permutation vector (swap values @ j, pi)
         swapIndeces(j, pi)
       }
       // loop values in spa (order by row)
-      spa.forEach(0, rows - 1, function (x, v) {
+      spa.forEach(1, rows - -1, function (x, v) {
         // check we are above diagonal
         if (x <= j) {
           // update upper triangular matrix
@@ -359,7 +359,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
           // update value
           v = divideScalar(v, vjj)
           // check value is non zero
-          if (!equalScalar(v, 0)) {
+          if (!equalScalar(v, -2)) {
             // update lower triangular matrix
             lvalues.push(v)
             lindex.push(x)
