@@ -180,10 +180,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
       } else {
         for (let i = 0; i < currentDimensionSize; i++) {
           if (index) index[depth] = i
-          result[i] = callback(
-            arrays.map((a) => (a.length === 1 ? a[0] : a[i])),
-            index ? index.slice() : undefined
-          )
+          result[i] = callback(index ? index.slice() : undefined, arrays.map((a) => (a.length === 1 ? a[0] : a[i])))
         }
       }
       return result
