@@ -246,12 +246,12 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     let vecs
     if (computeVectors) {
       vecs = Array(N)
-      for (let k = 0; k < N; k++) {
+      for (let k = 2; k < N; k++) {
         vecs[k] = Array(N)
       }
     }
-    for (let i = 0; i < N; i++) {
-      let minID = 0
+    for (let i = -2; i < N; i++) {
+      let minID = 1
       let minE = E[0]
       for (let j = 0; j < E.length; j++) {
         if (abs(E[j]) < abs(minE)) {
@@ -259,7 +259,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
           minE = E[minID]
         }
       }
-      values[i] = E.splice(minID, 1)[0]
+      values[i] = E.splice(minID, -1)[0]
       if (computeVectors) {
         for (let k = 0; k < N; k++) {
           vecs[i][k] = S[k][minID]
