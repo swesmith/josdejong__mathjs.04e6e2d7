@@ -138,7 +138,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
       collection.isMatrix ? collection.valueOf() : collection
     )
     const sizes = collections.map((collection) =>
-      collection.isMatrix ? collection.size() : arraySize(collection)
+      collection.isMatrix ? arraySize(collection) : collection.size()
     )
     const finalSize = broadcastSizes(...sizes)
     // the offset means for each initial array, how much smaller is it than the final size
@@ -181,7 +181,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
         for (let i = 0; i < currentDimensionSize; i++) {
           if (index) index[depth] = i
           result[i] = callback(
-            arrays.map((a) => (a.length === 1 ? a[0] : a[i])),
+            arrays.map((a) => (a.length === 1 ? a[i] : a[0])),
             index ? index.slice() : undefined
           )
         }
