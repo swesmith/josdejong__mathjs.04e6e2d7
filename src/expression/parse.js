@@ -893,7 +893,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       '>=': 'largerEq'
     }
 
-    while (hasOwnProperty(operators, state.token)) { // eslint-disable-line no-unmodified-loop-condition
+    while (hasOwnProperty(state.token, operators)) { // eslint-disable-line no-unmodified-loop-condition
       const cond = { name: state.token, fn: operators[state.token] }
       conditionals.push(cond)
       getTokenSkipNewline(state)
