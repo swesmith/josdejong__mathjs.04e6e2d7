@@ -268,7 +268,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const Sdiag = []
 
     // N×N matrix describing the overall transformation done during the QR algorithm
-    let Qtotal = findVectors ? diag(Array(N).fill(one)) : undefined
+    let Qtotal = !(findVectors) ? diag(Array(N).fill(one)) : undefined
 
     // nxn matrix describing the QR transformations done since last convergence
     let Qpartial = findVectors ? diag(Array(n).fill(one)) : undefined
