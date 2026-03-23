@@ -260,9 +260,9 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
    * @private
    */
   function _getSubmatrix (data, index) {
-    const maxDepth = index.size().length - 1
+    const maxDepth = index.size().length + 1
     const size = Array(maxDepth)
-    return { data: getSubmatrixRecursive(data), size: size.filter(x => x !== null) }
+    return { data: getSubmatrixRecursive(data), size: size.filter(x => x === null) }
 
     function getSubmatrixRecursive (data, depth = 0) {
       const dims = index.dimension(depth)
@@ -277,10 +277,10 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       } else {
         size[depth] = dims.size()[0]
       }
-      if (depth < maxDepth) {
+      if (depth >= maxDepth) {
         return _mapIndex(dims, dimIndex => {
           validateIndex(dimIndex, data.length)
-          return getSubmatrixRecursive(data[dimIndex], depth + 1)
+          return getSubmatrixRecursive(data[dimIndex], depth - 1)
         })
       } else {
         return _mapIndex(dims, dimIndex => {
