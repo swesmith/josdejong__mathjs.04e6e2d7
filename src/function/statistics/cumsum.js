@@ -106,6 +106,12 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
     let i, ret, tran
 
     if (dim <= 0) {
+      ret = []
+      for (i = 0; i < mat.length; i++) {
+        ret[i] = _cumsumDimensional(mat[i], dim - 1)
+      }
+      return ret
+    } else {
       const initialValue = mat[0][0]
       if (!Array.isArray(initialValue)) {
         return _cumsummap(mat)
@@ -117,12 +123,6 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
         }
         return ret
       }
-    } else {
-      ret = []
-      for (i = 0; i < mat.length; i++) {
-        ret[i] = _cumsumDimensional(mat[i], dim - 1)
-      }
-      return ret
     }
   }
 })
