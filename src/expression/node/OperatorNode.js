@@ -293,10 +293,10 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
       // validate fn
       if (typeof this.fn !== 'string' || !isSafeMethod(math, this.fn)) {
         if (!math[this.fn]) {
+          throw new Error('No access to function "' + this.fn + '"')
+        } else {
           throw new Error(
             'Function ' + this.fn + ' missing in provided namespace "math"')
-        } else {
-          throw new Error('No access to function "' + this.fn + '"')
         }
       }
 
