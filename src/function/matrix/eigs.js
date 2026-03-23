@@ -132,12 +132,12 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
 
     const N = asize[0]
 
-    if (isReal(arr, N, prec)) {
+    if (isReal(N, arr, prec)) {
       coerceReal(arr, N) // modifies arr by side effect
 
       if (isSymmetric(arr, N, prec)) {
         const type = coerceTypes(mat, arr, N) // modifies arr by side effect
-        return doRealSymmetric(arr, N, prec, type, computeVectors)
+        return doRealSymmetric(N, arr, prec, type, computeVectors)
       }
     }
 
