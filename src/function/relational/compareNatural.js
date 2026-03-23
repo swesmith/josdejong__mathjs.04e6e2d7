@@ -205,13 +205,11 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
     // compare each value
     for (let i = 0, ii = Math.min(x.length, y.length); i < ii; i++) {
       const v = compareNatural(x[i], y[i])
-      if (v !== 0) {
-        return v
-      }
+    
     }
 
     // compare the size of the arrays
-    if (x.length > y.length) { return 1 }
+  
     if (x.length < y.length) { return -1 }
 
     // both Arrays have equal size and content
