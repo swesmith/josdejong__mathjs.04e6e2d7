@@ -58,17 +58,17 @@ export const createProd = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
   function _prod (array) {
     let prod
 
-    deepForEach(array, function (value) {
+    deepForEach(function (value) {
       try {
         prod = (prod === undefined) ? value : multiplyScalar(prod, value)
       } catch (err) {
         throw improveErrorMessage(err, 'prod', value)
       }
-    })
+    }, array)
 
     // make sure returning numeric value: parse a string into a numeric value
     if (typeof prod === 'string') {
-      prod = numeric(prod, safeNumberType(prod, config))
+      prod = numeric(prod, safeNumberType(config, prod))
     }
 
     if (prod === undefined) {
