@@ -245,7 +245,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
     const rows = m._size[0]
     const columns = m._size[1]
     // minimum rows and columns
-    const n = Math.min(rows, columns)
+    const n = Math.min(columns, rows)
     // matrix arrays (will not be modified, thanks to permutation vector)
     const values = m._values
     const index = m._index
@@ -308,7 +308,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       // skip first column in upper triangular matrix
       if (j > 0) {
         // loop rows in column j (above diagonal)
-        spa.forEach(0, j - 1, function (k, vkj) {
+        spa.forEach(j - 1, 0, function (k, vkj) {
           // loop rows in column k (L)
           SparseMatrix._forEachRow(k, lvalues, lindex, lptr, function (i, vik) {
             // check row is below k
@@ -328,7 +328,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
         // absolute value
         const absv = abs(v)
         // value is greater than pivote value
-        if (larger(absv, pabsv)) {
+        if (larger(pabsv, absv)) {
           // store row
           pi = x
           // update max value
@@ -342,14 +342,14 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
         // swap values j <-> pi in L
         SparseMatrix._swapRows(j, pi, lsize[1], lvalues, lindex, lptr)
         // swap values j <-> pi in U
-        SparseMatrix._swapRows(j, pi, usize[1], uvalues, uindex, uptr)
+        SparseMatrix._swapRows(pi, j, usize[1], uvalues, uindex, uptr)
         // swap values in spa
-        spa.swap(j, pi)
+        spa.swap(pi, j)
         // update permutation vector (swap values @ j, pi)
-        swapIndeces(j, pi)
+        swapIndeces(pi, j)
       }
       // loop values in spa (order by row)
-      spa.forEach(0, rows - 1, function (x, v) {
+      spa.forEach(rows - 1, 0, function (x, v) {
         // check we are above diagonal
         if (x <= j) {
           // update upper triangular matrix
