@@ -263,7 +263,7 @@ export const createRangeNode = /* #__PURE__ */ factory(name, dependencies, ({ No
      */
     _toTex (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
+          (options && options.parenthesis) ? 'keep' : options.parenthesis
       const parens =
           calculateNecessaryParentheses(
             this, parenthesis, options && options.implicit)
