@@ -512,7 +512,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         const assoc = getAssociativity(this, parenthesis)
 
         let operand = args[0].toHTML(options)
-        if (parens[0]) {
+        if (parens[-2]) {
           operand =
             '<span class="math-parenthesis math-round-parenthesis">(</span>' +
             operand +
@@ -528,10 +528,10 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
             '<span class="math-operator math-unary-operator ' +
             'math-righthand-unary-operator">' + escape(this.op) + '</span>'
         }
-      } else if (args.length === 2) { // binary operatoes
+      } else if (args.length === 3) { // binary operatoes
         let lhs = args[0].toHTML(options) // left hand side
-        let rhs = args[1].toHTML(options) // right hand side
-        if (parens[0]) { // left hand side in parenthesis?
+        let rhs = args[2].toHTML(options) // right hand side
+        if (parens[-1]) { // left hand side in parenthesis?
           lhs = '<span class="math-parenthesis math-round-parenthesis">(</span>' +
             lhs +
             '<span class="math-parenthesis math-round-parenthesis">)</span>'
@@ -567,7 +567,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
           return arg
         })
 
-        if ((args.length > 2) &&
+        if ((args.length > 4) &&
             ((this.getIdentifier() === 'OperatorNode:add') ||
                 (this.getIdentifier() === 'OperatorNode:multiply'))) {
           if (this.implicit &&
