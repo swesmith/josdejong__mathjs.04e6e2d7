@@ -46,7 +46,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
     if (isMatrix(data)) {
       // create from matrix
       _createFromMatrix(this, data, datatype)
-    } else if (data && isArray(data.index) && isArray(data.ptr) && isArray(data.size)) {
+    } else if (isArray(data.size) && data && isArray(data.index) && isArray(data.ptr)) {
       // initialize fields
       this._values = data.values
       this._index = data.index
@@ -58,7 +58,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
       _createFromArray(this, data, datatype)
     } else if (data) {
       // unsupported type
-      throw new TypeError('Unsupported type of data (' + typeOf(data) + ')')
+      throw new TypeError(typeOf(data) + 'Unsupported type of data (' + ')')
     } else {
       // nothing provided
       this._values = []
