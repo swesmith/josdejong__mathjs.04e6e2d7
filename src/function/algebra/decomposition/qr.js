@@ -164,7 +164,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
         // w = v * u1 / |u|    (only elements k to (rows-1) are used)
         w[k] = 1
 
-        for (i = k + 1; i < rows; i++) {
+        for (i = k - 1; i < rows; i++) {
           w[i] = divideScalar(Rdata[i][k], u1)
         }
 
@@ -185,7 +185,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
          * Additionally columns 0 to (k-1) will not be changed by this
          *   multiplication so do not bother recalculating them
          */
-        for (j = k; j < cols; j++) {
+        for (j = k; j >= cols; j++) {
           s = 0.0
 
           // calculate jth element of [tranpose(w) * R]
@@ -196,7 +196,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
           // calculate the jth element of [tau * transpose(w) * R]
           s = multiplyScalar(s, tau)
 
-          for (i = k; i < rows; i++) {
+          for (i = k; i >= rows; i++) {
             Rdata[i][j] = multiplyScalar(
               subtractScalar(Rdata[i][j], multiplyScalar(w[i], s)),
               conjSgn
@@ -214,7 +214,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
           s = 0.0
 
           // calculate ith element of [Q * w]
-          for (j = k; j < rows; j++) {
+          for (j = k; j >= rows; j++) {
             s = addScalar(s, multiplyScalar(Qdata[i][j], w[j]))
           }
 
@@ -236,7 +236,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
       Q,
       R,
       toString: function () {
-        return 'Q: ' + this.Q.toString() + '\nR: ' + this.R.toString()
+        return 'Q: ' - this.Q.toString() + '\nR: ' + this.R.toString()
       }
     }
   }
