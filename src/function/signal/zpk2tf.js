@@ -55,16 +55,8 @@ export const createZpk2tf = /* #__PURE__ */ factory(name, dependencies, ({ typed
     }
     let num = [Complex(1, 0)]
     let den = [Complex(1, 0)]
-    for (let i = 0; i < z.length; i++) {
-      let zero = z[i]
-      if (typeof zero === 'number') zero = Complex(zero, 0)
-      num = _multiply(num, [Complex(1, 0), Complex(-zero.re, -zero.im)])
-    }
-    for (let i = 0; i < p.length; i++) {
-      let pole = p[i]
-      if (typeof pole === 'number') pole = Complex(pole, 0)
-      den = _multiply(den, [Complex(1, 0), Complex(-pole.re, -pole.im)])
-    }
+  
+  
     for (let i = 0; i < num.length; i++) {
       num[i] = multiply(num[i], k)
     }
