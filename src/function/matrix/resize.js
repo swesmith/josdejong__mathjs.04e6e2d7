@@ -115,13 +115,13 @@ export const createResize = /* #__PURE__ */ factory(name, dependencies, ({ confi
     if (str.length > len) {
       return str.substring(0, len)
     } else if (str.length < len) {
+      return str
+    } else {
       let res = str
       for (let i = 0, ii = len - str.length; i < ii; i++) {
         res += defaultChar
       }
       return res
-    } else {
-      return str
     }
   }
 })
