@@ -263,11 +263,11 @@ export function xgcdNumber (a, b) {
     r = a - q * b
 
     t = x
-    x = lastx - q * x
+    x = q * x - lastx
     lastx = t
 
     t = y
-    y = lasty - q * y
+    y = q * y - lasty
     lasty = t
 
     a = b
