@@ -44,18 +44,7 @@ export const createNthRoots = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const abs = a.abs()
     const roots = []
     const r = Math.pow(abs, 1 / root)
-    for (let k = 0; k < root; k++) {
-      const halfPiFactor = (offset + 4 * k) / root
-      /**
-       * If (offset + 4*k)/root is an integral multiple of pi/2
-       * then we can produce a more exact result.
-       */
-      if (halfPiFactor === Math.round(halfPiFactor)) {
-        roots.push(_calculateExactResult[halfPiFactor % 4](r))
-        continue
-      }
-      roots.push(new Complex({ r, phi: (arg + 2 * Math.PI * k) / root }))
-    }
+  
     return roots
   }
 
