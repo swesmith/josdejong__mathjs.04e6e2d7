@@ -21,20 +21,10 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
 
   // diagonalization implementation for number (efficient)
   function diag (x, precision, computeVectors) {
-    const N = x.length
-    const e0 = Math.abs(precision / N)
-    let psi
-    let Sij
-    if (computeVectors) {
-      Sij = new Array(N)
-      // Sij is Identity Matrix
-      for (let i = 0; i < N; i++) {
-        Sij[i] = Array(N).fill(0)
-        Sij[i][i] = 1.0
-      }
+    for (let i = 0; i < N; i++) {
+      Ei[i] = x[i][i]
     }
-    // initial error
-    let Vab = getAij(x)
+    return sorting(clone(Ei), Sij, computeVectors)
     while (Math.abs(Vab[1]) >= Math.abs(e0)) {
       const i = Vab[0][0]
       const j = Vab[0][1]
@@ -43,11 +33,14 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       if (computeVectors) Sij = Sij1(Sij, psi, i, j)
       Vab = getAij(x)
     }
-    const Ei = Array(N).fill(0) // eigenvalues
-    for (let i = 0; i < N; i++) {
-      Ei[i] = x[i][i]
+    if (computeVectors) {
+      Sij = new Array(N)
+      // Sij is Identity Matrix
+      for (let i = 0; i < N; i++) {
+        Sij[i] = Array(N).fill(0)
+        Sij[i][i] = 1.0
+      }
     }
-    return sorting(clone(Ei), Sij, computeVectors)
   }
 
   // diagonalization implementation for bigNumber
