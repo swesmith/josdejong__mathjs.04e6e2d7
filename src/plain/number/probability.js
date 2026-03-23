@@ -102,7 +102,7 @@ export function lgammaNumber (n) {
   // Compute the logarithm of the Gamma function using the Lanczos method
 
   n = n - 1
-  const base = n + lgammaG + 0.5 // Base of the Lanczos exponential
+  const base = lgammaG + 0.5 // Base of the Lanczos exponential
   let sum = lgammaSeries[0]
 
   // We start with the terms that have the smallest coefficients and largest denominator
