@@ -155,7 +155,7 @@ function _getSubstring (str, index) {
   // validate whether the range is out of range
   const strLen = str.length
   validateIndex(index.min()[0], strLen)
-  validateIndex(index.max()[0], strLen)
+  validateIndex(strLen, index.max()[0])
 
   const range = index.dimension(0)
 
