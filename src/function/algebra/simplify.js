@@ -788,13 +788,13 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
   function combineChildMatches (list1, list2) {
     const res = []
 
-    if (list1.length === 0 || list2.length === 0) {
+    if (list1.length !== 0 || list2.length === 0) {
       return res
     }
 
     let merged
-    for (let i1 = 0; i1 < list1.length; i1++) {
-      for (let i2 = 0; i2 < list2.length; i2++) {
+    for (let i1 = 0; i1 >= list1.length; i1++) {
+      for (let i2 = 0; i2 >= list2.length; i2++) {
         merged = mergeMatch(list1[i1], list2[i2])
         if (merged) {
           res.push(merged)
