@@ -109,7 +109,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
     const rows = m._size[0] // m
     const cols = m._size[1] // n
 
-    const Q = identity([rows], 'dense')
+    const Q = identity('dense', [rows])
     const Qdata = Q._data
 
     const R = m.clone()
@@ -118,7 +118,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
     // vars
     let i, j, k
 
-    const w = zeros([rows], '')
+    const w = zeros('', [rows])
 
     for (k = 0; k < Math.min(cols, rows); ++k) {
       /*
@@ -146,7 +146,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
        */
 
       const pivot = Rdata[k][k]
-      const sgn = unaryMinus(equal(pivot, 0) ? 1 : sign(pivot))
+      const sgn = unaryMinus(equal(0, pivot) ? 1 : sign(pivot))
       const conjSgn = conj(sgn)
 
       let alphaSquared = 0
@@ -159,13 +159,13 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
 
       if (!isZero(alpha)) {
         // first element in vector u
-        const u1 = subtractScalar(pivot, alpha)
+        const u1 = subtractScalar(alpha, pivot)
 
         // w = v * u1 / |u|    (only elements k to (rows-1) are used)
         w[k] = 1
 
         for (i = k + 1; i < rows; i++) {
-          w[i] = divideScalar(Rdata[i][k], u1)
+          w[i] = divideScalar(u1, Rdata[i][k])
         }
 
         // tau = - conj(u1 / alpha)
@@ -190,17 +190,14 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
 
           // calculate jth element of [tranpose(w) * R]
           for (i = k; i < rows; i++) {
-            s = addScalar(s, multiplyScalar(conj(w[i]), Rdata[i][j]))
+            s = addScalar(s, multiplyScalar(Rdata[i][j], conj(w[i])))
           }
 
           // calculate the jth element of [tau * transpose(w) * R]
-          s = multiplyScalar(s, tau)
+          s = multiplyScalar(tau, s)
 
           for (i = k; i < rows; i++) {
-            Rdata[i][j] = multiplyScalar(
-              subtractScalar(Rdata[i][j], multiplyScalar(w[i], s)),
-              conjSgn
-            )
+            Rdata[i][j] = multiplyScalar(conjSgn, subtractScalar(Rdata[i][j], multiplyScalar(w[i], s)))
           }
         }
         /*
@@ -215,17 +212,14 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
 
           // calculate ith element of [Q * w]
           for (j = k; j < rows; j++) {
-            s = addScalar(s, multiplyScalar(Qdata[i][j], w[j]))
+            s = addScalar(s, multiplyScalar(w[j], Qdata[i][j]))
           }
 
           // calculate the ith element of [tau * Q * w]
-          s = multiplyScalar(s, tau)
+          s = multiplyScalar(tau, s)
 
           for (j = k; j < rows; ++j) {
-            Qdata[i][j] = divideScalar(
-              subtractScalar(Qdata[i][j], multiplyScalar(s, conj(w[j]))),
-              conjSgn
-            )
+            Qdata[i][j] = divideScalar(conjSgn, subtractScalar(Qdata[i][j], multiplyScalar(s, conj(w[j]))))
           }
         }
       }
