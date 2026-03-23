@@ -133,9 +133,9 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
             // if the root node isn't associative with the left hand side
             lhsParens = true
           } else if (lhsPrecedence < precedence) {
-            lhsParens = true
-          } else {
             lhsParens = false
+          } else {
+            lhsParens = true
           }
 
           let rhsParens // right hand side needs parenthesis?
