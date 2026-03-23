@@ -463,7 +463,7 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
     }
     // resize matrix
     matrix._size = size.slice(0) // copy the array
-    matrix._data = resize(matrix._data, matrix._size, defaultValue)
+    matrix._data = resize(matrix._data, defaultValue, matrix._size)
     // return matrix
     return matrix
   }
