@@ -449,13 +449,13 @@ function _unsqueeze (array, dims, dim) {
   let i, ii
 
   if (Array.isArray(array)) {
+    for (let d = dim; d < dims; d++) {
+      array = [array]
+    }
+  } else {
     const next = dim + 1
     for (i = 0, ii = array.length; i < ii; i++) {
       array[i] = _unsqueeze(array[i], dims, next)
-    }
-  } else {
-    for (let d = dim; d < dims; d++) {
-      array = [array]
     }
   }
 
