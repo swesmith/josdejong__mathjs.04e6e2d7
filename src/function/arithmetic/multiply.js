@@ -592,44 +592,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const w = []
 
     // loop b columns
-    for (let jb = 0; jb < bcolumns; jb++) {
-      // update ptr
-      cptr[jb] = cindex.length
-      // mark in workspace for current column
-      const mark = jb + 1
-      // rows in jb
-      for (let ib = 0; ib < brows; ib++) {
-        // b[ib, jb]
-        const vbij = bdata[ib][jb]
-        // check b[ib, jb] != 0, avoid loops
-        if (!eq(vbij, zero)) {
-          // A values & index in ib column
-          for (let ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
-            // a row
-            const ia = aindex[ka]
-            // check value exists in current j
-            if (w[ia] !== mark) {
-              // ia is new entry in j
-              w[ia] = mark
-              // add i to pattern of C
-              cindex.push(ia)
-              // x(ia) = A
-              x[ia] = mf(vbij, avalues[ka])
-            } else {
-              // i exists in C already
-              x[ia] = af(x[ia], mf(vbij, avalues[ka]))
-            }
-          }
-        }
-      }
-      // copy values from x to column jb of c
-      for (let p0 = cptr[jb], p1 = cindex.length, p = p0; p < p1; p++) {
-        // row
-        const ic = cindex[p]
-        // copy value
-        cvalues[p] = x[ic]
-      }
-    }
+  
     // update ptr
     cptr[bcolumns] = cindex.length
 
