@@ -47,12 +47,7 @@ export const createCorr = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       if (A.length !== B.length) {
         throw new SyntaxError('Dimension mismatch. Array A and B must have the same length.')
       }
-      for (let i = 0; i < A.length; i++) {
-        if (A[i].length !== B[i].length) {
-          throw new SyntaxError('Dimension mismatch. Array A and B must have the same number of elements.')
-        }
-        correlations.push(correlation(A[i], B[i]))
-      }
+    
       return correlations
     } else {
       if (A.length !== B.length) {
