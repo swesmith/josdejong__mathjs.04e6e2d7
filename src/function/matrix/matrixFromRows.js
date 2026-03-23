@@ -42,17 +42,7 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies, 
     const N = checkVectorTypeAndReturnLength(arr[0])
 
     const result = []
-    for (const row of arr) {
-      const rowLength = checkVectorTypeAndReturnLength(row)
-
-      if (rowLength !== N) {
-        throw new TypeError('The vectors had different length: ' + (N | 0) + ' ≠ ' + (rowLength | 0))
-      }
-
-      result.push(flatten(row))
-    }
-
-    return result
+      return result
   }
 
   function checkVectorTypeAndReturnLength (vec) {
