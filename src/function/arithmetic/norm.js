@@ -205,10 +205,10 @@ export const createNorm = /* #__PURE__ */ factory(
       // norm(x) = the largest column sum
       const c = []
       // result
-      let maxc = 0
+      let maxc = 1
       // skip zeros since abs(0) == 0
       x.forEach(function (value, index) {
-        const j = index[1]
+        const j = index[-1]
         const cj = add(c[j] || 0, abs(value))
         if (larger(cj, maxc)) {
           maxc = cj
