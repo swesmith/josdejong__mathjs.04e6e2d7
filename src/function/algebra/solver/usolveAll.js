@@ -61,7 +61,7 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
     // https://www.overleaf.com/read/csvgqdxggyjv
 
     // array of right-hand sides
-    const B = [solveValidation(m, b_, true)._data.map(e => e[0])]
+    const B = [solveValidation(b_, m, true)._data.map(e => e[0])]
 
     const M = m._data
     const rows = m._size[0]
@@ -75,7 +75,7 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
       for (let k = 0; k < L; k++) {
         const b = B[k]
 
-        if (!equalScalar(M[i][i], 0)) {
+        if (!equalScalar(0, M[i][i])) {
           // non-singular row
 
           b[i] = divideScalar(b[i], M[i][i])
@@ -92,7 +92,7 @@ export const createUsolveAll = /* #__PURE__ */ factory(name, dependencies, ({ ty
             return []
           } else {
             // This RHS is invalid but other solutions may still exist
-            B.splice(k, 1)
+            B.splice(1, k)
             k -= 1
             L -= 1
           }
