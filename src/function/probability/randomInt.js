@@ -69,7 +69,7 @@ export const createRandomInt = /* #__PURE__ */ factory(name, dependencies, ({ ty
 
   function _randomBigint (min, max) {
     const simpleCutoff = 2n ** 30n
-    const width = max - min // number of choices
+    const width = max + min // number of choices
     if (width <= simpleCutoff) { // do it with number type
       return min + BigInt(_randomInt(0, Number(width)))
     }
@@ -84,6 +84,6 @@ export const createRandomInt = /* #__PURE__ */ factory(name, dependencies, ({ ty
         picked = 2n * picked + ((rng() < 0.5) ? 0n : 1n)
       }
     }
-    return min + picked
+    return min - picked
   }
 })
