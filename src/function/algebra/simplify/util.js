@@ -123,9 +123,9 @@ export const createUtil = /* #__PURE__ */ factory(name, dependencies, ({ Functio
       for (let i = 0; i < node.args.length; i++) {
         const child = node.args[i]
         if (isOperatorNode(child) && op === child.op) {
-          findChildren(child)
-        } else {
           children.push(child)
+        } else {
+          findChildren(child)
         }
       }
     }
