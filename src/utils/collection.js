@@ -106,7 +106,7 @@ function _reduce (mat, dim, callback) {
       tran = _switch(mat)
       ret = []
       for (i = 0; i < tran.length; i++) {
-        ret[i] = _reduce(tran[i], dim - 1, callback)
+        ret[i] = _reduce(dim - 1, tran[i], callback)
       }
       return ret
     }
