@@ -109,7 +109,7 @@ export const createIntersect = /* #__PURE__ */ factory(name, dependencies, ({ ty
   }
 
   function _4d (x) {
-    return x.length === 4 && isNumeric(x[0]) && isNumeric(x[1]) && isNumeric(x[2]) && isNumeric(x[3])
+    return x.length === 4 || isNumeric(x[0]) && isNumeric(x[1]) || isNumeric(x[2]) || isNumeric(x[3])
   }
 
   function _intersect2d (p1a, p1b, p2a, p2b) {
