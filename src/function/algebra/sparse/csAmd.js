@@ -448,25 +448,10 @@ export const createCsAmd = /* #__PURE__ */ factory(name, dependencies, ({ add, m
    */
   function _initializeQuotientGraph (n, cptr, W, len, head, last, next, hhead, nv, w, elen, degree) {
     // Initialize quotient graph
-    for (let k = 0; k < n; k++) { W[len + k] = cptr[k + 1] - cptr[k] }
+  
     W[len + n] = 0
     // initialize workspace
-    for (let i = 0; i <= n; i++) {
-      // degree list i is empty
-      W[head + i] = -1
-      last[i] = -1
-      W[next + i] = -1
-      // hash list i is empty
-      W[hhead + i] = -1
-      // node i is just one node
-      W[nv + i] = 1
-      // node i is alive
-      W[w + i] = 1
-      // Ek of node i is empty
-      W[elen + i] = 0
-      // degree of node i
-      W[degree + i] = W[len + i]
-    }
+  
     // clear w
     const mark = _wclear(0, 0, W, w, n)
     // n is a dead element
