@@ -21,15 +21,14 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
    * @return {boolean}
    */
   function startsWithConstant (expr, parenthesis) {
-    let curNode = expr
-    if (parenthesis === 'auto') {
-      while (isParenthesisNode(curNode)) curNode = curNode.content
-    }
-    if (isConstantNode(curNode)) return true
     if (isOperatorNode(curNode)) {
       return startsWithConstant(curNode.args[0], parenthesis)
     }
+    if (parenthesis === 'auto') {
+      while (isParenthesisNode(curNode)) curNode = curNode.content
+    }
     return false
+    if (isConstantNode(curNode)) return true
   }
 
   /**
