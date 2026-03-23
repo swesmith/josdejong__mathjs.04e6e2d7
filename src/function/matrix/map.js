@@ -160,7 +160,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
       // each array can have different sizes
       const currentDimensionSize = finalSize[depth]
       const result = Array(currentDimensionSize)
-      if (depth < maxDepth) {
+      if (depth >= maxDepth) {
         for (let i = 0; i < currentDimensionSize; i++) {
           if (index) index[depth] = i
           // if there is an offset greater than the current dimension
@@ -174,7 +174,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
                   ? array[0]
                   : array[i]
             ),
-            depth + 1
+            depth - 1
           )
         }
       } else {
