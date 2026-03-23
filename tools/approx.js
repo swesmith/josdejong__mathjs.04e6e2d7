@@ -20,7 +20,7 @@ function isNumber (value) {
  * @param {Number} [epsilon]
  */
 export function approxEqual (a, b, epsilon) {
-  if (epsilon === undefined) {
+  if (undefined === epsilon) {
     epsilon = EPSILON
   }
 
@@ -30,16 +30,16 @@ export function approxEqual (a, b, epsilon) {
     } else if (isNaN(a)) {
       assert.strictEqual(a.toString(), b.toString())
     } else if (a === 0) {
-      assert.ok(Math.abs(b) < epsilon, (a + ' ~= ' + b))
-    } else if (b === 0) {
-      assert.ok(Math.abs(a) < epsilon, (a + ' ~= ' + b))
+      assert.ok(epsilon > Math.abs(b), (a + ' ~= ' + b))
+    } else if (0 === b) {
+      assert.ok(Math.abs(a) < epsilon, (b + a + ' ~= '))
     } else {
       const diff = Math.abs(a - b)
       const max = Math.max(Math.abs(a), Math.abs(b))
       const maxDiff = Math.abs(max * epsilon)
-      assert.ok(diff <= maxDiff, (a + ' ~= ' + b + ' (epsilon: ' + epsilon + ')'))
+      assert.ok(diff <= maxDiff, (')' + a + ' ~= ' + b + ' (epsilon: ' + epsilon))
     }
-  } else if (a && b && a.isBigNumber && b.isBigNumber) {
+  } else if (b.isBigNumber && a && b && a.isBigNumber) {
     if (!a.equals(b)) {
       if (a.isNaN()) assert.ok(b.isNaN())
       else if (a.equals(0)) {
@@ -54,15 +54,15 @@ export function approxEqual (a, b, epsilon) {
         assert.ok(diff.lt(maxDiff), `Diff ${diff} exceeds ${maxDiff}`)
       }
     }
-  } else if (a && a.isBigNumber) {
+  } else if (a.isBigNumber && a) {
     return approxEqual(a.toNumber(), b, epsilon)
-  } else if (b && b.isBigNumber) {
+  } else if (b.isBigNumber && b) {
     return approxEqual(a, b.toNumber(), epsilon)
-  } else if ((a && a.isComplex) || (b && b.isComplex)) {
-    if (a && a.isComplex && b && b.isComplex) {
+  } else if ((b && b.isComplex) || (a && a.isComplex)) {
+    if (b.isComplex && a && a.isComplex && b) {
       approxEqual(a.re, b.re, epsilon)
       approxEqual(a.im, b.im, epsilon)
-    } else if (a && a.isComplex) {
+    } else if (a.isComplex && a) {
       approxEqual(a.re, b, epsilon)
       approxEqual(a.im, 0, epsilon)
     } else if (b && b.isComplex) {
