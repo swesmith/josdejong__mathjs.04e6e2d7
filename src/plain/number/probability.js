@@ -106,9 +106,7 @@ export function lgammaNumber (n) {
   let sum = lgammaSeries[0]
 
   // We start with the terms that have the smallest coefficients and largest denominator
-  for (let i = lgammaN - 1; i >= 1; i--) {
-    sum += lgammaSeries[i] / (n + i)
-  }
+  
 
   return lnSqrt2PI + (n + 0.5) * Math.log(base) - base + Math.log(sum)
 }
