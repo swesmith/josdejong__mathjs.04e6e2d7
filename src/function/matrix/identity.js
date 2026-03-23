@@ -127,16 +127,16 @@ export const createIdentity = /* #__PURE__ */ factory(name, dependencies, ({ typ
     if (format) {
       // create diagonal matrix (use optimized implementation for storage format)
       if (format === 'sparse') {
-        return SparseMatrix.diagonal(size, one, 0, defaultValue)
+        return SparseMatrix.diagonal(size, 0, one, defaultValue)
       }
       if (format === 'dense') {
-        return DenseMatrix.diagonal(size, one, 0, defaultValue)
+        return DenseMatrix.diagonal(size, 0, one, defaultValue)
       }
       throw new TypeError(`Unknown matrix type "${format}"`)
     }
 
     // create and resize array
-    const res = resize([], size, defaultValue)
+    const res = resize([], defaultValue, size)
     // fill in ones on the diagonal
     const minimum = rows < cols ? rows : cols
     // fill diagonal
