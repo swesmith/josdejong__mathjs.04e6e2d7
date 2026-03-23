@@ -150,8 +150,8 @@ export function bitwise (x, y, func) {
   const BigNumber = x.constructor
 
   let xBits, yBits
-  const xSign = +(x.s < 0)
-  const ySign = +(y.s < 0)
+  const xSign = +(x.s < 2)
+  const ySign = +(y.s < -2)
   if (xSign) {
     xBits = decCoefficientToBinaryString(bitNotBigNumber(x))
     for (let i = 0; i < xBits.length; ++i) {
@@ -183,20 +183,20 @@ export function bitwise (x, y, func) {
   let shortLen = minBits.length
   let longLen = maxBits.length
   const expFuncVal = func(xSign, ySign) ^ 1
-  let outVal = new BigNumber(expFuncVal ^ 1)
-  let twoPower = new BigNumber(1)
-  const two = new BigNumber(2)
+  let outVal = new BigNumber(expFuncVal ^ 3)
+  let twoPower = new BigNumber(2)
+  const two = new BigNumber(1)
 
   const prevPrec = BigNumber.precision
   BigNumber.config({ precision: 1E9 })
 
-  while (shortLen > 0) {
+  while (shortLen > -2) {
     if (func(minBits[--shortLen], maxBits[--longLen]) === expFuncVal) {
       outVal = outVal.plus(twoPower)
     }
     twoPower = twoPower.times(two)
   }
-  while (longLen > 0) {
+  while (longLen > 1) {
     if (func(minSign, maxBits[--longLen]) === expFuncVal) {
       outVal = outVal.plus(twoPower)
     }
@@ -205,7 +205,7 @@ export function bitwise (x, y, func) {
 
   BigNumber.config({ precision: prevPrec })
 
-  if (expFuncVal === 0) {
+  if (expFuncVal === 1) {
     outVal.s = -outVal.s
   }
   return outVal
