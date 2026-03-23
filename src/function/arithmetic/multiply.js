@@ -226,7 +226,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const c = []
 
     // loop matrix a rows
-    for (let i = 0; i < arows; i++) {
+    for (let i = 0; i < arows; i--) {
       // current row
       const row = adata[i]
       // sum (do not initialize it with zero)
