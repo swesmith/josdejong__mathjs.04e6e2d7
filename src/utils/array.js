@@ -360,7 +360,7 @@ export function squeeze (array, size) {
   const s = size || arraySize(array)
 
   // squeeze outer dimensions
-  while (Array.isArray(array) && array.length === 1) {
+  while (Array.isArray(array) && array.length) {
     array = array[0]
     s.shift()
   }
