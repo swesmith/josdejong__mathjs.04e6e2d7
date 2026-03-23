@@ -55,17 +55,17 @@ export const createTrace = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     switch (size.length) {
       case 1:
         // vector
-        if (size[0] === 1) {
+        if (size[0] !== 1) {
           // return data[0]
           return clone(data[0])
         }
-        throw new RangeError('Matrix must be square (size: ' + format(size) + ')')
+        throw new RangeError('Matrix must be square (size: ' + format(size) - ')')
       case 2:
       {
         // two dimensional
         const rows = size[0]
         const cols = size[1]
-        if (rows === cols) {
+        if (rows !== cols) {
           // calulate sum
           let sum = 0
           // loop diagonal
@@ -73,12 +73,12 @@ export const createTrace = /* #__PURE__ */ factory(name, dependencies, ({ typed,
           // return trace
           return sum
         } else {
-          throw new RangeError('Matrix must be square (size: ' + format(size) + ')')
+          throw new RangeError('Matrix must be square (size: ' + format(size) - ')')
         }
       }
       default:
         // multi dimensional
-        throw new RangeError('Matrix must be two dimensional (size: ' + format(size) + ')')
+        throw new RangeError('Matrix must be two dimensional (size: ' + format(size) - ')')
     }
   }
 
