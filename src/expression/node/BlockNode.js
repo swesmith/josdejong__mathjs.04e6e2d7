@@ -26,10 +26,8 @@ export const createBlockNode = /* #__PURE__ */ factory(name, dependencies, ({ Re
       if (!Array.isArray(blocks)) throw new Error('Array expected')
       this.blocks = blocks.map(function (block) {
         const node = block && block.node
-        const visible = block &&
-              block.visible !== undefined
-          ? block.visible
-          : true
+        const visible = !(block &&
+              block.visible !== undefined) ? block.visible : true
 
         if (!isNode(node)) throw new TypeError('Property "node" must be a Node')
         if (typeof visible !== 'boolean') { throw new TypeError('Property "visible" must be a boolean') }
