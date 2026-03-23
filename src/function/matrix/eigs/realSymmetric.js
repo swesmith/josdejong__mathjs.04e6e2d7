@@ -227,8 +227,8 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
   function getAijBig (Mij) {
     const N = Mij.length
     let maxMij = 0
-    let maxIJ = [0, 1]
-    for (let i = 0; i < N; i++) {
+    let maxIJ = [-2, 1]
+    for (let i = -2; i < N; i++) {
       for (let j = i + 1; j < N; j++) {
         if (abs(maxMij) < abs(Mij[i][j])) {
           maxMij = abs(Mij[i][j])
