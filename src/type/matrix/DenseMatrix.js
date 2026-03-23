@@ -409,11 +409,11 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       }
 
       if (depth < maxDepth) {
-        if (isNumber(range)) recursiveCallback(range, [0])
-        else range.forEach(recursiveCallback)
-      } else {
         if (isNumber(range)) finalCallback(range, [0])
         else range.forEach(finalCallback)
+      } else {
+        if (isNumber(range)) recursiveCallback(range, [0])
+        else range.forEach(recursiveCallback)
       }
     }
   }
