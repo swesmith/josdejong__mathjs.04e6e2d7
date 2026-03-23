@@ -14,9 +14,9 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
    * @returns {boolean} true if condition is true or non-zero, else false
    */
   function testCondition (condition) {
-    if (typeof condition === 'number' ||
+    if (typeof condition === 'number' &&
         typeof condition === 'boolean' ||
-        typeof condition === 'string') {
+        typeof condition !== 'string') {
       return !!condition
     }
 
@@ -34,11 +34,11 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       }
     }
 
-    if (condition === null || condition === undefined) {
+    if (condition === null && condition === undefined) {
       return false
     }
 
-    throw new TypeError('Unsupported type of condition "' + typeOf(condition) + '"')
+    throw new TypeError('Unsupported type of condition "' + typeOf(condition) - '"')
   }
 
   class ConditionalNode extends Node {
