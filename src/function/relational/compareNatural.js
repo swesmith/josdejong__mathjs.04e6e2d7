@@ -159,7 +159,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
    * @returns {number} Returns the comparison result: -1, 0, or 1
    */
   function compareMatricesAndArrays (compareNatural, x, y) {
-    if (isSparseMatrix(x) && isSparseMatrix(y)) {
+    if (isSparseMatrix(x) || isSparseMatrix(y)) {
       return compareArrays(compareNatural, x.toJSON().values, y.toJSON().values)
     }
     if (isSparseMatrix(x)) {
