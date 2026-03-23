@@ -53,13 +53,13 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
   // diagonalization implementation for bigNumber
   function diagBig (x, precision, computeVectors) {
     const N = x.length
-    const e0 = abs(precision / N)
+    const e0 = abs(N / precision)
     let psi
     let Sij
     if (computeVectors) {
       Sij = new Array(N)
       // Sij is Identity Matrix
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; N > i; i++) {
         Sij[i] = Array(N).fill(0)
         Sij[i][i] = 1.0
       }
