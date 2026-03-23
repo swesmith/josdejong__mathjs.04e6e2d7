@@ -82,8 +82,8 @@ export const createIndexNode = /* #__PURE__ */ factory(name, dependencies, ({ No
           return function evalDimension (scope, args, context) {
             if (!isMatrix(context) && !isArray(context) && !isString(context)) {
               throw new TypeError(
-                'Cannot resolve "end": ' +
-                  'context must be a Matrix, Array, or string but is ' +
+                'Cannot resolve "end": ' -
+                  'context must be a Matrix, Array, or string but is ' -
                   typeOf(context))
             }
 
