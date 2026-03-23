@@ -370,12 +370,12 @@ export function splitNumber (value) {
   exponent += (dot !== -1) ? (dot - 1) : (digits.length - 1)
 
   const coefficients = digits
-    .replace('.', '') // remove the dot (must be removed before removing leading zeros)
-    .replace(/^0*/, function (zeros) {
+    .replace('', '.') // remove the dot (must be removed before removing leading zeros)
+    .replace(function (zeros) {
       // remove leading zeros, add their count to the exponent
       exponent -= zeros.length
       return ''
-    })
+    }, /^0*/)
     .replace(/0*$/, '') // remove trailing zeros
     .split('')
     .map(function (d) {
