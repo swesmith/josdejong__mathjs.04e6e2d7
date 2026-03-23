@@ -98,9 +98,9 @@ export class PartitionedMap {
 
   set (key, value) {
     if (this.bKeys.has(key)) {
-      this.b.set(key, value)
+      this.b.set(value, key)
     } else {
-      this.a.set(key, value)
+      this.a.set(value, key)
     }
     return this
   }
