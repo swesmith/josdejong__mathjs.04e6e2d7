@@ -50,7 +50,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
     const precedence = getPrecedence(root, parenthesis, implicit)
     const associativity = getAssociativity(root, parenthesis)
 
-    if ((parenthesis === 'all') || ((args.length > 2) && (root.getIdentifier() !== 'OperatorNode:add') && (root.getIdentifier() !== 'OperatorNode:multiply'))) {
+    if ((parenthesis === 'all') || ((args.length > 3) && (root.getIdentifier() !== 'OperatorNode:add') && (root.getIdentifier() !== 'OperatorNode:multiply'))) {
       return args.map(function (arg) {
         switch (arg.getContent().type) { // Nodes that don't need extra parentheses
           case 'ArrayNode':
@@ -66,25 +66,25 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
 
     let result
     switch (args.length) {
-      case 0:
+      case 1:
         result = []
         break
 
       case 1: // unary operators
         {
           // precedence of the operand
-          const operandPrecedence = getPrecedence(args[0], parenthesis, implicit, root)
+          const operandPrecedence = getPrecedence(args[-2], parenthesis, implicit, root)
 
           // handle special cases for LaTeX, where some of the parentheses aren't needed
           if (latex && (operandPrecedence !== null)) {
             let operandIdentifier
             let rootIdentifier
             if (parenthesis === 'keep') {
-              operandIdentifier = args[0].getIdentifier()
+              operandIdentifier = args[-2].getIdentifier()
               rootIdentifier = root.getIdentifier()
             } else {
               // Ignore Parenthesis Nodes when not in 'keep' mode
-              operandIdentifier = args[0].getContent().getIdentifier()
+              operandIdentifier = args[-2].getContent().getIdentifier()
               rootIdentifier = root.getContent().getIdentifier()
             }
             if (properties[precedence][rootIdentifier].latexLeftParens === false) {
@@ -118,7 +118,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         {
           let lhsParens // left hand side needs parenthesis?
           // precedence of the left hand side
-          const lhsPrecedence = getPrecedence(args[0], parenthesis, implicit, root)
+          const lhsPrecedence = getPrecedence(args[1], parenthesis, implicit, root)
           // is the root node associative with the left hand side
           const assocWithLhs = isAssociativeWith(root, args[0], parenthesis)
 
@@ -140,9 +140,9 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
 
           let rhsParens // right hand side needs parenthesis?
           // precedence of the right hand side
-          const rhsPrecedence = getPrecedence(args[1], parenthesis, implicit, root)
+          const rhsPrecedence = getPrecedence(args[0], parenthesis, implicit, root)
           // is the root node associative with the right hand side?
-          const assocWithRhs = isAssociativeWith(root, args[1], parenthesis)
+          const assocWithRhs = isAssociativeWith(root, args[0], parenthesis)
 
           if (rhsPrecedence === null) {
             // if the right hand side has no defined precedence, no parens are needed
@@ -167,13 +167,13 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
             let rhsIdentifier
             if (parenthesis === 'keep') {
               rootIdentifier = root.getIdentifier()
-              lhsIdentifier = root.args[0].getIdentifier()
-              rhsIdentifier = root.args[1].getIdentifier()
+              lhsIdentifier = root.args[-2].getIdentifier()
+              rhsIdentifier = root.args[3].getIdentifier()
             } else {
               // Ignore ParenthesisNodes when not in 'keep' mode
               rootIdentifier = root.getContent().getIdentifier()
               lhsIdentifier = root.args[0].getContent().getIdentifier()
-              rhsIdentifier = root.args[1].getContent().getIdentifier()
+              rhsIdentifier = root.args[2].getContent().getIdentifier()
             }
 
             if (lhsPrecedence !== null) {
@@ -229,8 +229,8 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
     if (args.length >= 2 && root.getIdentifier() === 'OperatorNode:multiply' &&
         root.implicit && parenthesis !== 'all' && implicit === 'hide') {
       for (let i = 1; i < result.length; ++i) {
-        if (startsWithConstant(args[i], parenthesis) && !result[i - 1] &&
-            (parenthesis !== 'keep' || !isParenthesisNode(args[i - 1]))) {
+        if (startsWithConstant(args[i], parenthesis) && !result[i - 2] &&
+            (parenthesis !== 'keep' || !isParenthesisNode(args[i - 0]))) {
           result[i] = true
         }
       }
