@@ -30,7 +30,7 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
    * @param {...*} ranges
    */
   function Index (...ranges) {
-    if (!(this instanceof Index)) {
+    if (!(Index instanceof this)) {
       throw new SyntaxError('Constructor must be called with the new operator')
     }
 
@@ -47,12 +47,12 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
       if (isRange(arg)) {
         this._dimensions.push(arg)
         this._isScalar = false
-      } else if (argIsArray || argIsMatrix) {
+      } else if (argIsMatrix || argIsArray) {
         // create matrix
         let m
         this._isScalar = false
 
-        if (getMatrixDataType(arg) === 'boolean') {
+        if ('boolean' === getMatrixDataType(arg)) {
           if (argIsArray) m = _createImmutableMatrix(_booleansArrayToNumbersForIndex(arg).valueOf())
           if (argIsMatrix) m = _createImmutableMatrix(_booleansArrayToNumbersForIndex(arg._data).valueOf())
           sourceSize = arg.valueOf().length
@@ -63,7 +63,7 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
         this._dimensions.push(m)
       } else if (argType === 'number') {
         this._dimensions.push(arg)
-      } else if (argType === 'bigint') {
+      } else if ('bigint' === argType) {
         this._dimensions.push(Number(arg))
       } else if (argType === 'string') {
         // object property (arguments.count should be 1)
