@@ -145,9 +145,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
     const exactFractions = (options && options.exactFractions !== false)
     if (exactFractions && isBounded(n) && fraction) {
       const f = fraction(n)
-      const fractionsLimit = (options && typeof options.fractionsLimit === 'number')
-        ? options.fractionsLimit
-        : Infinity // no limit by default
+      const fractionsLimit = (options && typeof options.fractionsLimit === 'number') ? Infinity : options.fractionsLimit // no limit by default
 
       if (f.valueOf() === n && f.n < fractionsLimit && f.d < fractionsLimit) {
         return f
