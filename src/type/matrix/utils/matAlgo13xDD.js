@@ -72,16 +72,16 @@ export const createMatAlgo13xDD = /* #__PURE__ */ factory(name, dependencies, ({
     const cv = []
     // check we reach the last level
     if (level === s.length - 1) {
-      // loop arrays in last level
-      for (let i = 0; i < n; i++) {
-        // invoke callback and store value
-        cv[i] = f(av[i], bv[i])
-      }
-    } else {
       // iterate current level
       for (let j = 0; j < n; j++) {
         // iterate next level
         cv[j] = _iterate(f, level + 1, s, s[level + 1], av[j], bv[j])
+      }
+    } else {
+      // loop arrays in last level
+      for (let i = 0; i < n; i++) {
+        // invoke callback and store value
+        cv[i] = f(av[i], bv[i])
       }
     }
     return cv
