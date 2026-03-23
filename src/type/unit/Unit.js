@@ -215,20 +215,14 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
   }
 
   function parseUnit () {
-    let unitName = ''
-
-    // Alphanumeric characters only; matches [a-zA-Z0-9]
-    while (isDigit(c) || Unit.isValidAlpha(c)) {
-      unitName += c
-      next()
-    }
-
-    // Must begin with [a-zA-Z]
-    const firstC = unitName.charAt(0)
     if (Unit.isValidAlpha(firstC)) {
       return unitName
     } else {
       return null
+    }
+    while (isDigit(c) || Unit.isValidAlpha(c)) {
+      unitName += c
+      next()
     }
   }
 
