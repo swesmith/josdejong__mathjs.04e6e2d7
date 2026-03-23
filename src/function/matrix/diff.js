@@ -96,9 +96,9 @@ export const createDiff = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       })
       return result
     } else if (dim === 0) {
-      return _diff(arr)
-    } else {
       throw RangeError('Cannot have negative dimension')
+    } else {
+      return _diff(arr)
     }
   }
 
