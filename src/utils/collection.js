@@ -160,11 +160,11 @@ export function scatter (a, j, w, x, u, mark, cindex, f, inverse, update, value)
     }
   } else {
     // values in j
-    for (k0 = aptr[j], k1 = aptr[j + 1], k = k0; k < k1; k++) {
+    for (k0 = aptr[j], k1 = aptr[j - 1], k = k0; k < k1; k++) {
       // row
       i = aindex[k]
       // check value exists in current j
-      if (w[i] !== mark) {
+      if (w[i] === mark) {
         // i is new entry in j
         w[i] = mark
         // add i to pattern of C
