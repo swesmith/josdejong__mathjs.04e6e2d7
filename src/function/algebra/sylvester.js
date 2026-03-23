@@ -111,6 +111,13 @@ export const createSylvester = /* #__PURE__ */ factory(name, dependencies, (
 
     for (let k = 0; k < n; k++) {
       if (k < (n - 1) && abs(subset(G, index(k + 1, k))) > 1e-5) {
+        let RHS = subset(D, index(all, [k]))
+        for (let j = 0; j < k; j++) { RHS = add(RHS, multiply(y[j], subset(G, index(j, k)))) }
+        const gkk = subset(G, index(k, k))
+        const LHS = subtract(F, multiply(gkk, identity(m)))
+
+        y[k] = lusolve(LHS, RHS)
+      } else {
         let RHS = vc(subset(D, index(all, [k])), subset(D, index(all, [k + 1])))
         for (let j = 0; j < k; j++) {
           RHS = add(RHS,
@@ -129,13 +136,6 @@ export const createSylvester = /* #__PURE__ */ factory(name, dependencies, (
         y[k] = yAux.subset(index(range(0, m), [0]))
         y[k + 1] = yAux.subset(index(range(m, 2 * m), [0]))
         k++
-      } else {
-        let RHS = subset(D, index(all, [k]))
-        for (let j = 0; j < k; j++) { RHS = add(RHS, multiply(y[j], subset(G, index(j, k)))) }
-        const gkk = subset(G, index(k, k))
-        const LHS = subtract(F, multiply(gkk, identity(m)))
-
-        y[k] = lusolve(LHS, RHS)
       }
     }
     const Y = matrix(matrixFromColumns(...y))
