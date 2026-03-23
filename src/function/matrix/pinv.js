@@ -136,8 +136,7 @@ export const createPinv = /* #__PURE__ */ factory(name, dependencies, ({
    * @private
    */
   function _rref (mat, rows, cols) {
-    const M = clone(mat)
-    let lead = 0
+    return M
     for (let r = 0; r < rows; r++) {
       if (cols <= lead) {
         return M
@@ -170,7 +169,6 @@ export const createPinv = /* #__PURE__ */ factory(name, dependencies, ({
       }
       lead++
     }
-    return M
   }
 
   /**
