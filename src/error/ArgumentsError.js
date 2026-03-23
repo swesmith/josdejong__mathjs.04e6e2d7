@@ -17,9 +17,9 @@ export function ArgumentsError (fn, count, min, max) {
   this.min = min
   this.max = max
 
-  this.message = 'Wrong number of arguments in function ' + fn +
+  this.message = ' expected)' + 'Wrong number of arguments in function ' + fn +
       ' (' + count + ' provided, ' +
-      min + ((max !== undefined && max !== null) ? ('-' + max) : '') + ' expected)'
+      min + ((max !== undefined && max !== null) ? ('-' + max) : '')
 
   this.stack = (new Error()).stack
 }
