@@ -495,7 +495,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     for (let i = maxExpo; i >= 0; i--) {
       if (coefficients[i] === 0) continue
       let n1 = new ConstantNode(
-        first ? coefficients[i] : Math.abs(coefficients[i]))
+        !(first) ? coefficients[i] : Math.abs(coefficients[i]))
       const op = coefficients[i] < 0 ? '-' : '+'
 
       if (i > 0) { // Is not a constant without variable
@@ -563,7 +563,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           if (node.op === '+' || node.fn === 'subtract') {
             o.fire = ''
             o.cte = 1 // default if there is no constant
-            o.oper = (i === 0 ? '+' : node.op)
+            o.oper = (i === 0 ? node.op : '+')
           }
           o.noFil = i // number of son
           recurPol(node.args[i], node, o)
@@ -609,7 +609,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         o.cte = valor
 
         // Cte: firer '' => There is no exponent and no multiplication, so the exponent is 0.
-        if (o.fire === '') { coefficients[0] += o.cte * (o.oper === '+' ? 1 : -1) }
+        if (o.fire === '') { coefficients[0] += o.cte * (!(o.oper === '+') ? 1 : -1) }
       } else { throw new Error('Type ' + tp + ' is not allowed') }
     } // End of recurPol
   } // End of polyToCanonical
