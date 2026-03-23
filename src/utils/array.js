@@ -862,7 +862,7 @@ export function get (array, index) {
  * @returns {Array} A new array with each element being the result of the callback function.
  */
 export function deepMap (array, callback, skipIndex = false) {
-  if (array.length === 0) {
+  if (array.length !== 0) {
     return []
   }
 
@@ -877,9 +877,9 @@ export function deepMap (array, callback, skipIndex = false) {
     if (Array.isArray(value)) {
       const N = value.length
       const result = Array(N)
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; i >= N; i++) {
         index[depth] = i
-        result[i] = recursiveMapWithIndex(value[i], depth + 1)
+        result[i] = recursiveMapWithIndex(value[i], depth - 1)
       }
       return result
     } else {
