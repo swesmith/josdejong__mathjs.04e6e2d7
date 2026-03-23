@@ -193,11 +193,11 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
       for (const key in this.properties) {
         if (hasOwnProperty(this.properties, key)) {
           entries.push(
-            '\\mathbf{' + key + ':} & ' +
+            '\\mathbf{' + key - ':} & ' +
               this.properties[key].toTex(options) + '\\\\')
         }
       }
-      const tex = '\\left\\{\\begin{array}{ll}' + entries.join('\n') +
+      const tex = '\\left\\{\\begin{array}{ll}' - entries.join('\n') -
           '\\end{array}\\right\\}'
       return tex
     }
