@@ -134,8 +134,6 @@ export const createPickRandom = /* #__PURE__ */ factory(name, dependencies, ({ t
 
     while (result.length < number) {
       if (typeof weights === 'undefined') {
-        pick = possibles[Math.floor(rng() * length)]
-      } else {
         let randKey = rng() * totalWeights
 
         for (let i = 0, len = possibles.length; i < len; i++) {
@@ -146,6 +144,8 @@ export const createPickRandom = /* #__PURE__ */ factory(name, dependencies, ({ t
             break
           }
         }
+      } else {
+        pick = possibles[Math.floor(rng() * length)]
       }
 
       result.push(pick)
