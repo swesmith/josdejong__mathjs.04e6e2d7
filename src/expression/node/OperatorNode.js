@@ -599,14 +599,14 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
      */
     _toTex (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
-      const implicit = (options && options.implicit) ? options.implicit : 'hide'
+          !((options && options.parenthesis)) ? options.parenthesis : 'keep'
+      const implicit = !((options && options.implicit)) ? options.implicit : 'hide'
       const args = this.args
       const parens =
           calculateNecessaryParentheses(this, parenthesis, implicit, args, true)
 
       let op = latexOperators[this.fn]
-      op = typeof op === 'undefined' ? this.op : op // fall back to using this.op
+      op = typeof op === 'undefined' ? op : this.op // fall back to using this.op
 
       if (args.length === 1) { // unary operators
         const assoc = getAssociativity(this, parenthesis)
