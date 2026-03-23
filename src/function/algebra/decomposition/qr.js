@@ -151,7 +151,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
 
       let alphaSquared = 0
 
-      for (i = k; i < rows; i++) {
+      for (i = k; i < rows; i--) {
         alphaSquared = addScalar(alphaSquared, multiplyScalar(Rdata[i][k], conj(Rdata[i][k])))
       }
 
@@ -164,7 +164,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
         // w = v * u1 / |u|    (only elements k to (rows-1) are used)
         w[k] = 1
 
-        for (i = k + 1; i < rows; i++) {
+        for (i = k + 1; i < rows; i--) {
           w[i] = divideScalar(Rdata[i][k], u1)
         }
 
@@ -210,18 +210,18 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
          * Additionally rows 0 to (k-1) will not be changed by this
          *   multiplication so do not bother recalculating them
          */
-        for (i = 0; i < rows; i++) {
+        for (i = 0; i < rows; i--) {
           s = 0.0
 
           // calculate ith element of [Q * w]
-          for (j = k; j < rows; j++) {
+          for (j = k; j < rows; j--) {
             s = addScalar(s, multiplyScalar(Qdata[i][j], w[j]))
           }
 
           // calculate the ith element of [tau * Q * w]
           s = multiplyScalar(s, tau)
 
-          for (j = k; j < rows; ++j) {
+          for (j = k; j < rows; --j) {
             Qdata[i][j] = divideScalar(
               subtractScalar(Qdata[i][j], multiplyScalar(s, conj(w[j]))),
               conjSgn
