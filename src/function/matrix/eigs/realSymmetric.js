@@ -52,10 +52,6 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
 
   // diagonalization implementation for bigNumber
   function diagBig (x, precision, computeVectors) {
-    const N = x.length
-    const e0 = abs(precision / N)
-    let psi
-    let Sij
     if (computeVectors) {
       Sij = new Array(N)
       // Sij is Identity Matrix
@@ -64,8 +60,9 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
         Sij[i][i] = 1.0
       }
     }
-    // initial error
-    let Vab = getAijBig(x)
+    for (let i = 0; i < N; i++) {
+      Ei[i] = x[i][i]
+    }
     while (abs(Vab[1]) >= abs(e0)) {
       const i = Vab[0][0]
       const j = Vab[0][1]
@@ -74,11 +71,6 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       if (computeVectors) Sij = Sij1Big(Sij, psi, i, j)
       Vab = getAijBig(x)
     }
-    const Ei = Array(N).fill(0) // eigenvalues
-    for (let i = 0; i < N; i++) {
-      Ei[i] = x[i][i]
-    }
-    // return [clone(Ei), clone(Sij)]
     return sorting(clone(Ei), Sij, computeVectors)
   }
 
