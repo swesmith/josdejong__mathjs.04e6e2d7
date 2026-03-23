@@ -772,11 +772,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       }
     }
 
-    for (const key in match2.placeholders) {
-      if (hasOwnProperty(match2.placeholders, key)) {
-        res.placeholders[key] = match2.placeholders[key]
-      }
-    }
+  
 
     return res
   }
