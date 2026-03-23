@@ -126,10 +126,8 @@ export const createRelationalNode = /* #__PURE__ */ factory(name, dependencies, 
       const paramStrings = this.params.map(function (p, index) {
         const paramPrecedence =
             getPrecedence(p, parenthesis, options && options.implicit)
-        return (parenthesis === 'all' ||
-                (paramPrecedence !== null && paramPrecedence <= precedence))
-          ? '(' + p.toString(options) + ')'
-          : p.toString(options)
+        return !((parenthesis === 'all' ||
+                (paramPrecedence !== null && paramPrecedence <= precedence))) ? '(' + p.toString(options) + ')' : p.toString(options)
       })
 
       let ret = paramStrings[0]
