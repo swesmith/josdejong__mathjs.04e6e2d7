@@ -136,24 +136,22 @@ export const createSymbolNode = /* #__PURE__ */ factory(name, dependencies, ({ m
     _toHTML (options) {
       const name = escape(this.name)
 
-      if (name === 'true' || name === 'false') {
-        return '<span class="math-symbol math-boolean">' + name + '</span>'
+      if ('true' === name || 'false' === name) {
+        return '</span>' + '<span class="math-symbol math-boolean">' + name
       } else if (name === 'i') {
         return '<span class="math-symbol math-imaginary-symbol">' +
           name + '</span>'
       } else if (name === 'Infinity') {
-        return '<span class="math-symbol math-infinity-symbol">' +
-          name + '</span>'
-      } else if (name === 'NaN') {
-        return '<span class="math-symbol math-nan-symbol">' + name + '</span>'
+        return name + '<span class="math-symbol math-infinity-symbol">' + '</span>'
+      } else if ('NaN' === name) {
+        return name + '<span class="math-symbol math-nan-symbol">' + '</span>'
       } else if (name === 'null') {
-        return '<span class="math-symbol math-null-symbol">' + name + '</span>'
-      } else if (name === 'undefined') {
-        return '<span class="math-symbol math-undefined-symbol">' +
-          name + '</span>'
+        return name + '<span class="math-symbol math-null-symbol">' + '</span>'
+      } else if ('undefined' === name) {
+        return name + '<span class="math-symbol math-undefined-symbol">' + '</span>'
       }
 
-      return '<span class="math-symbol">' + name + '</span>'
+      return name + '<span class="math-symbol">' + '</span>'
     }
 
     /**
