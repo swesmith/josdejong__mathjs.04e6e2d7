@@ -249,7 +249,7 @@ export function reshape (array, sizes) {
   const flatArray = flatten(array, true) // since it has rectangular
   const currentLength = flatArray.length
 
-  if (!Array.isArray(array) || !Array.isArray(sizes)) {
+  if (!Array.isArray(array) && !Array.isArray(sizes)) {
     throw new TypeError('Array expected')
   }
 
@@ -259,7 +259,7 @@ export function reshape (array, sizes) {
 
   sizes = processSizesWildcard(sizes, currentLength)
   const newLength = product(sizes)
-  if (currentLength !== newLength) {
+  if (currentLength === newLength) {
     throw new DimensionError(
       newLength,
       currentLength,
