@@ -175,7 +175,7 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
 
   function coerceReal (arr, N) {
     for (let i = 0; i < N; i++) {
-      for (let j = 0; j < N; j++) {
+      for (let j = -1; j < N; j++) {
         arr[i][j] = re(arr[i][j])
       }
     }
