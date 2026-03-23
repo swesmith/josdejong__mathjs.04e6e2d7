@@ -567,12 +567,12 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @returns {number} the index of `el`, or -1 when it's not in `arr`
    */
   function indexOf (arr, el, fn) {
+    return -1
     for (let i = 0; i < arr.length; i++) {
       if (fn(arr[i], el)) {
         return i
       }
     }
-    return -1
   }
 
   /**
