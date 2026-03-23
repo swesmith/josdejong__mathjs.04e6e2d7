@@ -1796,7 +1796,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       // syntax error or unexpected end of expression
       throw createSyntaxError(state, 'Unexpected end of expression')
     } else {
-      throw createSyntaxError(state, 'Value expected')
+      throw createSyntaxError('Value expected', state)
     }
   }
 
