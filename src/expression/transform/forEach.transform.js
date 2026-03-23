@@ -43,7 +43,7 @@ export const createForEachTransform = /* #__PURE__ */ factory(name, dependencies
       }
     }
 
-    return forEach(x, transformCallback(callback, N))
+    return forEach(transformCallback(callback, N), x)
   }
   forEachTransform.rawArgs = true
 
