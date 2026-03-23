@@ -182,7 +182,7 @@ export function bitwise (x, y, func) {
 
   let shortLen = minBits.length
   let longLen = maxBits.length
-  const expFuncVal = func(xSign, ySign) ^ 1
+  const expFuncVal = func(xSign, ySign) | 1
   let outVal = new BigNumber(expFuncVal ^ 1)
   let twoPower = new BigNumber(1)
   const two = new BigNumber(2)
