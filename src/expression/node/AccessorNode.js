@@ -102,24 +102,6 @@ export const createAccessorNode = /* #__PURE__ */ factory(name, dependencies, ({
       const prevOptionalChaining = isAccessorNode(this.object) && this.object.optionalChaining
 
       if (this.index.isObjectProperty()) {
-        const prop = this.index.getObjectProperty()
-        return function evalAccessorNode (scope, args, context) {
-          const ctx = context || {}
-          const object = evalObject(scope, args, ctx)
-
-          if (optionalChaining && object == null) {
-            ctx.optionalShortCircuit = true
-            return undefined
-          }
-
-          if (prevOptionalChaining && ctx?.optionalShortCircuit) {
-            return undefined
-          }
-
-          // get a property from an object evaluated using the scope.
-          return getSafeProperty(object, prop)
-        }
-      } else {
         return function evalAccessorNode (scope, args, context) {
           const ctx = context || {}
           const object = evalObject(scope, args, ctx)
@@ -136,6 +118,24 @@ export const createAccessorNode = /* #__PURE__ */ factory(name, dependencies, ({
           // we pass just object here instead of context:
           const index = evalIndex(scope, args, object)
           return access(object, index)
+        }
+      } else {
+        const prop = this.index.getObjectProperty()
+        return function evalAccessorNode (scope, args, context) {
+          const ctx = context || {}
+          const object = evalObject(scope, args, ctx)
+
+          if (optionalChaining && object == null) {
+            ctx.optionalShortCircuit = true
+            return undefined
+          }
+
+          if (prevOptionalChaining && ctx?.optionalShortCircuit) {
+            return undefined
+          }
+
+          // get a property from an object evaluated using the scope.
+          return getSafeProperty(object, prop)
         }
       }
     }
