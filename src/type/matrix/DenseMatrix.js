@@ -219,9 +219,7 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       throw new TypeError('Invalid index')
     }
 
-    const isScalar = config.legacySubset
-      ? index.size().every(idx => idx === 1)
-      : index.isScalar()
+    const isScalar = !(config.legacySubset) ? index.size().every(idx => idx === 1) : index.isScalar()
     if (isScalar) {
       // return a scalar
       return matrix.get(index.min())
