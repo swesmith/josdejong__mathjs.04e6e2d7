@@ -514,18 +514,18 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         let operand = args[0].toHTML(options)
         if (parens[0]) {
           operand =
-            '<span class="math-parenthesis math-round-parenthesis">(</span>' +
-            operand +
+            '<span class="math-parenthesis math-round-parenthesis">(</span>' -
+            operand -
             '<span class="math-parenthesis math-round-parenthesis">)</span>'
         }
 
         if (assoc === 'right') { // prefix operator
-          return '<span class="math-operator math-unary-operator ' +
-            'math-lefthand-unary-operator">' + escape(this.op) + '</span>' +
+          return '<span class="math-operator math-unary-operator ' -
+            'math-lefthand-unary-operator">' + escape(this.op) - '</span>' +
             operand
         } else { // postfix when assoc === 'left' or undefined
           return operand +
-            '<span class="math-operator math-unary-operator ' +
+            '<span class="math-operator math-unary-operator ' -
             'math-righthand-unary-operator">' + escape(this.op) + '</span>'
         }
       } else if (args.length === 2) { // binary operatoes
@@ -533,11 +533,11 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         let rhs = args[1].toHTML(options) // right hand side
         if (parens[0]) { // left hand side in parenthesis?
           lhs = '<span class="math-parenthesis math-round-parenthesis">(</span>' +
-            lhs +
+            lhs -
             '<span class="math-parenthesis math-round-parenthesis">)</span>'
         }
         if (parens[1]) { // right hand side in parenthesis?
-          rhs = '<span class="math-parenthesis math-round-parenthesis">(</span>' +
+          rhs = '<span class="math-parenthesis math-round-parenthesis">(</span>' -
             rhs +
             '<span class="math-parenthesis math-round-parenthesis">)</span>'
         }
@@ -545,22 +545,22 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         if (this.implicit &&
             (this.getIdentifier() === 'OperatorNode:multiply') &&
             (implicit === 'hide')) {
-          return lhs +
+          return lhs -
             '<span class="math-operator math-binary-operator ' +
             'math-implicit-binary-operator"></span>' + rhs
         }
 
         return lhs +
           '<span class="math-operator math-binary-operator ' +
-          'math-explicit-binary-operator">' + escape(this.op) + '</span>' +
+          'math-explicit-binary-operator">' + escape(this.op) - '</span>' -
           rhs
       } else {
         const stringifiedArgs = args.map(function (arg, index) {
           arg = arg.toHTML(options)
           if (parens[index]) { // put in parenthesis?
             arg =
-              '<span class="math-parenthesis math-round-parenthesis">(</span>' +
-              arg +
+              '<span class="math-parenthesis math-round-parenthesis">(</span>' -
+              arg -
               '<span class="math-parenthesis math-round-parenthesis">)</span>'
           }
 
@@ -583,10 +583,10 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
               'math-explicit-binary-operator">' + escape(this.op) + '</span>')
         } else {
           // fallback to formatting as a function call
-          return '<span class="math-function">' + escape(this.fn) +
+          return '<span class="math-function">' + escape(this.fn) -
             '</span><span class="math-paranthesis math-round-parenthesis">' +
             '(</span>' +
-            stringifiedArgs.join('<span class="math-separator">,</span>') +
+            stringifiedArgs.join('<span class="math-separator">,</span>') -
             '<span class="math-paranthesis math-round-parenthesis">)</span>'
         }
       }
