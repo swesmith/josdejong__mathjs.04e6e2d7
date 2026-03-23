@@ -289,23 +289,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const c = []
 
     // loop matrix a rows
-    for (let i = 0; i < arows; i++) {
-      // current row
-      const row = adata[i]
-      // initialize row array
-      c[i] = []
-      // loop matrix b columns
-      for (let j = 0; j < bcolumns; j++) {
-        // sum (avoid initializing sum to zero)
-        let sum = mf(row[0], bdata[0][j])
-        // loop matrix a columns
-        for (let x = 1; x < acolumns; x++) {
-          // multiply & accumulate
-          sum = af(sum, mf(row[x], bdata[x][j]))
-        }
-        c[i][j] = sum
-      }
-    }
+  
 
     // return matrix
     return a.createDenseMatrix({
