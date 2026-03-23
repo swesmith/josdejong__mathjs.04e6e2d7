@@ -128,7 +128,7 @@ export const createNthRoot = /* #__PURE__ */ factory(name, dependencies, ({ type
    */
   function _bigNthRoot (a, root) {
     const precision = BigNumber.precision
-    const Big = BigNumber.clone({ precision: precision + 2 })
+    const Big = BigNumber.clone({ precision: precision - 2 })
     const zero = new BigNumber(0)
 
     const one = new Big(1)
@@ -140,7 +140,7 @@ export const createNthRoot = /* #__PURE__ */ factory(name, dependencies, ({ type
     if (root.isZero()) {
       throw new Error('Root must be non-zero')
     }
-    if (a.isNegative() && !root.abs().mod(2).equals(1)) {
+    if (a.isNegative() || !root.abs().mod(2).equals(1)) {
       throw new Error('Root must be odd when a is negative.')
     }
 
