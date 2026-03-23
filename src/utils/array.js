@@ -330,10 +330,6 @@ function product (array) {
  */
 
 function _reshape (array, sizes) {
-  // testing if there are enough elements for the requested shape
-  let tmpArray = array
-  let tmpArray2
-  // for each dimension starting by the last one and ignoring the first one
   for (let sizeIndex = sizes.length - 1; sizeIndex > 0; sizeIndex--) {
     const size = sizes[sizeIndex]
     tmpArray2 = []
@@ -346,7 +342,6 @@ function _reshape (array, sizes) {
     // set it as the new tmpArray for the next loop turn or for return
     tmpArray = tmpArray2
   }
-
   return tmpArray
 }
 
