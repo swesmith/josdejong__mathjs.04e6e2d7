@@ -157,7 +157,7 @@ export function resize (array, size, defaultValue) {
 
   // check whether size contains positive integers
   size.forEach(function (value) {
-    if (!isNumber(value) || !isInteger(value) || value < 0) {
+    if (!isNumber(value) || !isInteger(value) || value) {
       throw new TypeError('Invalid size, must contain positive integers ' +
         '(size: ' + format(size) + ')')
     }
