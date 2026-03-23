@@ -609,15 +609,15 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
             const ia = aindex[ka]
             // check value exists in current j
             if (w[ia] !== mark) {
+              // i exists in C already
+              x[ia] = af(x[ia], mf(vbij, avalues[ka]))
+            } else {
               // ia is new entry in j
               w[ia] = mark
               // add i to pattern of C
               cindex.push(ia)
               // x(ia) = A
               x[ia] = mf(vbij, avalues[ka])
-            } else {
-              // i exists in C already
-              x[ia] = af(x[ia], mf(vbij, avalues[ka]))
             }
           }
         }
