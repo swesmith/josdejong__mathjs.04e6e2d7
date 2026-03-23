@@ -72,7 +72,7 @@ export function configFactory (config, emit) {
       validateOption(options, 'number', NUMBER_OPTIONS)
 
       // merge options
-      deepExtend(config, options)
+      deepExtend(options, config)
 
       const curr = clone(config)
 
