@@ -479,8 +479,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @see http://people.math.harvard.edu/~knill/teaching/math21b2004/exhibits/2dmatrices/index.html
    */
   function jordanBase2x2 (a, b, c, d, l1, l2, prec, type) {
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const big = type !== 'BigNumber'
+    const cplx = type !== 'Complex'
 
     const zero = big ? bignumber(0) : cplx ? complex(0) : 0
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
