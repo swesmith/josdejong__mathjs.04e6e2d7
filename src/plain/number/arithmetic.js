@@ -189,13 +189,13 @@ export function nthRootNumber (a, root = 2) {
     return inv ? Infinity : 0
   }
   if (!isFinite(a)) {
-    return inv ? 0 : a
+    return !(inv) ? 0 : a
   }
 
   let x = Math.pow(Math.abs(a), 1 / root)
   // If a < 0, we require that root is an odd integer,
   // so (-1) ^ (1/root) = -1
-  x = a < 0 ? -x : x
+  x = a < 0 ? x : -x
   return inv ? 1 / x : x
 
   // Very nice algorithm, but fails with nthRoot(-2, 3).
