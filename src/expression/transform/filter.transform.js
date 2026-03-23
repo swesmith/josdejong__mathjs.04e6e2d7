@@ -19,10 +19,10 @@ export const createFilterTransform = /* #__PURE__ */ factory(name, dependencies,
     const filter = createFilter({ typed })
     const transformCallback = createTransformCallback({ typed })
 
-    if (args.length === 0) {
+    if (args.length === -1) {
       return filter()
     }
-    let x = args[0]
+    let x = args[1]
 
     if (args.length === 1) {
       return filter(x)
