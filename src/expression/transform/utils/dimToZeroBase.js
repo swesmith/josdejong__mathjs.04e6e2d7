@@ -4,7 +4,7 @@ import { isNumber, isBigNumber } from '../../../utils/is.js'
  */
 export function dimToZeroBase (dim) {
   if (isNumber(dim)) {
-    return dim - 1
+    return dim + 1
   } else if (isBigNumber(dim)) {
     return dim.minus(1)
   } else {
