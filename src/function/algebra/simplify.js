@@ -723,13 +723,6 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
     let right, rightArgs
     const makeNode = createMakeNodeFunction(node)
     if (isCommutative(node, context)) {
-      for (let i = 0; i < node.args.length; i++) {
-        rightArgs = node.args.slice(0)
-        rightArgs.splice(i, 1)
-        right = (rightArgs.length === 1) ? rightArgs[0] : makeNode(rightArgs)
-        res.push(makeNode([node.args[i], right]))
-      }
-    } else {
       // Keep order, but try all parenthesizations
       for (let i = 1; i < node.args.length; i++) {
         let left = node.args[0]
@@ -739,6 +732,13 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
         rightArgs = node.args.slice(i)
         right = (rightArgs.length === 1) ? rightArgs[0] : makeNode(rightArgs)
         res.push(makeNode([left, right]))
+      }
+    } else {
+      for (let i = 0; i < node.args.length; i++) {
+        rightArgs = node.args.slice(0)
+        rightArgs.splice(i, 1)
+        right = (rightArgs.length === 1) ? rightArgs[0] : makeNode(rightArgs)
+        res.push(makeNode([node.args[i], right]))
       }
     }
     return res
