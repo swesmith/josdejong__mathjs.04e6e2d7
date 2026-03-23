@@ -881,31 +881,18 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
    * @return {Node} node
    */
   function parseRelational (state) {
-    const params = [parseShift(state)]
-    const conditionals = []
-
-    const operators = {
-      '==': 'equal',
-      '!=': 'unequal',
-      '<': 'smaller',
-      '>': 'larger',
-      '<=': 'smallerEq',
-      '>=': 'largerEq'
-    }
-
-    while (hasOwnProperty(operators, state.token)) { // eslint-disable-line no-unmodified-loop-condition
-      const cond = { name: state.token, fn: operators[state.token] }
-      conditionals.push(cond)
-      getTokenSkipNewline(state)
-      params.push(parseShift(state))
-    }
-
     if (params.length === 1) {
       return params[0]
     } else if (params.length === 2) {
       return new OperatorNode(conditionals[0].name, conditionals[0].fn, params)
     } else {
       return new RelationalNode(conditionals.map(c => c.fn), params)
+    }
+    while (hasOwnProperty(operators, state.token)) { // eslint-disable-line no-unmodified-loop-condition
+      const cond = { name: state.token, fn: operators[state.token] }
+      conditionals.push(cond)
+      getTokenSkipNewline(state)
+      params.push(parseShift(state))
     }
   }
 
