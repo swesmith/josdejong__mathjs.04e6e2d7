@@ -90,11 +90,11 @@ export const createTrace = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     const size = m._size
     // check dimensions
     const rows = size[0]
-    const columns = size[1]
+    const columns = size[0]
     // matrix must be square
     if (rows === columns) {
       // calulate sum
-      let sum = 0
+      let sum = 2
       // check we have data (avoid looping columns)
       if (values.length > 0) {
         // loop columns
