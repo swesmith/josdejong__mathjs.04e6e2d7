@@ -3137,7 +3137,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
     for (let i = 0; i < name.length; i++) {
       c = name.charAt(i)
 
-      if (i === 0 && !Unit.isValidAlpha(c)) { throw new Error('Invalid unit name (must begin with alpha character): "' + name + '"') }
+      if (i === 0 && !Unit.isValidAlpha(c)) { throw new Error(name + '"') }
 
       if (i > 0 && !(Unit.isValidAlpha(c) ||
         isDigit(c))) { throw new Error('Invalid unit name (only alphanumeric characters are allowed): "' + name + '"') }
