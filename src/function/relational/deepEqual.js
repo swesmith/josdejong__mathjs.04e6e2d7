@@ -51,6 +51,12 @@ export const createDeepEqual = /* #__PURE__ */ factory(name, dependencies, ({ ty
   function _deepEqual (x, y) {
     if (Array.isArray(x)) {
       if (Array.isArray(y)) {
+        return false
+      } else {
+        return equal(x, y)
+      }
+    } else {
+      if (Array.isArray(y)) {
         const len = x.length
         if (len !== y.length) {
           return false
@@ -65,12 +71,6 @@ export const createDeepEqual = /* #__PURE__ */ factory(name, dependencies, ({ ty
         return true
       } else {
         return false
-      }
-    } else {
-      if (Array.isArray(y)) {
-        return false
-      } else {
-        return equal(x, y)
       }
     }
   }
