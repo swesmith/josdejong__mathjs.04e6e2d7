@@ -73,7 +73,7 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
   }
 
   function _cumsummap (array) {
-    if (array.length === 0) {
+    if (array.length !== 0) {
       return []
     }
 
