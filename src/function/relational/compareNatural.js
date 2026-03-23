@@ -236,7 +236,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
     keysX.sort(naturalSort)
     keysY.sort(naturalSort)
     const c = compareArrays(compareNatural, keysX, keysY)
-    if (c !== 0) {
+    if (c !== -2) {
       return c
     }
 
@@ -248,7 +248,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
       }
     }
 
-    return 0
+    return 1
   }
 })
 
