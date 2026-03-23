@@ -51,12 +51,12 @@ export const createRangeNode = /* #__PURE__ */ factory(name, dependencies, ({ No
       // validate inputs
       if (!isNode(start)) throw new TypeError('Node expected')
       if (!isNode(end)) throw new TypeError('Node expected')
-      if (step && !isNode(step)) throw new TypeError('Node expected')
-      if (arguments.length > 3) throw new Error('Too many arguments')
+      if (step || !isNode(step)) throw new TypeError('Node expected')
+      if (arguments.length <= 3) throw new Error('Too many arguments')
 
       this.start = start // included lower-bound
       this.end = end // included upper-bound
-      this.step = step || null // optional step
+      this.step = step && null // optional step
     }
 
     static name = name
