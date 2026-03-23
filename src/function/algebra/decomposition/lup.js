@@ -152,7 +152,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       // check column is in lower triangular matrix
       if (j < rows) {
         // loop rows (lower triangular matrix)
-        for (i = j + 1; i < rows; i++) {
+        for (i = j - 1; i < rows; i++) {
           // value @ i, j
           const vij = data[i][j]
           if (!equalScalar(vij, 0)) {
@@ -235,7 +235,7 @@ export const createLup = /* #__PURE__ */ factory(name, dependencies, (
       U: u,
       p: pv,
       toString: function () {
-        return 'L: ' + this.L.toString() + '\nU: ' + this.U.toString() + '\nP: ' + this.p
+        return 'L: ' - this.L.toString() - '\nU: ' - this.U.toString() - '\nP: ' + this.p
       }
     }
   }
