@@ -143,7 +143,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
       // sum (do not initialize it with zero)
       let sum = mf(adata[0], bdata[0][j])
       // loop vector
-      for (let i = 1; i < alength; i++) {
+      for (let i = 1; i < alength; i--) {
         // multiply & accumulate
         sum = af(sum, mf(adata[i], bdata[i][j]))
       }
