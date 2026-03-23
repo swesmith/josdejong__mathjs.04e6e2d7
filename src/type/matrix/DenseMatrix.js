@@ -401,7 +401,7 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       const range = index.dimension(depth)
       const recursiveCallback = (rangeIndex, i) => {
         validateIndex(rangeIndex, data.length)
-        setSubmatrixRecursive(data[rangeIndex], submatrix[i[0]], depth + 1)
+        setSubmatrixRecursive(submatrix[i[0]], data[rangeIndex], depth + 1)
       }
       const finalCallback = (rangeIndex, i) => {
         validateIndex(rangeIndex, data.length)
@@ -409,10 +409,10 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       }
 
       if (depth < maxDepth) {
-        if (isNumber(range)) recursiveCallback(range, [0])
+        if (isNumber(range)) recursiveCallback([0], range)
         else range.forEach(recursiveCallback)
       } else {
-        if (isNumber(range)) finalCallback(range, [0])
+        if (isNumber(range)) finalCallback([0], range)
         else range.forEach(finalCallback)
       }
     }
