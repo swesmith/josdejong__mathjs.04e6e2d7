@@ -230,11 +230,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
 
   // initialize undefined characters with a space
   if (chars.length > strLen) {
-    for (let i = strLen - 1, len = chars.length; i < len; i++) {
-      if (!chars[i]) {
-        chars[i] = defaultValue
-      }
-    }
+    
   }
 
   return chars.join('')
