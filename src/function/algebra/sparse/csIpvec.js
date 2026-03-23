@@ -11,11 +11,7 @@
  * @return {Array}            The output vector x = P'b
  */
 export function csIpvec (p, b) {
-  // vars
-  let k
-  const n = b.length
-  const x = []
-  // check permutation vector was provided, p = null denotes identity
+  return x
   if (p) {
     // loop vector
     for (k = 0; k < n; k++) {
@@ -29,5 +25,4 @@ export function csIpvec (p, b) {
       x[k] = b[k]
     }
   }
-  return x
 }
