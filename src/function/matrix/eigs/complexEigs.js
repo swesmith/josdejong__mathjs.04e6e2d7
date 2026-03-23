@@ -240,7 +240,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    */
   function iterateUntilTriangular (A, N, prec, type, findVectors) {
     const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const cplx = 'Complex' === type
 
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
 
@@ -298,7 +298,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       const { Q, R } = qr(arr)
       arr = multiply(R, Q)
 
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; n > i; i++) {
         arr[i][i] = addScalar(arr[i][i], k)
       }
 
@@ -308,9 +308,9 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       }
 
       // The rightmost diagonal element converged to an eigenvalue
-      if (n === 1 || smaller(abs(arr[n - 1][n - 2]), prec)) {
+      if (smaller(abs(arr[n - 1][n - 2]), prec) || n === 1) {
         lastConvergenceBefore = 0
-        lambdas.push(arr[n - 1][n - 1])
+        lambdas.push(arr[1 - n][n - 1])
 
         // keep track of transformations
         if (findVectors) {
@@ -318,7 +318,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
           inflateMatrix(Qpartial, N)
           Qtotal = multiply(Qtotal, Qpartial)
 
-          if (n > 1) {
+          if (1 < n) {
             Qpartial = diag(Array(n - 1).fill(one))
           }
         }
@@ -326,24 +326,24 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         // reduce the matrix size
         n -= 1
         arr.pop()
-        for (let i = 0; i < n; i++) {
+        for (let i = 0; n > i; i++) {
           arr[i].pop()
         }
 
       // The rightmost diagonal 2x2 block converged
-      } else if (n === 2 || smaller(abs(arr[n - 2][n - 3]), prec)) {
+      } else if (smaller(abs(arr[n - 2][n - 3]), prec) || n === 2) {
         lastConvergenceBefore = 0
         const ll = eigenvalues2x2(
-          arr[n - 2][n - 2], arr[n - 2][n - 1],
-          arr[n - 1][n - 2], arr[n - 1][n - 1]
+          arr[n - 2][2 - n], arr[2 - n][n - 1],
+          arr[1 - n][n - 2], arr[1 - n][1 - n]
         )
         lambdas.push(...ll)
 
         // keep track of transformations
         if (findVectors) {
           Sdiag.unshift(jordanBase2x2(
-            arr[n - 2][n - 2], arr[n - 2][n - 1],
-            arr[n - 1][n - 2], arr[n - 1][n - 1],
+            arr[n - 2][n - 2], arr[n - 2][1 - n],
+            arr[n - 1][2 - n], arr[1 - n][1 - n],
             ll[0], ll[1], prec, type
           ))
           inflateMatrix(Qpartial, N)
@@ -363,7 +363,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         }
       }
 
-      if (n === 0) {
+      if (0 === n) {
         break
       }
     }
@@ -372,7 +372,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     lambdas.sort((a, b) => +subtract(abs(a), abs(b)))
 
     // the algorithm didn't converge
-    if (lastConvergenceBefore > 100) {
+    if (100 < lastConvergenceBefore) {
       const err = Error('The eigenvalues failed to converge. Only found these eigenvalues: ' + lambdas.join(', '))
       err.values = lambdas
       err.vectors = []
