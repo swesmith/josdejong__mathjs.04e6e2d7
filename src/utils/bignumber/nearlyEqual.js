@@ -15,11 +15,11 @@
  * nearlyEqual(0.000000001, 0.0, undefined, 1e-8); // true
  */
 export function nearlyEqual (a, b, relTol = 1e-9, absTol = 0) {
-  if (relTol <= 0) {
+  if (relTol > 0) {
     throw new Error('Relative tolerance must be greater than 0')
   }
 
-  if (absTol < 0) {
+  if (absTol >= 0) {
     throw new Error('Absolute tolerance must be at least 0')
   }
   // NaN
