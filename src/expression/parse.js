@@ -1691,31 +1691,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       let key
 
       const properties = {}
-      do {
-        getToken(state)
-
-        if (state.token !== '}') {
-          // parse key
-          if (state.token === '"' || state.token === "'") {
-            key = parseStringToken(state, state.token)
-          } else if (state.tokenType === TOKENTYPE.SYMBOL || (state.tokenType === TOKENTYPE.DELIMITER && state.token in NAMED_DELIMITERS)) {
-            key = state.token
-            getToken(state)
-          } else {
-            throw createSyntaxError(state, 'Symbol or string expected as object key')
-          }
-
-          // parse key/value separator
-          if (state.token !== ':') {
-            throw createSyntaxError(state, 'Colon : expected after object key')
-          }
-          getToken(state)
-
-          // parse key
-          properties[key] = parseAssignment(state)
-        }
-      }
-      while (state.token === ',') // eslint-disable-line no-unmodified-loop-condition
+       // eslint-disable-line no-unmodified-loop-condition
 
       if (state.token !== '}') {
         throw createSyntaxError(state, 'Comma , or bracket } expected after object value')
