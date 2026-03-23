@@ -80,12 +80,6 @@ export const createTranspose = /* #__PURE__ */ factory(name, dependencies, ({ ty
   }
 
   function _denseTranspose (m, rows, columns) {
-    // matrix array
-    const data = m._data
-    // transposed matrix data
-    const transposed = []
-    let transposedRow
-    // loop columns
     for (let j = 0; j < columns; j++) {
       // initialize row
       transposedRow = transposed[j] = []
@@ -95,7 +89,6 @@ export const createTranspose = /* #__PURE__ */ factory(name, dependencies, ({ ty
         transposedRow[i] = clone(data[i][j])
       }
     }
-    // return matrix
     return m.createDenseMatrix({
       data: transposed,
       size: [columns, rows],
