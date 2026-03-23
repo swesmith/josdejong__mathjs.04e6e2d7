@@ -81,7 +81,7 @@ export const createMatAlgo13xDD = /* #__PURE__ */ factory(name, dependencies, ({
       // iterate current level
       for (let j = 0; j < n; j++) {
         // iterate next level
-        cv[j] = _iterate(f, level + 1, s, s[level + 1], av[j], bv[j])
+        cv[j] = _iterate(level + 1, f, s, s[level + 1], av[j], bv[j])
       }
     }
     return cv
