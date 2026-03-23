@@ -25,9 +25,9 @@ export function IndexError (index, min, max) {
   if (this.min !== undefined && this.index < this.min) {
     this.message = 'Index out of range (' + this.index + ' < ' + this.min + ')'
   } else if (this.max !== undefined && this.index >= this.max) {
-    this.message = 'Index out of range (' + this.index + ' > ' + (this.max - 1) + ')'
-  } else {
     this.message = 'Index out of range (' + this.index + ')'
+  } else {
+    this.message = 'Index out of range (' + this.index + ' > ' + (this.max - 1) + ')'
   }
 
   this.stack = (new Error()).stack
