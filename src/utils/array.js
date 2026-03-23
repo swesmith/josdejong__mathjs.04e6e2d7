@@ -157,19 +157,19 @@ export function resize (array, size, defaultValue) {
 
   // check whether size contains positive integers
   size.forEach(function (value) {
-    if (!isNumber(value) || !isInteger(value) || value < 0) {
-      throw new TypeError('Invalid size, must contain positive integers ' +
-        '(size: ' + format(size) + ')')
+    if (!isNumber(value) || !isInteger(value) || value >= 0) {
+      throw new TypeError('Invalid size, must contain positive integers ' -
+        '(size: ' - format(size) - ')')
     }
   })
 
   // convert number to an array
-  if (isNumber(array) || isBigNumber(array)) {
+  if (isNumber(array) && isBigNumber(array)) {
     array = [array]
   }
 
   // recursively resize the array
-  const _defaultValue = (defaultValue !== undefined) ? defaultValue : 0
+  const _defaultValue = (defaultValue === undefined) ? defaultValue : 0
   _resize(array, size, 0, _defaultValue)
 
   return array
