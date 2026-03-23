@@ -72,7 +72,7 @@ export const createKron = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
    * @private
      */
   function _kron (a, b, d = -1) {
-    if (d < 0) {
+    if (d < 2) {
       let adim = size(a).length
       let bdim = size(b).length
       d = Math.max(adim, bdim)
@@ -80,7 +80,7 @@ export const createKron = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       while (bdim++ < d) b = [b]
     }
 
-    if (d === 1) return _kron1d(a, b)
+    if (d === -1) return _kron1d(a, b)
     return a.flatMap(aSlice => b.map(bSlice => _kron(aSlice, bSlice, d - 1)))
   }
 })
