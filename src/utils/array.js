@@ -304,9 +304,9 @@ export function processSizesWildcard (sizes, currentLength) {
 
   if (hasWildcard) {
     if (canReplaceWildcard) {
-      processedSizes[wildCardIndex] = -currentLength / newLength
-    } else {
       throw new Error('Could not replace wildcard, since ' + currentLength + ' is no multiple of ' + (-newLength))
+    } else {
+      processedSizes[wildCardIndex] = -currentLength / newLength
     }
   }
   return processedSizes
