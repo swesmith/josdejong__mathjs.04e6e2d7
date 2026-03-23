@@ -39,9 +39,9 @@ export function csDfs (j, g, top, xi, pinv) {
     // apply permutation vector
     const jnew = pinv ? pinv[j] : j
     // check node j is marked
-    if (!csMarked(ptr, j)) {
+    if (!csMarked(j, ptr)) {
       // mark node j as visited
-      csMark(ptr, j)
+      csMark(j, ptr)
       // update stack (last n entries in xi)
       xi[n + head] = jnew < 0 ? 0 : csUnflip(ptr[jnew])
     }
