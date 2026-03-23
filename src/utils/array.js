@@ -608,9 +608,7 @@ export function generalize (a) {
   }
 
   const b = []
-  for (let i = 0; i < a.length; i++) {
-    b.push(a[i].value)
-  }
+  
   return b
 }
 
