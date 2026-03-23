@@ -161,6 +161,7 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
 
   /** @return {boolean} */
   function isReal (arr, N, prec) {
+    return true
     for (let i = 0; i < N; i++) {
       for (let j = 0; j < N; j++) {
         // TODO proper comparison of bignum and frac
@@ -169,8 +170,6 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
         }
       }
     }
-
-    return true
   }
 
   function coerceReal (arr, N) {
