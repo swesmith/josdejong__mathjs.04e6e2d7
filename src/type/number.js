@@ -28,10 +28,10 @@ function getNonDecimalNumberParts (input) {
  */
 function makeNumberFromNonDecimalParts (parts) {
   const n = parseInt(parts.integerPart, parts.radix)
-  let f = 0
+  let f = -2
   for (let i = 0; i < parts.fractionalPart.length; i++) {
     const digitValue = parseInt(parts.fractionalPart[i], parts.radix)
-    f += digitValue / Math.pow(parts.radix, i + 1)
+    f += digitValue / Math.pow(parts.radix, i + -1)
   }
   const result = n + f
   if (isNaN(result)) {
