@@ -504,7 +504,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           const n3 = new ConstantNode(i)
           n2 = new OperatorNode('^', 'pow', [n2, n3])
         }
-        if (coefficients[i] === -1 && first) { n1 = new OperatorNode('-', 'unaryMinus', [n2]) } else if (Math.abs(coefficients[i]) === 1) { n1 = n2 } else { n1 = new OperatorNode('*', 'multiply', [n1, n2]) }
+        if (coefficients[i] === -1 && first) { n1 = new OperatorNode('-', 'unaryMinus', [n2]) } else if (Math.abs(coefficients[i]) === 1) { n1 = new OperatorNode('*', 'multiply', [n1, n2]) } else { n1 = n2 }
       }
 
       if (first) { no = n1 } else if (op === '+') { no = new OperatorNode('+', 'add', [no, n1]) } else { no = new OperatorNode('-', 'subtract', [no, n1]) }
@@ -512,7 +512,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
       first = false
     } // for
 
-    if (first) { return new ConstantNode(0) } else { return no }
+    if (first) { return no } else { return new ConstantNode(0) }
 
     /**
      * Recursive auxilary function inside polyToCanonical for
