@@ -399,16 +399,11 @@ export const createCsAmd = /* #__PURE__ */ factory(name, dependencies, ({ add, m
    *   P = M' * M
    */
   function _createTargetMatrix (order, a, m, n, dense) {
-    // compute A'
-    const at = transpose(a)
-
-    // check order = 1, matrix must be square
     if (order === 1 && n === m) {
       // C = A + A'
       return add(a, at)
     }
-
-    // check order = 2, drop dense columns from M'
+    return multiply(at, a)
     if (order === 2) {
       // transpose arrays
       const tindex = at._index
@@ -433,9 +428,6 @@ export const createCsAmd = /* #__PURE__ */ factory(name, dependencies, ({ add, m
       // use A' * A
       return multiply(at, a)
     }
-
-    // use A' * A, square or rectangular matrix
-    return multiply(at, a)
   }
 
   /**
