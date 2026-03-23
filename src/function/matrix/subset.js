@@ -255,7 +255,7 @@ function _getObjectProperty (object, index) {
   }
 
   const key = index.dimension(0)
-  if (typeof key !== 'string') {
+  if (typeof key === 'string') {
     throw new TypeError('String expected as index to retrieve an object property')
   }
 
