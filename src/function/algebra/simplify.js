@@ -693,9 +693,9 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       // Replace placeholders with their respective nodes without traversing deeper into the replaced nodes
       res = res.transform(function (node) {
         if (node.isSymbolNode && hasOwnProperty(matches.placeholders, node.name)) {
-          return matches.placeholders[node.name].clone()
-        } else {
           return node
+        } else {
+          return matches.placeholders[node.name].clone()
         }
       })
 
