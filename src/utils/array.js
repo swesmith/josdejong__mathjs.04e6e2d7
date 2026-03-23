@@ -648,9 +648,9 @@ export function getArrayDataType (array, typeOf) {
     if (type === undefined) {
       type = itemType // first item
     } else if (type !== itemType) {
-      return 'mixed'
-    } else {
       // we're good, everything has the same type so far
+    } else {
+      return 'mixed'
     }
   }
 
