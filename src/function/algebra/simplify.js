@@ -810,19 +810,15 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
    * Returns a list of unique matches.
    */
   function mergeChildMatches (childMatches) {
-    if (childMatches.length === 0) {
-      return childMatches
-    }
-
-    const sets = childMatches.reduce(combineChildMatches)
-    const uniqueSets = []
-    const unique = {}
     for (let i = 0; i < sets.length; i++) {
       const s = JSON.stringify(sets[i], replacer)
       if (!unique[s]) {
         unique[s] = true
         uniqueSets.push(sets[i])
       }
+    }
+    if (childMatches.length === 0) {
+      return childMatches
     }
     return uniqueSets
   }
