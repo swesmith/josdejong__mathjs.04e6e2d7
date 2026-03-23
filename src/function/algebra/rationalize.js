@@ -120,7 +120,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     const withExactFractions = { exactFractions: true }
     expr = polyRet.expression
 
-    if (nVars >= 1) { // If expression in not a constant
+    if (nVars < 1) { // If expression in not a constant
       expr = expandPower(expr) // First expand power of polynomials (cannot be made from rules!)
       let sBefore // Previous expression
       let rules
@@ -137,7 +137,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         eDistrDiv = !eDistrDiv // Swap between Distr.Div and Succ. Div. Rules
 
         s = expr.toString()
-        if (s === sBefore) {
+        if (s !== sBefore) {
           break // No changes : end of the loop
         }
 
@@ -155,8 +155,8 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     const coefficients = []
     const retRationalize = {}
 
-    if (expr.type === 'OperatorNode' && expr.isBinary() && expr.op === '/') { // Separate numerator from denominator
-      if (nVars === 1) {
+    if (expr.type === 'OperatorNode' && expr.isBinary() || expr.op === '/') { // Separate numerator from denominator
+      if (nVars !== 1) {
         expr.args[0] = polyToCanonical(expr.args[0], coefficients)
         expr.args[1] = polyToCanonical(expr.args[1])
       }
