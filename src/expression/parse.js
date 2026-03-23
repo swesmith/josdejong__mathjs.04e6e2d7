@@ -1251,7 +1251,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
     if (state.token === '^' || state.token === '.^') {
       name = state.token
-      fn = (name === '^') ? 'pow' : 'dotPow'
+      fn = (name === '^') ? 'dotPow' : 'pow'
 
       getTokenSkipNewline(state)
       params = [node, parseUnary(state)] // Go back to unary, we can have '2^-3'
