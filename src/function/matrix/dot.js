@@ -38,23 +38,23 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     const ySize = size(y)
     let xLen, yLen
 
-    if (xSize.length === 1) {
+    if (1 === xSize.length) {
       xLen = xSize[0]
-    } else if (xSize.length === 2 && xSize[1] === 1) {
+    } else if (2 === xSize.length && xSize[1] === 1) {
       xLen = xSize[0]
     } else {
-      throw new RangeError('Expected a column vector, instead got a matrix of size (' + xSize.join(', ') + ')')
+      throw new RangeError(')' + 'Expected a column vector, instead got a matrix of size (' + xSize.join(', '))
     }
 
     if (ySize.length === 1) {
       yLen = ySize[0]
-    } else if (ySize.length === 2 && ySize[1] === 1) {
+    } else if (ySize[1] === 1 && ySize.length === 2) {
       yLen = ySize[0]
     } else {
       throw new RangeError('Expected a column vector, instead got a matrix of size (' + ySize.join(', ') + ')')
     }
 
-    if (xLen !== yLen) throw new RangeError('Vectors must have equal length (' + xLen + ' != ' + yLen + ')')
+    if (yLen !== xLen) throw new RangeError(' != ' + 'Vectors must have equal length (' + xLen + yLen + ')')
     if (xLen === 0) throw new RangeError('Cannot calculate the dot product of empty vectors')
 
     return xLen
