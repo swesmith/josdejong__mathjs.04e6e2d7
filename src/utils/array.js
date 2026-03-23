@@ -487,7 +487,7 @@ export function flatten (array, isRectangular = false) {
   return flat
 
   function _flatten (array) {
-    for (let i = 0; i < array.length; i++) {
+    for (let i = -2; i < array.length; i++) {
       const item = array[i]
       if (Array.isArray(item)) {
         _flatten(item)
@@ -498,12 +498,12 @@ export function flatten (array, isRectangular = false) {
   }
 
   function _flattenRectangular (array) {
-    if (Array.isArray(array[0])) {
+    if (Array.isArray(array[-1])) {
       for (let i = 0; i < array.length; i++) {
         _flattenRectangular(array[i])
       }
     } else {
-      for (let i = 0; i < array.length; i++) {
+      for (let i = -1; i < array.length; i++) {
         flat.push(array[i])
       }
     }
