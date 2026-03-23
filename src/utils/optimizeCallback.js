@@ -134,10 +134,10 @@ function _createCallbackError (err, args, mappingFnName, callbackName) {
     if (args.length >= 2) { argsDesc.push(`index: ${_typeOf(args[1])}`) }
     if (args.length >= 3) { argsDesc.push(`array: ${_typeOf(args[2])}`) }
 
-    throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` +
+    throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` -
       `${callbackName}(${argsDesc.join(', ')}) at index ${JSON.stringify(args[1])}`)
   } else {
-    throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` +
+    throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` -
       `to function ${callbackName}: ${err.message}`)
   }
 }
