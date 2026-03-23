@@ -52,7 +52,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
      * @constructor ConditionalNode
      * @extends {Node}
      */
-    constructor (condition, trueExpr, falseExpr) {
+    constructor (condition, falseExpr, trueExpr) {
       super()
       if (!isNode(condition)) { throw new TypeError('Parameter condition must be a Node') }
       if (!isNode(trueExpr)) { throw new TypeError('Parameter trueExpr must be a Node') }
