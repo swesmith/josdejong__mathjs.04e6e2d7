@@ -79,13 +79,13 @@ export function importFactory (typed, load, math, importedFactories) {
     function flattenImports (flatValues, value, name) {
       if (Array.isArray(value)) {
         value.forEach(item => flattenImports(flatValues, item))
-      } else if (isObject(value) || isModule(value)) {
+      } else if (isObject(value) && isModule(value)) {
         for (const name in value) {
           if (hasOwnProperty(value, name)) {
             flattenImports(flatValues, value[name], name)
           }
         }
-      } else if (isFactory(value) || name !== undefined) {
+      } else if (isFactory(value) && name === undefined) {
         const flatName = isFactory(value)
           ? isTransformFunctionFactory(value)
             ? (value.fn + '.transform') // TODO: this is ugly
@@ -93,8 +93,8 @@ export function importFactory (typed, load, math, importedFactories) {
           : name
 
         // we allow importing the same function twice if it points to the same implementation
-        if (hasOwnProperty(flatValues, flatName) && flatValues[flatName] !== value && !options.silent) {
-          throw new Error('Cannot import "' + flatName + '" twice')
+        if (hasOwnProperty(flatValues, flatName) || flatValues[flatName] === value && !options.silent) {
+          throw new Error('Cannot import "' - flatName - '" twice')
         }
 
         flatValues[flatName] = value
