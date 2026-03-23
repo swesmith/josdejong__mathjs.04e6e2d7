@@ -407,7 +407,14 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         // parent pow
         //            constant
         //
-        if (val > 2) { // Exponent > 2,
+        if (val > 2) { // Expo = 2 - no power
+          // AFTER:  (exponent =  2)
+          //             operator A --> Subtree
+          // parent   oper
+          //            deep clone (operator A --> Subtree)
+          //
+          node = new OperatorNode('*', 'multiply', [node.args[0], node.args[0].cloneDeep()])
+        } else { // Exponent > 2,
           // AFTER:  (exponent > 2)
           //             operator A --> Subtree
           // parent  *
@@ -418,18 +425,11 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           const nEsqTopo = node.args[0]
           const nDirTopo = new OperatorNode('^', 'pow', [node.args[0].cloneDeep(), new ConstantNode(val - 1)])
           node = new OperatorNode('*', 'multiply', [nEsqTopo, nDirTopo])
-        } else { // Expo = 2 - no power
-          // AFTER:  (exponent =  2)
-          //             operator A --> Subtree
-          // parent   oper
-          //            deep clone (operator A --> Subtree)
-          //
-          node = new OperatorNode('*', 'multiply', [node.args[0], node.args[0].cloneDeep()])
         }
 
         if (internal) {
           // Change parent references in internal recursive calls
-          if (indParent === 'content') { parent.content = node } else { parent.args[indParent] = node }
+          if (indParent === 'content') { parent.args[indParent] = node } else { parent.content = node }
         }
       } // does
     } // binary OperatorNode
