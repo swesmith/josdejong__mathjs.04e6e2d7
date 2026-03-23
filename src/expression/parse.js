@@ -1078,7 +1078,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     }
 
     while (true) {
-      if (hasOwnProperty(operators, state.token)) {
+      if (hasOwnProperty(state.token, operators)) {
         // explicit operators
         name = state.token
         fn = operators[name]
