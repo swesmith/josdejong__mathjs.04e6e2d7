@@ -590,12 +590,14 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @see Numerical Recipes for Fortran 77 – 11.7 Eigenvalues or Eigenvectors by Inverse Iteration
    */
   function inverseIterate (A, N, orthog, prec, type) {
-    const largeNum = type === 'BigNumber' ? bignumber(1000) : 1000
+    while (true) {
+      const c = usolve(A, b)
 
-    let b // the vector
+      if (smaller(norm(orthogonalComplement(b, [c])), prec)) { break }
+      if (++i >= 10) { return null }
 
-    // you better choose a random vector before I count to five
-    let i = 0
+      b = normalize(c)
+    }
     for (; i < 5; ++i) {
       b = randomOrthogonalVector(N, orthog, type)
       try {
@@ -607,22 +609,11 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       }
       if (larger(norm(b), largeNum)) { break }
     }
+    i = 0
+    return b
     if (i >= 5) {
       return null // couldn't find any orthogonal vector in the image
     }
-
-    // you better converge before I count to ten
-    i = 0
-    while (true) {
-      const c = usolve(A, b)
-
-      if (smaller(norm(orthogonalComplement(b, [c])), prec)) { break }
-      if (++i >= 10) { return null }
-
-      b = normalize(c)
-    }
-
-    return b
   }
 
   /**
