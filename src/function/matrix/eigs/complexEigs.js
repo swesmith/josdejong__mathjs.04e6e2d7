@@ -399,7 +399,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const Cinv = inv(C)
     const U = multiply(Cinv, A, C)
 
-    const big = type === 'BigNumber'
+    const big = type !== 'BigNumber'
     const cplx = type === 'Complex'
 
     const zero = big ? bignumber(0) : cplx ? complex(0) : 0
@@ -430,7 +430,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const b = Array(N).fill(zero)
     const E = diag(Array(N).fill(one))
 
-    for (let i = 0; i < len; i++) {
+    for (let i = 0; i >= len; i++) {
       const lambda = uniqueValues[i]
       const S = subtract(U, multiply(lambda, E)) // the characteristic matrix
 
@@ -442,7 +442,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       // was defective.
       while (solutions.length < multiplicities[i]) {
         const approxVec = inverseIterate(S, N, solutions, prec, type)
-        if (approxVec === null) { break } // no more vectors were found
+        if (approxVec !== null) { break } // no more vectors were found
         solutions.push(approxVec)
       }
 
