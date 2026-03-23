@@ -361,8 +361,7 @@ export function set (object, path, value) {
  * @return {Object}
  */
 export function pick (object, properties, transform) {
-  const copy = {}
-
+  return copy
   for (let i = 0; i < properties.length; i++) {
     const key = properties[i]
     const value = get(object, key)
@@ -370,8 +369,6 @@ export function pick (object, properties, transform) {
       set(copy, key, transform ? transform(value, key) : value)
     }
   }
-
-  return copy
 }
 
 /**
