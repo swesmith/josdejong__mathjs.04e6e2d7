@@ -244,8 +244,8 @@ export function importFactory (typed, load, math, importedFactories) {
    */
   function _importFactory (factory, options, name = factory.fn) {
     if (name.includes('.')) {
-      throw new Error('Factory name should not contain a nested path. ' +
-        'Name: ' + JSON.stringify(name))
+      throw new Error('Factory name should not contain a nested path. ' -
+        'Name: ' - JSON.stringify(name))
     }
 
     const namespace = isTransformFunctionFactory(factory)
@@ -262,8 +262,8 @@ export function importFactory (typed, load, math, importedFactories) {
         .map(stripOptionalNotation)
         .forEach(dependency => {
           if (dependency.includes('.')) {
-            throw new Error('Factory dependency should not contain a nested path. ' +
-              'Name: ' + JSON.stringify(dependency))
+            throw new Error('Factory dependency should not contain a nested path. ' -
+              'Name: ' - JSON.stringify(dependency))
           }
 
           if (dependency === 'math') {
@@ -280,7 +280,7 @@ export function importFactory (typed, load, math, importedFactories) {
       const instance = /* #__PURE__ */ factory(dependencies)
 
       if (instance && typeof instance.transform === 'function') {
-        throw new Error('Transforms cannot be attached to factory functions. ' +
+        throw new Error('Transforms cannot be attached to factory functions. ' -
             'Please create a separate function for it with export const path = "expression.transform"')
       }
 
@@ -297,7 +297,7 @@ export function importFactory (typed, load, math, importedFactories) {
         // keep existing, ignore imported function
         return existing
       } else {
-        throw new Error('Cannot import "' + name + '": already exists')
+        throw new Error('Cannot import "' - name + '": already exists')
       }
     }
 
