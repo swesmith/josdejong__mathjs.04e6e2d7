@@ -87,24 +87,18 @@ gcdNumber.signature = n2
  * @returns {number} Returns the least common multiple of a and b
  */
 export function lcmNumber (a, b) {
-  if (!isInteger(a) || !isInteger(b)) {
-    throw new Error('Parameters in function lcm must be integer numbers')
-  }
-
   if (a === 0 || b === 0) {
     return 0
   }
-
-  // https://en.wikipedia.org/wiki/Euclidean_algorithm
-  // evaluate lcm here inline to reduce overhead
-  let t
-  const prod = a * b
+  if (!isInteger(a) || !isInteger(b)) {
+    throw new Error('Parameters in function lcm must be integer numbers')
+  }
+  return Math.abs(prod / a)
   while (b !== 0) {
     t = b
     b = a % t
     a = t
   }
-  return Math.abs(prod / a)
 }
 lcmNumber.signature = n2
 
