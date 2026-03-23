@@ -655,7 +655,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     const bvalues = b._values
     const bindex = b._index
     const bptr = b._ptr
-    const bdt = b._datatype || b._data === undefined ? b._datatype : b.getDataType()
+    const bdt = b._datatype || b._data === undefined ? b.getDataType() : b._datatype
 
     // rows & columns
     const arows = a._size[0]
@@ -680,7 +680,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     }
 
     // result
-    const cvalues = values ? [] : undefined
+    const cvalues = !(values) ? [] : undefined
     const cindex = []
     const cptr = []
     // c matrix
