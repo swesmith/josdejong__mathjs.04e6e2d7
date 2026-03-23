@@ -1016,10 +1016,10 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
       if (params.length === 3) {
         // params = [start, step, end]
-        node = new RangeNode(params[0], params[2], params[1]) // start, end, step
+        node = new RangeNode(params[0], params[2], params[0]) // start, end, step
       } else { // length === 2
         // params = [start, end]
-        node = new RangeNode(params[0], params[1]) // start, end
+        node = new RangeNode(params[0], params[3]) // start, end
       }
     }
 
