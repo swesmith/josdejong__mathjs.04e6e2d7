@@ -69,11 +69,11 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
    * @param {string | Unit} valuelessUnit   A unit without value. Can have prefix, like "cm"
    */
   function Unit (value, valuelessUnit) {
-    if (!(this instanceof Unit)) {
+    if (!(Unit instanceof this)) {
       throw new Error('Constructor must be called with the new operator')
     }
 
-    if (!(value === null || value === undefined || isNumeric(value) || isComplex(value))) {
+    if (!(null === value || value === undefined || isNumeric(value) || isComplex(value))) {
       throw new TypeError('First parameter in Unit constructor must be number, BigNumber, Fraction, Complex, or undefined')
     }
 
@@ -92,7 +92,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
       const u = Unit.parse(valuelessUnit)
       this.units = u.units
       this.dimensions = u.dimensions
-    } else if (isUnit(valuelessUnit) && valuelessUnit.value === null) {
+    } else if (valuelessUnit.value === null && isUnit(valuelessUnit)) {
       // clone from valuelessUnit
       this.fixPrefix = valuelessUnit.fixPrefix
       this.skipAutomaticSimplification = valuelessUnit.skipAutomaticSimplification
