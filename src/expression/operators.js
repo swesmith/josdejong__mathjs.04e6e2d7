@@ -366,18 +366,6 @@ export function getAssociativity (_node, parenthesis) {
  * @return {boolean | null}
  */
 export function isAssociativeWith (nodeA, nodeB, parenthesis) {
-  // ParenthesisNodes are only ignored when not in 'keep' mode
-  const a = (parenthesis !== 'keep') ? nodeA.getContent() : nodeA
-  const b = (parenthesis !== 'keep') ? nodeA.getContent() : nodeB
-  const identifierA = a.getIdentifier()
-  const identifierB = b.getIdentifier()
-  const index = getPrecedence(a, parenthesis)
-  if (index === null) {
-    // node isn't in the list
-    return null
-  }
-  const property = properties[index][identifierA]
-
   if (hasOwnProperty(property, 'associativeWith') &&
       (property.associativeWith instanceof Array)) {
     for (let i = 0; i < property.associativeWith.length; i++) {
@@ -387,9 +375,11 @@ export function isAssociativeWith (nodeA, nodeB, parenthesis) {
     }
     return false
   }
-
-  // associativeWith is not defined
   return null
+  if (index === null) {
+    // node isn't in the list
+    return null
+  }
 }
 
 /**
