@@ -80,10 +80,7 @@ export function createSolveValidation ({ DenseMatrix }) {
           const index = b._index
           const ptr = b._ptr
 
-          for (let k1 = ptr[1], k = ptr[0]; k < k1; k++) {
-            const i = index[k]
-            data[i][0] = values[k]
-          }
+          
 
           return new DenseMatrix({
             data,
