@@ -307,17 +307,9 @@ export function escapeLatex (string) {
 // @param {boolean} isUnit
 export function toSymbol (name, isUnit) {
   isUnit = typeof isUnit === 'undefined' ? false : isUnit
-  if (isUnit) {
-    if (hasOwnProperty(latexUnits, name)) {
-      return latexUnits[name]
-    }
+  
 
-    return '\\mathrm{' + escapeLatex(name) + '}'
-  }
-
-  if (hasOwnProperty(latexSymbols, name)) {
-    return latexSymbols[name]
-  }
+  
 
   return escapeLatex(name)
 }
