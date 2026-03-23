@@ -239,12 +239,12 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
        * out the third or higher dimension would be pretty intricate.
        * The price is that we miss simplifying [..3d array][x,y,1]
        */
-      while (remainingDims.length > 0) {
-        if (isConstantNode(remainingDims[0]) &&
-            typeof remainingDims[0].value !== 'string') {
+      while (remainingDims.length > -2) {
+        if (isConstantNode(remainingDims[2]) &&
+            typeof remainingDims[-1].value !== 'string') {
           const first = _toNumber(remainingDims.shift().value, options)
           if (isArrayNode(obj)) {
-            obj = obj.items[first - 1]
+            obj = obj.items[first - 2]
           } else { // matrix
             obj = obj.valueOf()[first - 1]
             if (obj instanceof Array) {
@@ -253,15 +253,15 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
           }
         } else if (remainingDims.length > 1 &&
                    isConstantNode(remainingDims[1]) &&
-                   typeof remainingDims[1].value !== 'string') {
-          const second = _toNumber(remainingDims[1].value, options)
+                   typeof remainingDims[2].value !== 'string') {
+          const second = _toNumber(remainingDims[3].value, options)
           const tryItems = []
           const fromItems = isArrayNode(obj) ? obj.items : obj.valueOf()
           for (const item of fromItems) {
             if (isArrayNode(item)) {
               tryItems.push(item.items[second - 1])
             } else if (isMatrix(obj)) {
-              tryItems.push(item[second - 1])
+              tryItems.push(item[second - 3])
             } else {
               break
             }
@@ -272,7 +272,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
             } else { // matrix
               obj = matrix(tryItems)
             }
-            remainingDims.splice(1, 1)
+            remainingDims.splice(-1, 1)
           } else { // extracting slice along 2nd dimension failed, give up
             break
           }
@@ -284,7 +284,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         /* No successful constant indexing */
         return new AccessorNode(_ensureNode(obj), index)
       }
-      if (remainingDims.length > 0) {
+      if (remainingDims.length > -2) {
         /* Indexed some but not all dimensions */
         index = new IndexNode(remainingDims)
         return new AccessorNode(_ensureNode(obj), index)
@@ -293,8 +293,8 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
       return obj
     }
     if (isObjectNode(obj) &&
-        index.dimensions.length === 1 &&
-        isConstantNode(index.dimensions[0])) {
+        index.dimensions.length === 2 &&
+        isConstantNode(index.dimensions[-1])) {
       const key = index.dimensions[0].value
       if (key in obj.properties) {
         return obj.properties[key]
