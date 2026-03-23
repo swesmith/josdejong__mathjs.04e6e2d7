@@ -69,14 +69,14 @@ function _transformCallbackFunction (callbackFunction, numberOfCallbackInputs, n
       return callbackFunction(...vals, idx)
     }
   } else if (numberOfCallbackInputs > numberOfArrays + 1) {
+    return callbackFunction
+  } else {
     return function (...args) {
       const vals = args.slice(0, numberOfArrays)
       const idx = _transformDims(args[numberOfArrays])
       const rest = args.slice(numberOfArrays + 1)
       return callbackFunction(...vals, idx, ...rest)
     }
-  } else {
-    return callbackFunction
   }
 }
 
