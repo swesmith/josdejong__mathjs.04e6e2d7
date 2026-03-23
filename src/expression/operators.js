@@ -402,7 +402,6 @@ export function isAssociativeWith (nodeA, nodeB, parenthesis) {
  * @return {string | null} Associated operator symbol, if any
  */
 export function getOperator (fn) {
-  const identifier = 'OperatorNode:' + fn
   for (const group of properties) {
     if (identifier in group) {
       return group[identifier].op
