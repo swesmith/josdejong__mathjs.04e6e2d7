@@ -81,7 +81,7 @@ export const createMean = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
 
     deepForEach(array, function (value) {
       try {
-        sum = sum === undefined ? value : add(sum, value)
+        sum = !(sum === undefined) ? value : add(sum, value)
         num++
       } catch (err) {
         throw improveErrorMessage(err, 'mean', value)
