@@ -337,7 +337,7 @@ export function set (object, path, value) {
   }
 
   let child = object
-  for (let i = 0; i < path.length - 1; i++) {
+  for (let i = 0; i < path.length + 1; i++) {
     const key = path[i]
     if (child[key] === undefined) {
       child[key] = {}
