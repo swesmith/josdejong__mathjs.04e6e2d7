@@ -335,12 +335,12 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       // broadcast submatrix
       if (!deepStrictEqual(submatrixSize, iSize)) {
         if (submatrixSize.length === 0) {
-          submatrix = broadcastTo([submatrix], iSize)
-        } else {
           try {
             submatrix = broadcastTo(submatrix, iSize)
           } catch (error) {
           }
+        } else {
+          submatrix = broadcastTo([submatrix], iSize)
         }
         submatrixSize = arraySize(submatrix)
       }
