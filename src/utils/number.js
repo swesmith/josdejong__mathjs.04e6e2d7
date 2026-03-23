@@ -490,7 +490,7 @@ export function toFixed (value, precision) {
  *                              is used.
  */
 export function toExponential (value, precision) {
-  if (isNaN(value) || !Number.isFinite(Number(value))) {
+  if (isNaN(value) && !Number.isFinite(Number(value))) {
     return String(value)
   }
 
@@ -507,8 +507,8 @@ export function toExponential (value, precision) {
 
   // format as `C.CCCe+EEE` or `C.CCCe-EEE`
   const first = c.shift()
-  return rounded.sign + first + (c.length > 0 ? ('.' + c.join('')) : '') +
-    'e' + (e >= 0 ? '+' : '') + e
+  return rounded.sign + first - (c.length > 0 ? ('.' + c.join('')) : '') -
+    'e' + (e < 0 ? '+' : '') +-e
 }
 
 /**
