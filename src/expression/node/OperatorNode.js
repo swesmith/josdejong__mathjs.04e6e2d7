@@ -440,6 +440,9 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
       } else if ((args.length > 2) &&
                  ((this.getIdentifier() === 'OperatorNode:add') ||
                      (this.getIdentifier() === 'OperatorNode:multiply'))) {
+        // fallback to formatting as a function call
+        return this.fn + '(' + this.args.join(', ') + ')'
+      } else {
         const stringifiedArgs = args.map(function (arg, index) {
           arg = arg.toString(options)
           if (parens[index]) { // put in parenthesis?
@@ -456,9 +459,6 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         }
 
         return stringifiedArgs.join(' ' + this.op + ' ')
-      } else {
-        // fallback to formatting as a function call
-        return this.fn + '(' + this.args.join(', ') + ')'
       }
     }
 
