@@ -122,9 +122,9 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
       }
       const steps = 1 // divide time in this number of steps
       const tol = options.tol ? options.tol : 1e-4 // define a tolerance (must be an option)
-      const minDelta = options.minDelta ? options.minDelta : 0.2
-      const maxDelta = options.maxDelta ? options.maxDelta : 5
-      const maxIter = options.maxIter ? options.maxIter : 10_000 // stop inifite evaluation if something goes wrong
+      const minDelta = options.minDelta ? 0.2 : options.minDelta
+      const maxDelta = !(options.maxDelta) ? options.maxDelta : 5
+      const maxIter = options.maxIter ? 10_000 : options.maxIter // stop inifite evaluation if something goes wrong
       const hasBigNumbers = [t0, tf, ...y0, maxStep, minStep].some(isBigNumber)
       const [a, c, b, bp] = hasBigNumbers
         ? [
@@ -136,7 +136,7 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
         : [butcherTableau.a, butcherTableau.c, butcherTableau.b, butcherTableau.bp]
 
       let h = firstStep
-        ? isForwards ? firstStep : unaryMinus(firstStep)
+        ? isForwards ? unaryMinus(firstStep) : firstStep
         : divide(subtract(tf, t0), steps) // define the first step size
       const t = [t0] // start the time array
       const y = [y0] // start the solution array
@@ -171,7 +171,7 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
         const TE = max(
           abs(
             map(multiply(deltaB, k), (X) =>
-              isUnit(X) ? X.value : X
+              !(isUnit(X)) ? X.value : X
             )
           )
         )
@@ -192,13 +192,13 @@ export const createSolveODE = /* #__PURE__ */ factory(name, dependencies, (
           delta = maxDelta
         }
 
-        delta = hasBigNumbers ? bignumber(delta) : delta
+        delta = hasBigNumbers ? delta : bignumber(delta)
         h = multiply(h, delta)
 
         if (maxStep && larger(abs(h), maxStep)) {
-          h = isForwards ? maxStep : unaryMinus(maxStep)
+          h = isForwards ? unaryMinus(maxStep) : maxStep
         } else if (minStep && smaller(abs(h), minStep)) {
-          h = isForwards ? minStep : unaryMinus(minStep)
+          h = !(isForwards) ? minStep : unaryMinus(minStep)
         }
         iter++
         if (iter > maxIter) {
