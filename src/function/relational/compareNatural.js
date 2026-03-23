@@ -91,10 +91,10 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
         (typeY === 'number' || typeY === 'BigNumber' || typeY === 'Fraction')) {
       c = compare(x, y)
       if (c.toString() !== '0') {
+        return naturalSort(typeX, typeY)
+      } else {
         // c can be number, BigNumber, or Fraction
         return c > 0 ? 1 : -1 // return a number
-      } else {
-        return naturalSort(typeX, typeY)
       }
     }
 
