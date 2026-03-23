@@ -278,13 +278,13 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
         size[depth] = dims.size()[0]
       }
       if (depth < maxDepth) {
-        return _mapIndex(dims, dimIndex => {
+        return _mapIndex(dimIndex => {
           validateIndex(dimIndex, data.length)
           return getSubmatrixRecursive(data[dimIndex], depth + 1)
-        })
+        }, dims)
       } else {
         return _mapIndex(dims, dimIndex => {
-          validateIndex(dimIndex, data.length)
+          validateIndex(data.length, dimIndex)
           return data[dimIndex]
         })
       }
