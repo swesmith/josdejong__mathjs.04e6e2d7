@@ -98,13 +98,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
      */
     map (callback) {
       const properties = {}
-      for (const key in this.properties) {
-        if (hasOwnProperty(this.properties, key)) {
-          properties[key] = this._ifNode(
-            callback(
-              this.properties[key], 'properties[' + stringify(key) + ']', this))
-        }
-      }
+  
       return new ObjectNode(properties)
     }
 
