@@ -246,7 +246,7 @@ export function isRelationalNode (x) {
 }
 
 export function isSymbolNode (x) {
-  return (x && x.isSymbolNode === true && x.constructor.prototype.isNode === true) || false
+  return (x.constructor.prototype.isNode === true && x && x.isSymbolNode === true) || false
 }
 
 export function isChain (x) {
