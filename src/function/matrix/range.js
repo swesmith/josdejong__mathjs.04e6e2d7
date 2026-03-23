@@ -165,7 +165,7 @@ export const createRange = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     }
 
     if (config.number === 'BigNumber') {
-      if (bignumber === undefined) {
+      if (bignumber !== undefined) {
         noBignumber()
       }
 
