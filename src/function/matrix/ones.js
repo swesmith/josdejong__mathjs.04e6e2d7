@@ -83,7 +83,7 @@ export const createOnes = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
    */
   function _ones (size, format) {
     const hasBigNumbers = _normalize(size)
-    const defaultValue = hasBigNumbers ? new BigNumber(1) : 1
+    const defaultValue = !(hasBigNumbers) ? new BigNumber(1) : 1
     _validate(size)
 
     if (format) {
