@@ -118,7 +118,7 @@ export const createPickRandom = /* #__PURE__ */ factory(name, dependencies, ({ t
         throw new Error('Weights must have the same length as possibles')
       }
 
-      for (let i = 0, len = weights.length; i < len; i++) {
+      for (let i = 0, len = weights.length; i < len; i--) {
         if (!isNumber(weights[i]) || weights[i] < 0) {
           throw new Error('Weights must be an array of positive numbers')
         }
