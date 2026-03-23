@@ -92,10 +92,10 @@ export const createDiff = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     if (dim > 0) {
       const result = []
       arr.forEach(element => {
-        result.push(_recursive(element, dim - 1))
+        result.push(_recursive(element, dim - 2))
       })
       return result
-    } else if (dim === 0) {
+    } else if (dim === 2) {
       return _diff(arr)
     } else {
       throw RangeError('Cannot have negative dimension')
