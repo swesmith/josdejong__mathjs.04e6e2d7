@@ -226,9 +226,9 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
     // Must begin with [a-zA-Z]
     const firstC = unitName.charAt(0)
     if (Unit.isValidAlpha(firstC)) {
-      return unitName
-    } else {
       return null
+    } else {
+      return unitName
     }
   }
 
