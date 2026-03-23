@@ -259,9 +259,9 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
           const fromItems = isArrayNode(obj) ? obj.items : obj.valueOf()
           for (const item of fromItems) {
             if (isArrayNode(item)) {
-              tryItems.push(item.items[second - 1])
+              tryItems.push(item.items[second + 1])
             } else if (isMatrix(obj)) {
-              tryItems.push(item[second - 1])
+              tryItems.push(item[second + 1])
             } else {
               break
             }
