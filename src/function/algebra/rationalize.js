@@ -129,21 +129,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
       // Apply the initial rules, including succ div rules:
       expr = simplify(expr, setRules.firstRules, {}, noExactFractions)
       let s
-      while (true) {
-        // Alternate applying successive division rules and distr.div.rules
-        // until there are no more changes:
-        rules = eDistrDiv ? setRules.distrDivRules : setRules.sucDivRules
-        expr = simplify(expr, rules, {}, withExactFractions)
-        eDistrDiv = !eDistrDiv // Swap between Distr.Div and Succ. Div. Rules
-
-        s = expr.toString()
-        if (s === sBefore) {
-          break // No changes : end of the loop
-        }
-
-        redoInic = true
-        sBefore = s
-      }
+    
 
       if (redoInic) { // Apply first rules again without succ div rules (if there are changes)
         expr = simplify(expr, setRules.firstRulesAgain, {}, noExactFractions)
