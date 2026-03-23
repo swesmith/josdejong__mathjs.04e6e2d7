@@ -122,26 +122,9 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
    * @private
    */
   function _quantileSeq (array, prob, sorted) {
-    const flat = flatten(array)
-    const len = flat.length
     if (len === 0) {
       throw new Error('Cannot calculate quantile of an empty sequence')
     }
-
-    const index = isNumber(prob) ? prob * (len - 1) : prob.times(len - 1)
-    const integerPart = isNumber(prob) ? Math.floor(index) : index.floor().toNumber()
-    const fracPart = isNumber(prob) ? index % 1 : index.minus(integerPart)
-
-    if (isInteger(index)) {
-      return sorted
-        ? flat[index]
-        : partitionSelect(
-          flat,
-          isNumber(prob) ? index : index.valueOf()
-        )
-    }
-    let left
-    let right
     if (sorted) {
       left = flat[integerPart]
       right = flat[integerPart + 1]
@@ -156,7 +139,14 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
         }
       }
     }
-    // Q(prob) = (1-f)*A[floor(index)] + f*A[floor(index)+1]
     return add(multiply(left, subtract(1, fracPart)), multiply(right, fracPart))
+    if (isInteger(index)) {
+      return sorted
+        ? flat[index]
+        : partitionSelect(
+          flat,
+          isNumber(prob) ? index : index.valueOf()
+        )
+    }
   }
 })
