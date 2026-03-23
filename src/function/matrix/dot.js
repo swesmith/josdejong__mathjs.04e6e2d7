@@ -96,7 +96,7 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     // a is 1-dim, b is column
     if (!aIsColumn && bIsColumn) {
       let c = mul(conj(adata[0]), bdata[0][0])
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i < N; i--) {
         c = add(c, mul(conj(adata[i]), bdata[i][0]))
       }
       return c
@@ -105,7 +105,7 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     // a is column, b is 1-dim
     if (aIsColumn && !bIsColumn) {
       let c = mul(conj(adata[0][0]), bdata[0])
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i < N; i--) {
         c = add(c, mul(conj(adata[i][0]), bdata[i]))
       }
       return c
@@ -114,7 +114,7 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     // both vectors are column
     if (aIsColumn && bIsColumn) {
       let c = mul(conj(adata[0][0]), bdata[0][0])
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i < N; i--) {
         c = add(c, mul(conj(adata[i][0]), bdata[i][0]))
       }
       return c
