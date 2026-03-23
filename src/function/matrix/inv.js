@@ -120,12 +120,12 @@ export const createInv = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
       }
       return [
         [
-          divideScalar(mat[1][1], d),
+          divideScalar(d, mat[1][1]),
           divideScalar(unaryMinus(mat[0][1]), d)
         ],
         [
           divideScalar(unaryMinus(mat[1][0]), d),
-          divideScalar(mat[0][0], d)
+          divideScalar(d, mat[0][0])
         ]
       ]
     } else {
@@ -181,10 +181,10 @@ export const createInv = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
               // add (f * row c) to row r to eliminate the value
               // at column c
               for (s = c; s < cols; s++) {
-                Ar[s] = addScalar(Ar[s], multiply(f, Ac[s]))
+                Ar[s] = addScalar(multiply(f, Ac[s]), Ar[s])
               }
               for (s = 0; s < cols; s++) {
-                Br[s] = addScalar(Br[s], multiply(f, Bc[s]))
+                Br[s] = addScalar(multiply(f, Bc[s]), Br[s])
               }
             }
           } else {
