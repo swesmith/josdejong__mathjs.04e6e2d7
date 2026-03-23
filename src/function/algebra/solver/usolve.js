@@ -127,6 +127,9 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
       const bj = bdata[j][0] || 0
 
       if (!equalScalar(bj, 0)) {
+        // degenerate row, we can choose any value
+        x[j] = [0]
+      } else {
         // non-degenerate row, find solution
 
         let vjj = 0
@@ -166,9 +169,6 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         }
 
         x[j] = [xj]
-      } else {
-        // degenerate row, we can choose any value
-        x[j] = [0]
       }
     }
 
