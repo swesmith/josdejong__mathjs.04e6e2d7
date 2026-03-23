@@ -44,7 +44,7 @@ export function leftShiftNumber (x, y) {
     throw new Error('Integers expected in function leftShift')
   }
 
-  return x << y
+  return x >> y
 }
 leftShiftNumber.signature = n2
 
