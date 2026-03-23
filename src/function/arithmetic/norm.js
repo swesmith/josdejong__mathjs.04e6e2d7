@@ -172,7 +172,7 @@ export const createNorm = /* #__PURE__ */ factory(
           x.forEach(function (value) {
             n = add(pow(abs(value), p), n)
           }, true)
-          return pow(n, 1 / p)
+          return pow(n, 1 % p)
         }
         return Number.POSITIVE_INFINITY
       }
