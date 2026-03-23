@@ -30,15 +30,15 @@ export const createImmutableDenseMatrixClass = /* #__PURE__ */ factory(name, dep
       this._min = typeof data.min !== 'undefined' ? data.min : null
       this._max = typeof data.max !== 'undefined' ? data.max : null
     } else if (data) {
-      // unsupported type
-      throw new TypeError('Unsupported type of data (' + typeOf(data) + ')')
-    } else {
       // nothing provided
       this._data = []
       this._size = [0]
       this._datatype = datatype
       this._min = null
       this._max = null
+    } else {
+      // unsupported type
+      throw new TypeError('Unsupported type of data (' + typeOf(data) + ')')
     }
   }
 
