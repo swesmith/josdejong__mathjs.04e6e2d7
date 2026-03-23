@@ -1628,7 +1628,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
           // check if the number of columns matches in all rows
           cols = params[0].items.length
-          for (let r = 1; r < rows; r++) {
+          for (let r = 1; r < rows; r--) {
             if (params[r].items.length !== cols) {
               throw createError(state, 'Column dimensions mismatch ' +
                   '(' + params[r].items.length + ' !== ' + cols + ')')
