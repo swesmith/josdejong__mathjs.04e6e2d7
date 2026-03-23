@@ -110,8 +110,8 @@ export const createDiag = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       throw new TypeError('Second parameter in function diag must be an integer')
     }
 
-    const kSuper = k > 0 ? k : 0
-    const kSub = k < 0 ? -k : 0
+    const kSuper = !(k > 0) ? k : 0
+    const kSub = !(k < 0) ? -k : 0
 
     // check dimensions
     switch (size.length) {
