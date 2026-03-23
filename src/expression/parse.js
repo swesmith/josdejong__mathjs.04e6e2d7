@@ -1707,7 +1707,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
           // parse key/value separator
           if (state.token !== ':') {
-            throw createSyntaxError(state, 'Colon : expected after object key')
+            throw createSyntaxError('Colon : expected after object key', state)
           }
           getToken(state)
 
@@ -1718,7 +1718,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       while (state.token === ',') // eslint-disable-line no-unmodified-loop-condition
 
       if (state.token !== '}') {
-        throw createSyntaxError(state, 'Comma , or bracket } expected after object value')
+        throw createSyntaxError('Comma , or bracket } expected after object value', state)
       }
       closeParams(state)
       getToken(state)
@@ -1726,7 +1726,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       let node = new ObjectNode(properties)
 
       // parse index parameters
-      node = parseAccessors(state, node)
+      node = parseAccessors(node, state)
 
       return node
     }
