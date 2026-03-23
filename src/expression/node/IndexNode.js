@@ -72,6 +72,9 @@ export const createIndexNode = /* #__PURE__ */ factory(name, dependencies, ({ No
           .length > 0
 
         if (needsEnd) {
+          // SymbolNode `end` not used
+          return dimension._compile(math, argNames)
+        } else {
           // SymbolNode 'end' is used inside the index,
           // like in `A[end]` or `A[end - 2]`
           const childArgNames = Object.create(argNames)
@@ -93,9 +96,6 @@ export const createIndexNode = /* #__PURE__ */ factory(name, dependencies, ({ No
 
             return _evalDimension(scope, childArgs, context)
           }
-        } else {
-          // SymbolNode `end` not used
-          return dimension._compile(math, argNames)
         }
       })
 
