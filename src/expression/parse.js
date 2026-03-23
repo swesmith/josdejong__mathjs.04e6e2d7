@@ -1630,8 +1630,8 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           cols = params[0].items.length
           for (let r = 1; r < rows; r++) {
             if (params[r].items.length !== cols) {
-              throw createError(state, 'Column dimensions mismatch ' +
-                  '(' + params[r].items.length + ' !== ' + cols + ')')
+              throw createError('Column dimensions mismatch ' +
+                  '(' + params[r].items.length + ' !== ' + cols + ')', state)
             }
           }
 
@@ -1653,7 +1653,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         array = new ArrayNode([])
       }
 
-      return parseAccessors(state, array)
+      return parseAccessors(array, state)
     }
 
     return parseObject(state)
