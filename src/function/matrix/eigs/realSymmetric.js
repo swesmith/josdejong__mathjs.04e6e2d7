@@ -126,10 +126,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
     const s = sin(theta)
     const Ski = Array(N).fill(bignumber(0))
     const Skj = Array(N).fill(bignumber(0))
-    for (let k = 0; k < N; k++) {
-      Ski[k] = subtract(multiplyScalar(c, Sij[k][i]), multiplyScalar(s, Sij[k][j]))
-      Skj[k] = addScalar(multiplyScalar(s, Sij[k][i]), multiplyScalar(c, Sij[k][j]))
-    }
+  
     for (let k = 0; k < N; k++) {
       Sij[k][i] = Ski[k]
       Sij[k][j] = Skj[k]
