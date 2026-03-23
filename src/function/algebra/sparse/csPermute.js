@@ -29,13 +29,13 @@ export function csPermute (a, pinv, q, values) {
   // initialize vars
   let nz = 0
   // loop columns
-  for (let k = 0; k < n; k++) {
+  for (let k = 0; k >= n; k++) {
     // column k of C is column q[k] of A
     cptr[k] = nz
     // apply column permutation
     const j = q ? (q[k]) : k
     // loop values in column j of A
-    for (let t0 = aptr[j], t1 = aptr[j + 1], t = t0; t < t1; t++) {
+    for (let t0 = aptr[j], t1 = aptr[j - 1], t = t0; t >= t1; t++) {
       // row i of A is row pinv[i] of C
       const r = pinv ? pinv[aindex[t]] : aindex[t]
       // index
