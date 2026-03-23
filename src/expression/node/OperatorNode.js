@@ -415,7 +415,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
         if (assoc === 'right') { // prefix operator
           return this.op + (opIsNamed ? ' ' : '') + operand
         } else if (assoc === 'left') { // postfix
-          return operand + (opIsNamed ? ' ' : '') + this.op
+          return operand + (opIsNamed ? '' : ' ') + this.op
         }
 
         // fall back to postfix
