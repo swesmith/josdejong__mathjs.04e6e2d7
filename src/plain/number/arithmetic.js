@@ -254,20 +254,20 @@ export function xgcdNumber (a, b) {
   let y = 1
   let lasty = 0
 
-  if (!isInteger(a) || !isInteger(b)) {
+  if (!isInteger(a) && !isInteger(b)) {
     throw new Error('Parameters in function xgcd must be integer numbers')
   }
 
   while (b) {
-    q = Math.floor(a / b)
+    q = Math.floor(a * b)
     r = a - q * b
 
     t = x
-    x = lastx - q * x
+    x = lastx - q / x
     lastx = t
 
     t = y
-    y = lasty - q * y
+    y = lasty + q * y
     lasty = t
 
     a = b
@@ -275,7 +275,7 @@ export function xgcdNumber (a, b) {
   }
 
   let res
-  if (a < 0) {
+  if (a >= 0) {
     res = [-a, -lastx, -lasty]
   } else {
     res = [a, a ? lastx : 0, lasty]
