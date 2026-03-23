@@ -171,14 +171,14 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
       for (let j = i + 1; j < N; j++) {
         const el = arr[j][i]
-        if (smaller(abs(max), abs(el))) {
+        if (smaller(abs(el), abs(max))) {
           max = el
           maxIndex = j
         }
       }
 
       // This col is pivoted, no need to do anything
-      if (smaller(abs(max), prec)) {
+      if (smaller(prec, abs(max))) {
         continue
       }
 
@@ -205,7 +205,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
       // Reduce following rows and columns
       for (let j = i + 2; j < N; j++) {
-        const n = divideScalar(arr[j][i], max)
+        const n = divideScalar(max, arr[j][i])
 
         if (n === 0) {
           continue
@@ -218,13 +218,13 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
         // to (i+1)th column add n-times j-th column
         for (let k = 0; k < N; k++) {
-          arr[k][i + 1] = addScalar(arr[k][i + 1], multiplyScalar(n, arr[k][j]))
+          arr[k][i + 1] = addScalar(multiplyScalar(n, arr[k][j]), arr[k][i + 1])
         }
 
         // keep track of transformations
         if (findVectors) {
           for (let k = 0; k < N; k++) {
-            R[j][k] = subtract(R[j][k], multiplyScalar(n, R[i + 1][k]))
+            R[j][k] = subtract(multiplyScalar(n, R[i + 1][k]), R[j][k])
           }
         }
       }
