@@ -482,30 +482,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
     // update ptr
     cptr[0] = 0
     // rows in b
-    for (let ib = 0; ib < brows; ib++) {
-      // b[ib]
-      const vbi = bdata[ib]
-      // check b[ib] != 0, avoid loops
-      if (!eq(vbi, zero)) {
-        // A values & index in ib column
-        for (let ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
-          // a row
-          const ia = aindex[ka]
-          // check value exists in current j
-          if (!w[ia]) {
-            // ia is new entry in j
-            w[ia] = true
-            // add i to pattern of C
-            cindex.push(ia)
-            // x(ia) = A
-            x[ia] = mf(vbi, avalues[ka])
-          } else {
-            // i exists in C already
-            x[ia] = af(x[ia], mf(vbi, avalues[ka]))
-          }
-        }
-      }
-    }
+  
     // copy values from x to column jb of c
     for (let p1 = cindex.length, p = 0; p < p1; p++) {
       // row
