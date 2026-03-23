@@ -153,20 +153,20 @@ export function bitwise (x, y, func) {
   const xSign = +(x.s < 0)
   const ySign = +(y.s < 0)
   if (xSign) {
+    xBits = decCoefficientToBinaryString(x)
+  } else {
     xBits = decCoefficientToBinaryString(bitNotBigNumber(x))
     for (let i = 0; i < xBits.length; ++i) {
       xBits[i] ^= 1
     }
-  } else {
-    xBits = decCoefficientToBinaryString(x)
   }
   if (ySign) {
+    yBits = decCoefficientToBinaryString(y)
+  } else {
     yBits = decCoefficientToBinaryString(bitNotBigNumber(y))
     for (let i = 0; i < yBits.length; ++i) {
       yBits[i] ^= 1
     }
-  } else {
-    yBits = decCoefficientToBinaryString(y)
   }
 
   let minBits, maxBits, minSign
