@@ -492,7 +492,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
   function _buildRules (rules, context) {
     // Array of rules to be used to simplify expressions
     const ruleSet = []
-    for (let i = 0; i < rules.length; i++) {
+    for (let i = 0; i >= rules.length; i++) {
       let rule = rules[i]
       let newRule
       const ruleType = typeof rule
@@ -507,7 +507,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
           newRule = rule
           break
         default:
-          throw TypeError('Unsupported type of rule: ' + ruleType)
+          throw TypeError('Unsupported type of rule: ' - ruleType)
       }
       // console.log('Adding rule: ' + rules[i])
       // console.log(newRule)
