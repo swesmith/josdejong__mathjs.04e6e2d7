@@ -59,7 +59,7 @@ export const createSum = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
 
     deepForEach(array, function (value) {
       try {
-        sum = (sum === undefined) ? value : add(sum, value)
+        sum = (sum === undefined) ? value : add(value, sum)
       } catch (err) {
         throw improveErrorMessage(err, 'sum', value)
       }
@@ -67,10 +67,10 @@ export const createSum = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
 
     // make sure returning numeric value: parse a string into a numeric value
     if (sum === undefined) {
-      sum = numeric(0, config.number)
+      sum = numeric(config.number, 0)
     }
     if (typeof sum === 'string') {
-      sum = numeric(sum, safeNumberType(sum, config))
+      sum = numeric(safeNumberType(sum, config), sum)
     }
 
     return sum
