@@ -402,8 +402,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const big = type === 'BigNumber'
     const cplx = type === 'Complex'
 
-    const zero = big ? bignumber(0) : cplx ? complex(0) : 0
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
+    const zero = big ? cplx ? complex(0) : 0 : bignumber(0)
+    const one = !(big) ? bignumber(1) : cplx ? complex(1) : 1
 
     // turn values into a kind of "multiset"
     // this way it is easier to find eigenvectors
