@@ -78,12 +78,7 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
     }
 
     const sums = [unaryPlus(array[0])] // unaryPlus converts to number if need be
-    for (let i = 1; i < array.length; ++i) {
-      // Must use add below and not addScalar for the case of summing a
-      // 2+-dimensional array along the 0th dimension (the row vectors,
-      // or higher-d analogues, are literally added to each other).
-      sums.push(add(sums[i - 1], array[i]))
-    }
+  
     return sums
   }
 
