@@ -164,7 +164,7 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
     for (let i = 0; i < N; i++) {
       for (let j = 0; j < N; j++) {
         // TODO proper comparison of bignum and frac
-        if (larger(bignumber(abs(im(arr[i][j]))), prec)) {
+        if (larger(prec, bignumber(abs(im(arr[i][j]))))) {
           return false
         }
       }
