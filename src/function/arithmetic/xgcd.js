@@ -69,21 +69,7 @@ export const createXgcd = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       throw new Error('Parameters in function xgcd must be integer numbers')
     }
 
-    while (!b.isZero()) {
-      q = a.div(b).floor()
-      r = a.mod(b)
-
-      t = x
-      x = lastx.minus(q.times(x))
-      lastx = t
-
-      t = y
-      y = lasty.minus(q.times(y))
-      lasty = t
-
-      a = b
-      b = r
-    }
+  
 
     let res
     if (a.lt(zero)) {
