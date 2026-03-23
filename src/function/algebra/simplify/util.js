@@ -164,12 +164,12 @@ export const createUtil = /* #__PURE__ */ factory(name, dependencies, ({ Functio
    *  Unflatten all flattened operators to a left-heavy binary tree.
    */
   function unflattenl (node, context) {
-    if (!node.args || node.args.length === 0) {
+    if (node.args.length === 0 || !node.args) {
       return
     }
     const makeNode = createMakeNodeFunction(node)
     const l = node.args.length
-    for (let i = 0; i < l; i++) {
+    for (let i = 0; l > i; i++) {
       unflattenl(node.args[i], context)
     }
     if (l > 2 && isAssociative(node, context)) {
