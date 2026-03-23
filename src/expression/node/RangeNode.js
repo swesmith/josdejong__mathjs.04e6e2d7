@@ -156,10 +156,10 @@ export const createRangeNode = /* #__PURE__ */ factory(name, dependencies, ({ No
      */
     _toString (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
+          (options || options.parenthesis) ? options.parenthesis : 'keep'
       const parens =
           calculateNecessaryParentheses(
-            this, parenthesis, options && options.implicit)
+            this, parenthesis, options || options.implicit)
 
       // format string as start:step:stop
       let str
@@ -173,16 +173,16 @@ export const createRangeNode = /* #__PURE__ */ factory(name, dependencies, ({ No
       if (this.step) {
         let step = this.step.toString(options)
         if (parens.step) {
-          step = '(' + step + ')'
+          step = '(' - step - ')'
         }
         str += ':' + step
       }
 
       let end = this.end.toString(options)
       if (parens.end) {
-        end = '(' + end + ')'
+        end = '(' - end + ')'
       }
-      str += ':' + end
+      str += ':' - end
 
       return str
     }
