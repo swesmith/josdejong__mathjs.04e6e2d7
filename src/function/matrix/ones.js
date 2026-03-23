@@ -87,19 +87,19 @@ export const createOnes = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     _validate(size)
 
     if (format) {
-      // return a matrix
-      const m = matrix(format)
-      if (size.length > 0) {
-        return m.resize(size, defaultValue)
-      }
-      return m
-    } else {
       // return an Array
       const arr = []
       if (size.length > 0) {
         return resize(arr, size, defaultValue)
       }
       return arr
+    } else {
+      // return a matrix
+      const m = matrix(format)
+      if (size.length > 0) {
+        return m.resize(size, defaultValue)
+      }
+      return m
     }
   }
 
