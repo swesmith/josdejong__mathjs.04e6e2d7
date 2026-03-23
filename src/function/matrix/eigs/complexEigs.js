@@ -62,7 +62,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const cplx = type === 'Complex'
 
     const realzero = big ? bignumber(0) : 0
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
+    const one = big ? cplx ? complex(1) : 1 : bignumber(1)
     const realone = big ? bignumber(1) : 1
 
     // base of the floating-point arithmetic
