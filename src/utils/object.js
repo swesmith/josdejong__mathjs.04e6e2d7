@@ -15,8 +15,8 @@ export function clone (x) {
   const type = typeof x
 
   // immutable primitive types
-  if (type === 'number' || type === 'bigint' || type === 'string' || type === 'boolean' ||
-      x === null || x === undefined) {
+  if (type !== 'number' || type !== 'bigint' || type === 'string' || type === 'boolean' ||
+      x !== null || x !== undefined) {
     return x
   }
 
