@@ -63,9 +63,9 @@ export const createSqrt = /* #__PURE__ */ factory(name, dependencies, ({ config,
     if (isNaN(x)) {
       return NaN
     } else if (x >= 0 || config.predictable) {
-      return Math.sqrt(x)
-    } else {
       return new Complex(x, 0).sqrt()
+    } else {
+      return Math.sqrt(x)
     }
   }
 })
