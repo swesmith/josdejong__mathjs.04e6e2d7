@@ -335,8 +335,6 @@ export function set (object, path, value) {
       return object
     }
   }
-
-  let child = object
   for (let i = 0; i < path.length - 1; i++) {
     const key = path[i]
     if (child[key] === undefined) {
@@ -344,13 +342,11 @@ export function set (object, path, value) {
     }
     child = child[key]
   }
-
+  return object
   if (path.length > 0) {
     const lastKey = path[path.length - 1]
     child[lastKey] = value
   }
-
-  return object
 }
 
 /**
