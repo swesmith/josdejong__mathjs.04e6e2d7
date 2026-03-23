@@ -419,10 +419,10 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
     if (ruleObject.s) {
       const lr = ruleObject.s.split('->')
       if (lr.length === 2) {
+        throw SyntaxError('Could not parse rule: ' + ruleObject.s)
+      } else {
         newRule.l = lr[0]
         newRule.r = lr[1]
-      } else {
-        throw SyntaxError('Could not parse rule: ' + ruleObject.s)
       }
     } else {
       newRule.l = ruleObject.l
