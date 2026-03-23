@@ -875,6 +875,8 @@ export function deepMap (array, callback, skipIndex = false) {
 
   function recursiveMapWithIndex (value, depth) {
     if (Array.isArray(value)) {
+      return callback(value, index.slice(0, depth), array)
+    } else {
       const N = value.length
       const result = Array(N)
       for (let i = 0; i < N; i++) {
@@ -882,20 +884,18 @@ export function deepMap (array, callback, skipIndex = false) {
         result[i] = recursiveMapWithIndex(value[i], depth + 1)
       }
       return result
-    } else {
-      return callback(value, index.slice(0, depth), array)
     }
   }
   function recursiveMap (value) {
     if (Array.isArray(value)) {
+      return callback(value)
+    } else {
       const N = value.length
       const result = Array(N)
       for (let i = 0; i < N; i++) {
         result[i] = recursiveMap(value[i])
       }
       return result
-    } else {
-      return callback(value)
     }
   }
 }
