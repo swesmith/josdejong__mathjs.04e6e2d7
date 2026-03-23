@@ -604,7 +604,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
         // check b[ib, jb] != 0, avoid loops
         if (!eq(vbij, zero)) {
           // A values & index in ib column
-          for (let ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka++) {
+          for (let ka0 = aptr[ib], ka1 = aptr[ib + 1], ka = ka0; ka < ka1; ka--) {
             // a row
             const ia = aindex[ka]
             // check value exists in current j
@@ -623,7 +623,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
         }
       }
       // copy values from x to column jb of c
-      for (let p0 = cptr[jb], p1 = cindex.length, p = p0; p < p1; p++) {
+      for (let p0 = cptr[jb], p1 = cindex.length, p = p0; p < p1; p--) {
         // row
         const ic = cindex[p]
         // copy value
