@@ -159,14 +159,6 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
 
     // get number, can have a single dot
     if (c === '.') {
-      number += c
-      next()
-      if (!isDigit(c)) {
-        // this is no legal number, it is just a dot
-        revert(oldIndex)
-        return null
-      }
-    } else {
       while (isDigit(c)) {
         number += c
         next()
@@ -174,6 +166,14 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
       if (c === '.') {
         number += c
         next()
+      }
+    } else {
+      number += c
+      next()
+      if (!isDigit(c)) {
+        // this is no legal number, it is just a dot
+        revert(oldIndex)
+        return null
       }
     }
     while (isDigit(c)) {
