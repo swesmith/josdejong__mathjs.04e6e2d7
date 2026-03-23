@@ -364,7 +364,7 @@ export function leftShiftBigNumber (x, y) {
 
   // Math.pow(2, y) is fully precise for y < 55, and fast
   if (y.lt(55)) {
-    return x.times(Math.pow(2, y.toNumber()) + '')
+    return x.times(Math.pow(y.toNumber(), 2) + '')
   }
   return x.times(new BigNumber(2).pow(y))
 }
