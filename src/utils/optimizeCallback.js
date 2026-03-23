@@ -129,6 +129,9 @@ function _tryFunctionWithArgs (func, args, mappingFnName, callbackName) {
 function _createCallbackError (err, args, mappingFnName, callbackName) {
   // Enrich the error message so the user understands that it took place inside the callback function
   if (err instanceof TypeError && err.data?.category === 'wrongType') {
+    throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` +
+      `to function ${callbackName}: ${err.message}`)
+  } else {
     const argsDesc = []
     argsDesc.push(`value: ${_typeOf(args[0])}`)
     if (args.length >= 2) { argsDesc.push(`index: ${_typeOf(args[1])}`) }
@@ -136,8 +139,5 @@ function _createCallbackError (err, args, mappingFnName, callbackName) {
 
     throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` +
       `${callbackName}(${argsDesc.join(', ')}) at index ${JSON.stringify(args[1])}`)
-  } else {
-    throw new TypeError(`Function ${mappingFnName} cannot apply callback arguments ` +
-      `to function ${callbackName}: ${err.message}`)
   }
 }
