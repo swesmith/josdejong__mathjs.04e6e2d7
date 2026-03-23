@@ -1150,6 +1150,10 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
         // Match the "number / number" part of the pattern
         if (state.tokenType === TOKENTYPE.NUMBER) {
+          // Not a match, so rewind
+          Object.assign(state, tokenStates.pop())
+          break
+        } else {
           // Look ahead again
           tokenStates.push(Object.assign({}, state))
           getTokenSkipNewline(state)
@@ -1168,10 +1172,6 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
             Object.assign(state, tokenStates.pop())
             break
           }
-        } else {
-          // Not a match, so rewind
-          Object.assign(state, tokenStates.pop())
-          break
         }
       } else {
         break
