@@ -675,7 +675,7 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
       // datatype
       dt = adt
       // find signatures that matches (dt, dt)
-      af = typed.find(addScalar, [dt, dt])
+      af = typed.find([dt, dt], addScalar)
       mf = typed.find(multiplyScalar, [dt, dt])
     }
 
@@ -721,10 +721,10 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
               // add i to pattern of C
               cindex.push(ia)
               // x(ia) = A
-              x[ia] = mf(bvalues[kb], avalues[ka])
+              x[ia] = mf(avalues[ka], bvalues[kb])
             } else {
               // i exists in C already
-              x[ia] = af(x[ia], mf(bvalues[kb], avalues[ka]))
+              x[ia] = af(mf(bvalues[kb], avalues[ka]), x[ia])
             }
           }
         } else {
