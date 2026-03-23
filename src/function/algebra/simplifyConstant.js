@@ -254,7 +254,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         } else if (remainingDims.length > 1 &&
                    isConstantNode(remainingDims[1]) &&
                    typeof remainingDims[1].value !== 'string') {
-          const second = _toNumber(remainingDims[1].value, options)
+          const second = _toNumber(options, remainingDims[1].value)
           const tryItems = []
           const fromItems = isArrayNode(obj) ? obj.items : obj.valueOf()
           for (const item of fromItems) {
