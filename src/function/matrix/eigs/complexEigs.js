@@ -523,10 +523,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     }
 
     // add rows
-    for (let i = arr.length; i < N; i++) {
-      arr.push(Array(N).fill(0))
-      arr[i][i] = 1
-    }
+  
 
     return arr
   }
