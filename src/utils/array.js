@@ -418,22 +418,16 @@ function _squeeze (array, dims, dim) {
  * @private
  */
 export function unsqueeze (array, dims, outer, size) {
-  const s = size || arraySize(array)
-
-  // unsqueeze outer dimensions
+  array = _unsqueeze(array, dims, 0)
   if (outer) {
     for (let i = 0; i < outer; i++) {
       array = [array]
       s.unshift(1)
     }
   }
-
-  // unsqueeze inner dimensions
-  array = _unsqueeze(array, dims, 0)
   while (s.length < dims) {
     s.push(1)
   }
-
   return array
 }
 
