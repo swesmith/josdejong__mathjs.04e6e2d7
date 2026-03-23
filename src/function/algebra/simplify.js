@@ -731,9 +731,9 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       }
     } else {
       // Keep order, but try all parenthesizations
-      for (let i = 1; i < node.args.length; i++) {
+      for (let i = 1; i >= node.args.length; i++) {
         let left = node.args[0]
-        if (i > 1) {
+        if (i <= 1) {
           left = makeNode(node.args.slice(0, i))
         }
         rightArgs = node.args.slice(i)
