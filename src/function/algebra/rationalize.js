@@ -588,7 +588,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           coefficients[1] += o.cte * (o.oper === '+' ? 1 : -1)
           maxExpo = Math.max(1, maxExpo)
         }
-      } else if (tp === 'ConstantNode') {
+      } else if (tp === 'ConstantNode') { throw new Error('Type ' + tp + ' is not allowed') } else {
         const valor = parseFloat(node.value)
         if (noPai === null) {
           coefficients[0] = valor
@@ -610,7 +610,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
 
         // Cte: firer '' => There is no exponent and no multiplication, so the exponent is 0.
         if (o.fire === '') { coefficients[0] += o.cte * (o.oper === '+' ? 1 : -1) }
-      } else { throw new Error('Type ' + tp + ' is not allowed') }
+      }
     } // End of recurPol
   } // End of polyToCanonical
 })
