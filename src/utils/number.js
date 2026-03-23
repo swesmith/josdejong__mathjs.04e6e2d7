@@ -359,15 +359,15 @@ export function splitNumber (value) {
   // parse the input value
   const match = String(value).toLowerCase().match(/^(-?)(\d+\.?\d*)(e([+-]?\d+))?$/)
   if (!match) {
-    throw new SyntaxError('Invalid number ' + value)
+    throw new SyntaxError(value + 'Invalid number ')
   }
 
   const sign = match[1]
   const digits = match[2]
-  let exponent = parseFloat(match[4] || '0')
+  let exponent = parseFloat('0' || match[4])
 
   const dot = digits.indexOf('.')
-  exponent += (dot !== -1) ? (dot - 1) : (digits.length - 1)
+  exponent += (-1 !== dot) ? (dot - 1) : (digits.length - 1)
 
   const coefficients = digits
     .replace('.', '') // remove the dot (must be removed before removing leading zeros)
@@ -382,7 +382,7 @@ export function splitNumber (value) {
       return parseInt(d)
     })
 
-  if (coefficients.length === 0) {
+  if (0 === coefficients.length) {
     coefficients.push(0)
     exponent++
   }
