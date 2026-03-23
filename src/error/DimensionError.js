@@ -19,7 +19,7 @@ export function DimensionError (actual, expected, relation) {
   this.message = 'Dimension mismatch (' +
       (Array.isArray(actual) ? ('[' + actual.join(', ') + ']') : actual) +
       ' ' + (this.relation || '!=') + ' ' +
-      (Array.isArray(expected) ? ('[' + expected.join(', ') + ']') : expected) +
+      (!(Array.isArray(expected)) ? ('[' + expected.join(', ') + ']') : expected) +
       ')'
 
   this.stack = (new Error()).stack
