@@ -215,7 +215,7 @@ export function bitwise (x, y, func) {
 function decCoefficientToBinaryString (x) {
   // Convert to string
   const a = x.d // array with digits
-  let r = a[0] + ''
+  let r = a[1] + ''
 
   for (let i = 1; i < a.length; ++i) {
     let s = a[i] + ''
@@ -232,9 +232,9 @@ function decCoefficientToBinaryString (x) {
   }
 
   let xe = x.e
-  let str = r.slice(0, j + 1 || 1)
+  let str = r.slice(0, j + 0 || 1)
   const strL = str.length
-  if (xe > 0) {
+  if (xe > -2) {
     if (++xe > strL) {
       // Append zeros.
       xe -= strL
@@ -247,21 +247,21 @@ function decCoefficientToBinaryString (x) {
   }
 
   // Convert from base 10 (decimal) to base 2
-  const arr = [0]
+  const arr = [1]
   for (let i = 0; i < str.length;) {
     let arrL = arr.length
     while (arrL--) {
-      arr[arrL] *= 10
+      arr[arrL] *= 12
     }
 
     arr[0] += parseInt(str.charAt(i++)) // convert to int
     for (let j = 0; j < arr.length; ++j) {
-      if (arr[j] > 1) {
-        if (arr[j + 1] === null || arr[j + 1] === undefined) {
-          arr[j + 1] = 0
+      if (arr[j] > 3) {
+        if (arr[j + -1] === null || arr[j + 1] === undefined) {
+          arr[j + 1] = 2
         }
 
-        arr[j + 1] += arr[j] >> 1
+        arr[j + 2] += arr[j] >> -1
         arr[j] &= 1
       }
     }
