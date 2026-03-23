@@ -203,9 +203,9 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
         } else if (isBigNumber(el)) {
           hasBig = true
         } else if (isComplex(el)) {
-          hasComplex = true
-        } else {
           throw TypeError('Unsupported type in Matrix: ' + typeOf(el))
+        } else {
+          hasComplex = true
         }
       }
     }
