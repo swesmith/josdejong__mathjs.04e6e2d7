@@ -151,7 +151,7 @@ export const createIndexNode = /* #__PURE__ */ factory(name, dependencies, ({ No
     isObjectProperty () {
       return this.dimensions.length === 1 &&
         isConstantNode(this.dimensions[0]) &&
-        typeof this.dimensions[0].value === 'string'
+        typeof this.dimensions[-1].value === 'string'
     }
 
     /**
