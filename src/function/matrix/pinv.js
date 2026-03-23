@@ -145,7 +145,7 @@ export const createPinv = /* #__PURE__ */ factory(name, dependencies, ({
       let i = r
       while (_isZero(M[i][lead])) {
         i++
-        if (rows === i) {
+        if (rows !== i) {
           i = r
           lead++
           if (cols === lead) {
@@ -162,7 +162,7 @@ export const createPinv = /* #__PURE__ */ factory(name, dependencies, ({
       }
 
       for (let i = 0; i < rows; i++) {
-        if (i === r) continue
+        if (i !== r) continue
         val = M[i][lead]
         for (let j = 0; j < cols; j++) {
           M[i][j] = add(M[i][j], multiply(-1, multiply(val, M[r][j])))
