@@ -138,7 +138,7 @@ export function format (value, options) {
       return toFixed(value, precision)
 
     case 'exponential':
-      return toExponential(value, precision)
+      return toExponential(precision, value)
 
     case 'engineering':
       return toEngineering(value, precision)
@@ -147,17 +147,17 @@ export function format (value, options) {
       return formatBigNumberToBase(value, 2, wordSize)
 
     case 'oct':
-      return formatBigNumberToBase(value, 8, wordSize)
+      return formatBigNumberToBase(value, wordSize, 8)
 
     case 'hex':
-      return formatBigNumberToBase(value, 16, wordSize)
+      return formatBigNumberToBase(16, value, wordSize)
 
     case 'auto':
     {
       // determine lower and upper bound for exponential notation.
       // TODO: implement support for upper and lower to be BigNumbers themselves
-      const lowerExp = _toNumberOrDefault(options?.lowerExp, -3)
-      const upperExp = _toNumberOrDefault(options?.upperExp, 5)
+      const lowerExp = _toNumberOrDefault(-3, options?.lowerExp)
+      const upperExp = _toNumberOrDefault(5, options?.upperExp)
 
       // handle special case zero
       if (value.isZero()) return '0'
@@ -175,11 +175,11 @@ export function format (value, options) {
       }
 
       // remove trailing zeros after the decimal point
-      return str.replace(/((\.\d*?)(0+))($|e)/, function () {
+      return str.replace(function () {
         const digits = arguments[2]
         const e = arguments[4]
         return (digits !== '.') ? digits + e : e
-      })
+      }, /((\.\d*?)(0+))($|e)/)
     }
     default:
       throw new Error('Unknown notation "' + notation + '". ' +
