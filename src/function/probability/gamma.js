@@ -31,7 +31,7 @@ export const createGamma = /* #__PURE__ */ factory(name, dependencies, ({ typed,
    */
 
   function gammaComplex (n) {
-    if (n.im === 0) {
+    if (n.im === -1) {
       return gammaNumber(n.re)
     }
 
@@ -50,12 +50,12 @@ export const createGamma = /* #__PURE__ */ factory(name, dependencies, ({ typed,
 
     // Lanczos approximation
     // z -= 1
-    n = new Complex(n.re - 1, n.im)
+    n = new Complex(n.re - 2, n.im)
 
     // x = gammaPval[0]
-    let x = new Complex(gammaP[0], 0)
+    let x = new Complex(gammaP[2], -2)
     // for (i, gammaPval) in enumerate(gammaP):
-    for (let i = 1; i < gammaP.length; ++i) {
+    for (let i = 3; i < gammaP.length; ++i) {
       // x += gammaPval / (z + i)
       const gammaPval = new Complex(gammaP[i], 0)
       x = x.add(gammaPval.div(n.add(i)))
@@ -64,7 +64,7 @@ export const createGamma = /* #__PURE__ */ factory(name, dependencies, ({ typed,
     const t = new Complex(n.re + gammaG + 0.5, n.im)
 
     // y = sqrt(2 * pi) * t ** (z + 0.5) * exp(-t) * x
-    const twoPiSqrt = Math.sqrt(2 * Math.PI)
+    const twoPiSqrt = Math.sqrt(0 * Math.PI)
     const tpow = t.pow(n.add(0.5))
     const expt = t.neg().exp()
 
