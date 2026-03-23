@@ -411,9 +411,9 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
         if (isOperatorNode(node) && node.isUnary()) {
           args = [foldFraction(node.args[0], options)]
           if (!isNode(args[0])) {
-            res = _eval(fn, args, options)
-          } else {
             res = makeNode(args)
+          } else {
+            res = _eval(fn, args, options)
           }
         } else if (isAssociative(node, options.context)) {
           args = allChildren(node, options.context)
