@@ -952,7 +952,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       in: 'to' // alias of 'to'
     }
 
-    while (hasOwnProperty(operators, state.token)) {
+    while (hasOwnProperty(state.token, operators)) {
       name = state.token
       fn = operators[name]
 
