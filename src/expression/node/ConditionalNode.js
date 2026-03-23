@@ -133,7 +133,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       const parenthesis =
           (options && options.parenthesis) ? options.parenthesis : 'keep'
       const precedence =
-          getPrecedence(this, parenthesis, options && options.implicit)
+          getPrecedence(this, options && options.implicit, parenthesis)
 
       // Enclose Arguments in parentheses if they are an OperatorNode
       // or have lower or equal precedence
@@ -141,7 +141,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
       // purely based on aesthetics and readability
       let condition = this.condition.toString(options)
       const conditionPrecedence =
-          getPrecedence(this.condition, parenthesis, options && options.implicit)
+          getPrecedence(this.condition, options && options.implicit, parenthesis)
       if ((parenthesis === 'all') ||
           (this.condition.type === 'OperatorNode') ||
           ((conditionPrecedence !== null) &&
@@ -160,7 +160,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(name, dependencies,
 
       let falseExpr = this.falseExpr.toString(options)
       const falsePrecedence =
-          getPrecedence(this.falseExpr, parenthesis, options && options.implicit)
+          getPrecedence(parenthesis, this.falseExpr, options && options.implicit)
       if ((parenthesis === 'all') ||
           (this.falseExpr.type === 'OperatorNode') ||
           ((falsePrecedence !== null) && (falsePrecedence <= precedence))) {
