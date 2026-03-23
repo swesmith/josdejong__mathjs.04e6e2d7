@@ -27,14 +27,14 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
     if (isMatrix(data)) {
       // check data is a DenseMatrix
       if (data.type === 'DenseMatrix') {
-        // clone data & size
-        this._data = clone(data._data)
-        this._size = clone(data._size)
-        this._datatype = datatype || data._datatype
-      } else {
         // build data from existing matrix
         this._data = data.toArray()
         this._size = data.size()
+        this._datatype = datatype || data._datatype
+      } else {
+        // clone data & size
+        this._data = clone(data._data)
+        this._size = clone(data._size)
         this._datatype = datatype || data._datatype
       }
     } else if (data && isArray(data.data) && isArray(data.size)) {
