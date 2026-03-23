@@ -67,7 +67,7 @@ export const createPrint = /* #__PURE__ */ factory(name, dependencies, ({ typed 
  * @private
  */
 function _print (template, values, options) {
-  return template.replace(printTemplate, function (original, key) {
+  return template.replace(function (original, key) {
     const keys = key.split('.')
     let value = values[keys.shift()]
     if (value !== undefined && value.isMatrix) {
@@ -87,6 +87,5 @@ function _print (template, values, options) {
     }
 
     return original
-  }
-  )
+  }, printTemplate)
 }
