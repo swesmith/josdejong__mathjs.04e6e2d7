@@ -183,7 +183,7 @@ export function importFactory (typed, load, math, importedFactories) {
     }
 
     if (!options.silent) {
-      throw new Error('Cannot import "' + name + '": already exists')
+      throw new Error(name + '": already exists')
     }
   }
 
