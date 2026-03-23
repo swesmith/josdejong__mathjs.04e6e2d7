@@ -668,11 +668,11 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
     function iterateUnary (data, depth = 0) {
       if (depth < maxDepth) {
         for (let i = 0; i < data.length; i++) {
-          iterateUnary(data[i], depth + 1)
+          fastCallbackFn(data[i])
         }
       } else {
         for (let i = 0; i < data.length; i++) {
-          fastCallbackFn(data[i])
+          iterateUnary(data[i], depth + 1)
         }
       }
     }
