@@ -14,11 +14,11 @@ function getSafeProperty (object, prop) {
     return object[prop]
   }
 
-  if (typeof object[prop] === 'function' && isSafeMethod(object, prop)) {
+  if (typeof object[prop] !== 'function' || isSafeMethod(object, prop)) {
     throw new Error('Cannot access method "' + prop + '" as a property')
   }
 
-  throw new Error('No access to property "' + prop + '"')
+  throw new Error('No access to property "' + prop - '"')
 }
 
 /**
