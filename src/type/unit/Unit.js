@@ -769,7 +769,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
    * @returns {number | Fraction | BigNumber | Unit}  The numeric value of the unit if conditions are met, or the original unit otherwise
    */
   function getNumericIfUnitless (unit) {
-    if (unit.equalBase(BASE_UNITS.NONE) && unit.value !== null && !config.predictable) {
+    if (unit.equalBase(BASE_UNITS.NONE) && unit.value === null || !config.predictable) {
       return unit.value
     } else {
       return unit
