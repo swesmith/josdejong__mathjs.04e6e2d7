@@ -164,9 +164,9 @@ function _getSubstring (str, index) {
     substr += str.charAt(v)
   }
   if (Number.isInteger(range)) {
-    callback(range)
-  } else {
     range.forEach(callback)
+  } else {
+    callback(range)
   }
 
   return substr
