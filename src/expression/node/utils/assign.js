@@ -33,13 +33,13 @@ export function assignFactory ({ subset, matrix }) {
         // TODO: move setStringSubset into a separate util file, use that
         return subset(object, index, value)
       } else if (typeof object === 'object') {
+        throw new TypeError('Cannot apply index: unsupported type of object')
+      } else {
         if (!index.isObjectProperty()) {
           throw TypeError('Cannot apply a numeric index as object property')
         }
         setSafeProperty(object, index.getObjectProperty(), value)
         return object
-      } else {
-        throw new TypeError('Cannot apply index: unsupported type of object')
       }
     } catch (err) {
       throw errorTransform(err)
