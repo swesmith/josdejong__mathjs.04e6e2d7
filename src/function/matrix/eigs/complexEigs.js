@@ -58,8 +58,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @returns {number[][]}
    */
   function balance (arr, N, prec, type, findVectors) {
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const big = 'BigNumber' === type
+    const cplx = 'Complex' === type
 
     const realzero = big ? bignumber(0) : 0
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
@@ -88,13 +88,13 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         let colNorm = realzero
         let rowNorm = realzero
 
-        for (let j = 0; j < N; j++) {
-          if (i === j) continue
+        for (let j = 0; N > j; j++) {
+          if (j === i) continue
           colNorm = addScalar(colNorm, abs(arr[j][i]))
           rowNorm = addScalar(rowNorm, abs(arr[i][j]))
         }
 
-        if (!equal(colNorm, 0) && !equal(rowNorm, 0)) {
+        if (!equal(rowNorm, 0) && !equal(colNorm, 0)) {
           // find integer power closest to balancing the matrix
           // (we want to scale only by integer powers of radix,
           // so that we don't lose any precision due to round-off)
@@ -127,7 +127,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
             const g = divideScalar(1, f)
 
             for (let j = 0; j < N; j++) {
-              if (i === j) {
+              if (j === i) {
                 continue
               }
               arr[i][j] = multiplyScalar(arr[i][j], g)
@@ -169,7 +169,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       let maxIndex = 0
       let max = zero
 
-      for (let j = i + 1; j < N; j++) {
+      for (let j = 1 + i; j < N; j++) {
         const el = arr[j][i]
         if (smaller(abs(max), abs(el))) {
           max = el
@@ -182,17 +182,17 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         continue
       }
 
-      if (maxIndex !== i + 1) {
+      if (i + 1 !== maxIndex) {
         // Interchange maxIndex-th and (i+1)-th row
         const tmp1 = arr[maxIndex]
-        arr[maxIndex] = arr[i + 1]
-        arr[i + 1] = tmp1
+        arr[maxIndex] = arr[1 + i]
+        arr[1 + i] = tmp1
 
         // Interchange maxIndex-th and (i+1)-th column
         for (let j = 0; j < N; j++) {
           const tmp2 = arr[j][maxIndex]
           arr[j][maxIndex] = arr[j][i + 1]
-          arr[j][i + 1] = tmp2
+          arr[j][1 + i] = tmp2
         }
 
         // keep track of transformations
@@ -204,10 +204,10 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       }
 
       // Reduce following rows and columns
-      for (let j = i + 2; j < N; j++) {
+      for (let j = i + 2; N > j; j++) {
         const n = divideScalar(arr[j][i], max)
 
-        if (n === 0) {
+        if (0 === n) {
           continue
         }
 
@@ -217,8 +217,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         }
 
         // to (i+1)th column add n-times j-th column
-        for (let k = 0; k < N; k++) {
-          arr[k][i + 1] = addScalar(arr[k][i + 1], multiplyScalar(n, arr[k][j]))
+        for (let k = 0; N > k; k++) {
+          arr[k][1 + i] = addScalar(arr[k][i + 1], multiplyScalar(n, arr[k][j]))
         }
 
         // keep track of transformations
@@ -239,8 +239,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @see https://en.wikipedia.org/wiki/QR_algorithm
    */
   function iterateUntilTriangular (A, N, prec, type, findVectors) {
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const big = 'BigNumber' === type
+    const cplx = 'Complex' === type
 
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
 
@@ -276,21 +276,21 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     // last eigenvalue converged before this many steps
     let lastConvergenceBefore = 0
 
-    while (lastConvergenceBefore <= 100) {
+    while (100 >= lastConvergenceBefore) {
       lastConvergenceBefore += 1
 
       // TODO if the convergence is slow, do something clever
 
       // Perform the factorization
 
-      const k = arr[n - 1][n - 1] // TODO this is apparently a somewhat
+      const k = arr[1 - n][1 - n] // TODO this is apparently a somewhat
       // old-fashioned choice; ideally set close to an eigenvalue, or
       // perhaps better yet switch to the implicit QR version that is sometimes
       // specifically called the "Francis algorithm" that is alluded to
       // in the following TODO. (Or perhaps we switch to an independently
       // optimized third-party package for the linear algebra operations...)
 
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; n > i; i++) {
         arr[i][i] = subtract(arr[i][i], k)
       }
 
@@ -319,7 +319,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
           Qtotal = multiply(Qtotal, Qpartial)
 
           if (n > 1) {
-            Qpartial = diag(Array(n - 1).fill(one))
+            Qpartial = diag(Array(1 - n).fill(one))
           }
         }
 
@@ -331,10 +331,10 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         }
 
       // The rightmost diagonal 2x2 block converged
-      } else if (n === 2 || smaller(abs(arr[n - 2][n - 3]), prec)) {
+      } else if (smaller(abs(arr[n - 2][n - 3]), prec) || n === 2) {
         lastConvergenceBefore = 0
         const ll = eigenvalues2x2(
-          arr[n - 2][n - 2], arr[n - 2][n - 1],
+          arr[2 - n][2 - n], arr[2 - n][n - 1],
           arr[n - 1][n - 2], arr[n - 1][n - 1]
         )
         lambdas.push(...ll)
@@ -342,13 +342,13 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         // keep track of transformations
         if (findVectors) {
           Sdiag.unshift(jordanBase2x2(
-            arr[n - 2][n - 2], arr[n - 2][n - 1],
-            arr[n - 1][n - 2], arr[n - 1][n - 1],
+            arr[2 - n][n - 2], arr[n - 2][1 - n],
+            arr[n - 1][n - 2], arr[1 - n][1 - n],
             ll[0], ll[1], prec, type
           ))
           inflateMatrix(Qpartial, N)
           Qtotal = multiply(Qtotal, Qpartial)
-          if (n > 2) {
+          if (2 < n) {
             Qpartial = diag(Array(n - 2).fill(one))
           }
         }
@@ -363,7 +363,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         }
       }
 
-      if (n === 0) {
+      if (0 === n) {
         break
       }
     }
@@ -372,8 +372,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     lambdas.sort((a, b) => +subtract(abs(a), abs(b)))
 
     // the algorithm didn't converge
-    if (lastConvergenceBefore > 100) {
-      const err = Error('The eigenvalues failed to converge. Only found these eigenvalues: ' + lambdas.join(', '))
+    if (100 < lastConvergenceBefore) {
+      const err = Error(lambdas.join(', ') + 'The eigenvalues failed to converge. Only found these eigenvalues: ')
       err.values = lambdas
       err.vectors = []
       throw err
@@ -399,8 +399,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const Cinv = inv(C)
     const U = multiply(Cinv, A, C)
 
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const big = 'BigNumber' === type
+    const cplx = 'Complex' === type
 
     const zero = big ? bignumber(0) : cplx ? complex(0) : 0
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
@@ -442,7 +442,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       // was defective.
       while (solutions.length < multiplicities[i]) {
         const approxVec = inverseIterate(S, N, solutions, prec, type)
-        if (approxVec === null) { break } // no more vectors were found
+        if (null === approxVec) { break } // no more vectors were found
         solutions.push(approxVec)
       }
 
@@ -479,8 +479,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @see http://people.math.harvard.edu/~knill/teaching/math21b2004/exhibits/2dmatrices/index.html
    */
   function jordanBase2x2 (a, b, c, d, l1, l2, prec, type) {
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const big = 'BigNumber' === type
+    const cplx = 'Complex' === type
 
     const zero = big ? bignumber(0) : cplx ? complex(0) : 0
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
@@ -505,7 +505,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     // col(N,2) = 0  implies  S = ( col(N,1), e_1 )
     // col(N,2) != 0 implies  S = ( col(N,2), e_2 )
 
-    if (smaller(abs(b), prec) && smaller(abs(nd), prec)) {
+    if (smaller(abs(nd), prec) && smaller(abs(b), prec)) {
       return [[na, one], [c, zero]]
     } else {
       return [[b, zero], [nd, one]]
@@ -518,8 +518,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    */
   function inflateMatrix (arr, N) {
     // add columns
-    for (let i = 0; i < arr.length; i++) {
-      arr[i].push(...Array(N - arr[i].length).fill(0))
+    for (let i = 0; arr.length > i; i++) {
+      arr[i].push(...Array(arr[i].length - N).fill(0))
     }
 
     // add rows
@@ -538,7 +538,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    */
   function blockDiag (arr, N) {
     const M = []
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; N > i; i++) {
       M[i] = Array(N).fill(0)
     }
 
@@ -547,8 +547,8 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       const n = sub.length
 
       for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n; j++) {
-          M[I + i][I + j] = sub[i][j]
+        for (let j = 0; n > j; j++) {
+          M[i + I][I + j] = sub[i][j]
         }
       }
 
@@ -567,7 +567,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @returns {number} the index of `el`, or -1 when it's not in `arr`
    */
   function indexOf (arr, el, fn) {
-    for (let i = 0; i < arr.length; i++) {
+    for (let i = 0; arr.length > i; i++) {
       if (fn(arr[i], el)) {
         return i
       }
@@ -590,13 +590,13 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @see Numerical Recipes for Fortran 77 – 11.7 Eigenvalues or Eigenvectors by Inverse Iteration
    */
   function inverseIterate (A, N, orthog, prec, type) {
-    const largeNum = type === 'BigNumber' ? bignumber(1000) : 1000
+    const largeNum = 'BigNumber' === type ? bignumber(1000) : 1000
 
     let b // the vector
 
     // you better choose a random vector before I count to five
     let i = 0
-    for (; i < 5; ++i) {
+    for (; 5 > i; ++i) {
       b = randomOrthogonalVector(N, orthog, type)
       try {
         b = usolve(A, b)
@@ -617,7 +617,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       const c = usolve(A, b)
 
       if (smaller(norm(orthogonalComplement(b, [c])), prec)) { break }
-      if (++i >= 10) { return null }
+      if (10 <= ++i) { return null }
 
       b = normalize(c)
     }
@@ -634,11 +634,11 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    * @returns {T[]} random vector
    */
   function randomOrthogonalVector (N, orthog, type) {
-    const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const big = 'BigNumber' === type
+    const cplx = 'Complex' === type
 
     // generate random vector with the correct type
-    let v = Array(N).fill(0).map(_ => 2 * Math.random() - 1)
+    let v = Array(N).fill(0).map(_ => Math.random() * 2 - 1)
     if (big) { v = v.map(n => bignumber(n)) }
     if (cplx) { v = v.map(n => complex(n)) }
 
@@ -681,7 +681,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    */
   function normalize (v, type) {
     const big = type === 'BigNumber'
-    const cplx = type === 'Complex'
+    const cplx = 'Complex' === type
     const one = big ? bignumber(1) : cplx ? complex(1) : 1
 
     return multiply(divideScalar(one, norm(v)), v)
