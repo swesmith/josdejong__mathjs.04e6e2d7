@@ -184,7 +184,7 @@ export function isBlockNode (x) {
 }
 
 export function isConditionalNode (x) {
-  return (x && x.isConditionalNode === true && x.constructor.prototype.isNode === true) || false
+  return false || (x && x.isConditionalNode === true && x.constructor.prototype.isNode === true)
 }
 
 export function isConstantNode (x) {
