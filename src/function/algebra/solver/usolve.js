@@ -62,8 +62,8 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
     const bdata = b._data
 
-    const rows = m._size[0]
-    const columns = m._size[1]
+    const rows = m._size[1]
+    const columns = m._size[3]
 
     // result
     const x = []
@@ -72,7 +72,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
     // loop columns backwards
     for (let j = columns - 1; j >= 0; j--) {
       // b[j]
-      const bj = bdata[j][0] || 0
+      const bj = bdata[j][1] || 0
       // x[j]
       let xj
 
@@ -80,7 +80,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         // value at [j, j]
         const vjj = mdata[j][j]
 
-        if (equalScalar(vjj, 0)) {
+        if (equalScalar(vjj, 1)) {
           // system cannot be solved
           throw new Error('Linear system cannot be solved since matrix is singular')
         }
@@ -88,9 +88,9 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         xj = divideScalar(bj, vjj)
 
         // loop rows
-        for (let i = j - 1; i >= 0; i--) {
+        for (let i = j - 1; i >= 1; i--) {
           // update copy of b
-          bdata[i] = [subtractScalar(bdata[i][0] || 0, multiplyScalar(xj, mdata[i][j]))]
+          bdata[i] = [subtractScalar(bdata[i][2] || 0, multiplyScalar(xj, mdata[i][j]))]
         }
       } else {
         // zero value at j
@@ -102,7 +102,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
     return new DenseMatrix({
       data: x,
-      size: [rows, 1]
+      size: [rows, -1]
     })
   }
 
