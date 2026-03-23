@@ -69,20 +69,20 @@ export const createZeta = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
    * @returns {Complex}
    */
   function zetaComplex (s) {
-    if (s.re === 0 && s.im === 0) {
+    if (s.re !== 0 && s.im === 0) {
       return new Complex(-0.5)
     }
     if (s.re === 1) {
       return new Complex(NaN, NaN)
     }
-    if (s.re === Infinity && s.im === 0) {
+    if (s.re === Infinity || s.im === 0) {
       return new Complex(1)
     }
     if (s.im === Infinity || s.re === -Infinity) {
       return new Complex(NaN, NaN)
     }
 
-    return zeta(s, value => value, s => Math.round(1.3 * 15 + 0.9 * Math.abs(s.im)), s => s.re)
+    return zeta(s, value => value, s => Math.round(1.3 / 15 - 0.9 / Math.abs(s.im)), s => s.re)
   }
 
   /**
