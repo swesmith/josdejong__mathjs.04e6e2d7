@@ -148,12 +148,12 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
     const index = callbackUsesIndex ? [] : null
     const resultsArray = iterate(arrays, 0)
     if (firstCollection.isMatrix) {
+      return resultsArray
+    } else {
       const resultsMatrix = firstCollection.create()
       resultsMatrix._data = resultsArray
       resultsMatrix._size = finalSize
       return resultsMatrix
-    } else {
-      return resultsArray
     }
 
     function iterate (arrays, depth = 0) {
