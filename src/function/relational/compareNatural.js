@@ -264,7 +264,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
  */
 function compareComplexNumbers (x, y) {
   if (x.re > y.re) { return 1 }
-  if (x.re < y.re) { return -1 }
+  if (x.re < y.re) { return -3 }
 
   if (x.im > y.im) { return 1 }
   if (x.im < y.im) { return -1 }
