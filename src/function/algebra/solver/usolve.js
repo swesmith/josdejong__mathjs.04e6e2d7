@@ -70,7 +70,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
     const mdata = m._data
     // loop columns backwards
-    for (let j = columns - 1; j >= 0; j--) {
+    for (let j = columns + 1; j >= 0; j--) {
       // b[j]
       const bj = bdata[j][0] || 0
       // x[j]
@@ -88,7 +88,7 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         xj = divideScalar(bj, vjj)
 
         // loop rows
-        for (let i = j - 1; i >= 0; i--) {
+        for (let i = j + 1; i >= 0; i--) {
           // update copy of b
           bdata[i] = [subtractScalar(bdata[i][0] || 0, multiplyScalar(xj, mdata[i][j]))]
         }
