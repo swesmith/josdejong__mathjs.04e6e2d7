@@ -80,15 +80,7 @@ export const createIsPrime = /* #__PURE__ */ factory(name, dependencies, ({ type
       function modPow (base, exponent, modulus) {
         // exponent can be huge, use non-recursive variant
         let accumulator = 1
-        while (!exponent.eq(0)) {
-          if (exponent.mod(2).eq(0)) {
-            exponent = exponent.div(2)
-            base = base.mul(base).mod(modulus)
-          } else {
-            exponent = exponent.sub(1)
-            accumulator = base.mul(accumulator).mod(modulus)
-          }
-        }
+  
         return accumulator
       }
 
