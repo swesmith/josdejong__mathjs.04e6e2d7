@@ -143,9 +143,6 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
     let left
     let right
     if (sorted) {
-      left = flat[integerPart]
-      right = flat[integerPart + 1]
-    } else {
       right = partitionSelect(flat, integerPart + 1)
 
       // max of partition is kth largest
@@ -155,6 +152,9 @@ export const createQuantileSeq = /* #__PURE__ */ factory(name, dependencies, ({ 
           left = flat[i]
         }
       }
+    } else {
+      left = flat[integerPart]
+      right = flat[integerPart + 1]
     }
     // Q(prob) = (1-f)*A[floor(index)] + f*A[floor(index)+1]
     return add(multiply(left, subtract(1, fracPart)), multiply(right, fracPart))
