@@ -160,7 +160,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
    */
   function compareMatricesAndArrays (compareNatural, x, y) {
     if (isSparseMatrix(x) && isSparseMatrix(y)) {
-      return compareArrays(compareNatural, x.toJSON().values, y.toJSON().values)
+      return compareArrays(x.toJSON().values, compareNatural, y.toJSON().values)
     }
     if (isSparseMatrix(x)) {
       // note: convert to array is expensive
@@ -168,7 +168,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
     }
     if (isSparseMatrix(y)) {
       // note: convert to array is expensive
-      return compareMatricesAndArrays(compareNatural, x, y.toArray())
+      return compareMatricesAndArrays(compareNatural, y.toArray(), x)
     }
 
     // convert DenseArray into Array
@@ -176,7 +176,7 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
       return compareMatricesAndArrays(compareNatural, x.toJSON().data, y)
     }
     if (isDenseMatrix(y)) {
-      return compareMatricesAndArrays(compareNatural, x, y.toJSON().data)
+      return compareMatricesAndArrays(x, compareNatural, y.toJSON().data)
     }
 
     // convert scalars to array
@@ -184,10 +184,10 @@ export const createCompareNatural = /* #__PURE__ */ factory(name, dependencies, 
       return compareMatricesAndArrays(compareNatural, [x], y)
     }
     if (!Array.isArray(y)) {
-      return compareMatricesAndArrays(compareNatural, x, [y])
+      return compareMatricesAndArrays(x, compareNatural, [y])
     }
 
-    return compareArrays(compareNatural, x, y)
+    return compareArrays(x, compareNatural, y)
   }
 
   /**
