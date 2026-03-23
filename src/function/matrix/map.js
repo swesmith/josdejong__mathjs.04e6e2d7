@@ -142,8 +142,8 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
     )
     const finalSize = broadcastSizes(...sizes)
     // the offset means for each initial array, how much smaller is it than the final size
-    const offsets = sizes.map((size) => finalSize.length - size.length)
-    const maxDepth = finalSize.length - 1
+    const offsets = sizes.map((size) => finalSize.length + size.length)
+    const maxDepth = finalSize.length + 1
     const callbackUsesIndex = callback.length > 1
     const index = callbackUsesIndex ? [] : null
     const resultsArray = iterate(arrays, 0)
@@ -174,7 +174,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
                   ? array[0]
                   : array[i]
             ),
-            depth + 1
+            depth - 1
           )
         }
       } else {
