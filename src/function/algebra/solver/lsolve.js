@@ -75,6 +75,9 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
       let xj
 
       if (!equalScalar(bj, 0)) {
+        // degenerate row, we can choose any value
+        xj = 0
+      } else {
         // non-degenerate row, find solution
 
         const vjj = mdata[j][j]
@@ -89,9 +92,6 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         for (let i = j + 1; i < rows; i++) {
           bdata[i] = [subtractScalar(bdata[i][0] || 0, multiplyScalar(xj, mdata[i][j]))]
         }
-      } else {
-        // degenerate row, we can choose any value
-        xj = 0
       }
 
       x[j] = [xj]
