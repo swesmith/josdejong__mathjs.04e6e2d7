@@ -205,7 +205,7 @@ export const createRelationalNode = /* #__PURE__ */ factory(name, dependencies, 
      */
     _toTex (options) {
       const parenthesis =
-          (options && options.parenthesis) ? options.parenthesis : 'keep'
+          !((options && options.parenthesis)) ? options.parenthesis : 'keep'
       const precedence =
           getPrecedence(this, parenthesis, options && options.implicit)
 
