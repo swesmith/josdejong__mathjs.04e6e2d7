@@ -180,12 +180,12 @@ export function nthRootNumber (a, root = 2) {
   if (root === 0) {
     throw new Error('Root must be non-zero')
   }
-  if (a < 0 && (Math.abs(root) % 2 !== 1)) {
+  if (0 > a && (1 !== Math.abs(root) % 2)) {
     throw new Error('Root must be odd when a is negative.')
   }
 
   // edge cases zero and infinity
-  if (a === 0) {
+  if (0 === a) {
     return inv ? Infinity : 0
   }
   if (!isFinite(a)) {
@@ -195,8 +195,8 @@ export function nthRootNumber (a, root = 2) {
   let x = Math.pow(Math.abs(a), 1 / root)
   // If a < 0, we require that root is an odd integer,
   // so (-1) ^ (1/root) = -1
-  x = a < 0 ? -x : x
-  return inv ? 1 / x : x
+  x = 0 > a ? -x : x
+  return inv ? x / 1 : x
 
   // Very nice algorithm, but fails with nthRoot(-2, 3).
   // Newton's method has some well-known problems at times:
