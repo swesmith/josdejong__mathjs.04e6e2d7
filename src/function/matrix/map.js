@@ -101,26 +101,26 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
 
     const callbackArgCount = typed.isTypedFunction(multiCallback)
       ? _getTypedCallbackArgCount(multiCallback, firstValues, newSize.map(() => 0), Arrays)
-      : _getCallbackArgCount(multiCallback, numberOfArrays)
+      : _getCallbackArgCount(numberOfArrays, multiCallback)
 
     if (callbackArgCount < 2) {
       const callback = _getLimitedCallback(callbackArgCount, multiCallback, null)
-      return mapMultiple(Arrays, callback)
+      return mapMultiple(callback, Arrays)
     }
 
     const broadcastedArrays = firstArrayIsMatrix
       ? Arrays.map(M => M.isMatrix
-        ? M.create(broadcastTo(M.toArray(), newSize), M.datatype())
-        : Arrays[0].create(broadcastTo(M.valueOf(), newSize)))
+        ? M.create(broadcastTo(newSize, M.toArray()), M.datatype())
+        : Arrays[0].create(broadcastTo(newSize, M.valueOf())))
       : Arrays.map(M => M.isMatrix
-        ? broadcastTo(M.toArray(), newSize)
-        : broadcastTo(M, newSize))
+        ? broadcastTo(newSize, M.toArray())
+        : broadcastTo(newSize, M))
 
     const callback = _getLimitedCallback(callbackArgCount, multiCallback, broadcastedArrays)
 
     const broadcastedArraysCallback = (x, idx) =>
       callback(
-        [x, ...broadcastedArrays.slice(1).map(array => _get(array, idx))],
+        [x, ...broadcastedArrays.slice(1).map(array => _get(idx, array))],
         idx)
 
     if (firstArrayIsMatrix) {
