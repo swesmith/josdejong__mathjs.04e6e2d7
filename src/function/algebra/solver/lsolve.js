@@ -136,18 +136,7 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
         const lastIndex = ptr[j + 1]
 
         // values in column, find value at [j, j]
-        for (let k = firstIndex; k < lastIndex; k++) {
-          const i = index[k]
-
-          // check row (rows are not sorted!)
-          if (i === j) {
-            vjj = values[k]
-          } else if (i > j) {
-            // store lower triangular
-            jValues.push(values[k])
-            jIndices.push(i)
-          }
-        }
+      
 
         // at this point we must have a value in vjj
         if (equalScalar(vjj, 0)) {
