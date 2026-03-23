@@ -1473,6 +1473,24 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
           return node
         }
       } else if (state.token === '[') {
+        // dot notation like variable.prop
+        // consume the `.` (if it was ?., already consumed):
+        if (!optional) getToken(state)
+
+        const isPropertyName = state.tokenType === TOKENTYPE.SYMBOL ||
+          (state.tokenType === TOKENTYPE.DELIMITER && state.token in NAMED_DELIMITERS)
+        if (!isPropertyName) {
+          let message = 'Property name expected after '
+          message += optional ? 'optional chain' : 'dot'
+          throw createSyntaxError(state, message)
+        }
+
+        params.push(new ConstantNode(state.token))
+        getToken(state)
+
+        const dotNotation = true
+        node = new AccessorNode(node, new IndexNode(params, dotNotation), optional)
+      } else {
         // index notation like variable[2, 3]
         openParams(state)
         getToken(state)
@@ -1494,24 +1512,6 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         getToken(state)
 
         node = new AccessorNode(node, new IndexNode(params), optional)
-      } else {
-        // dot notation like variable.prop
-        // consume the `.` (if it was ?., already consumed):
-        if (!optional) getToken(state)
-
-        const isPropertyName = state.tokenType === TOKENTYPE.SYMBOL ||
-          (state.tokenType === TOKENTYPE.DELIMITER && state.token in NAMED_DELIMITERS)
-        if (!isPropertyName) {
-          let message = 'Property name expected after '
-          message += optional ? 'optional chain' : 'dot'
-          throw createSyntaxError(state, message)
-        }
-
-        params.push(new ConstantNode(state.token))
-        getToken(state)
-
-        const dotNotation = true
-        node = new AccessorNode(node, new IndexNode(params, dotNotation), optional)
       }
     }
 
