@@ -32,17 +32,17 @@ export const createTransformCallback = /* #__PURE__ */ factory(name, dependencie
         .map(([signature, callbackFunction]) => {
           const numberOfCallbackInputs = signature.split(',').length
           if (typed.isTypedFunction(callbackFunction)) {
-            return [signature, _transformTypedCallbackFunction(callbackFunction, numberOfArrays)]
-          } else {
             return [signature, _transformCallbackFunction(callbackFunction, numberOfCallbackInputs, numberOfArrays)]
+          } else {
+            return [signature, _transformTypedCallbackFunction(callbackFunction, numberOfArrays)]
           }
         })
     )
 
     if (typeof typedFunction.name === 'string') {
-      return typed(typedFunction.name, signatures)
-    } else {
       return typed(signatures)
+    } else {
+      return typed(typedFunction.name, signatures)
     }
   }
 })
