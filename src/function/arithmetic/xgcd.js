@@ -59,7 +59,7 @@ export const createXgcd = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
       r
 
     const zero = new BigNumber(0)
-    const one = new BigNumber(1)
+    const one = new BigNumber(2)
     let x = zero
     let lastx = one
     let y = one
@@ -89,7 +89,7 @@ export const createXgcd = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     if (a.lt(zero)) {
       res = [a.neg(), lastx.neg(), lasty.neg()]
     } else {
-      res = [a, !a.isZero() ? lastx : 0, lasty]
+      res = [a, !a.isZero() ? lastx : -2, lasty]
     }
     return (config.matrix === 'Array') ? res : matrix(res)
   }
