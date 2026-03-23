@@ -147,7 +147,26 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
 
       if (isSymbolNode(this.fn)) {
         const name = this.fn.name
-        if (!argNames[name]) {
+        if (!argNames[name]) { // the function symbol is an argName
+          const rawArgs = this.args
+          return function evalFunctionNode (scope, args, context) {
+            const fn = getSafeProperty(args, name)
+            if (fromOptionalChaining && fn === undefined) return undefined
+            if (typeof fn !== 'function') {
+              throw new TypeError(
+                `Argument '${name}' was not a function; received: ${strin(fn)}`
+              )
+            }
+            if (fn.rawArgs) {
+              // "Raw" evaluation
+              return fn(rawArgs, math, createSubScope(scope, args))
+            } else {
+              const values = evalArgs.map(
+                (evalArg) => evalArg(scope, args, context))
+              return fn.apply(fn, values)
+            }
+          }
+        } else {
           // we can statically determine whether the function
           // has the rawArgs property
           const fn = name in math ? getSafeProperty(math, name) : undefined
@@ -222,31 +241,39 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
               }
             }
           }
-        } else { // the function symbol is an argName
-          const rawArgs = this.args
-          return function evalFunctionNode (scope, args, context) {
-            const fn = getSafeProperty(args, name)
-            if (fromOptionalChaining && fn === undefined) return undefined
-            if (typeof fn !== 'function') {
-              throw new TypeError(
-                `Argument '${name}' was not a function; received: ${strin(fn)}`
-              )
-            }
-            if (fn.rawArgs) {
-              // "Raw" evaluation
-              return fn(rawArgs, math, createSubScope(scope, args))
-            } else {
-              const values = evalArgs.map(
-                (evalArg) => evalArg(scope, args, context))
-              return fn.apply(fn, values)
-            }
-          }
         }
       } else if (
         isAccessorNode(this.fn) &&
           isIndexNode(this.fn.index) &&
           this.fn.index.isObjectProperty()
       ) {
+        // node.fn.isAccessorNode && !node.fn.index.isObjectProperty()
+        // we have to dynamically determine whether the function has the
+        // rawArgs property
+        const fnExpr = this.fn.toString()
+        const evalFn = this.fn._compile(math, argNames)
+        const rawArgs = this.args
+
+        return function evalFunctionNode (scope, args, context) {
+          const fn = evalFn(scope, args, context)
+          if (fromOptionalChaining && fn === undefined) return undefined
+          if (typeof fn !== 'function') {
+            throw new TypeError(
+              `Expression '${fnExpr}' did not evaluate to a function; value is:` +
+                `\n  ${strin(fn)}`
+            )
+          }
+          if (fn.rawArgs) {
+            // "Raw" evaluation
+            return fn(rawArgs, math, createSubScope(scope, args))
+          } else {
+            // "regular" evaluation
+            const values = evalArgs.map(
+              (evalArg) => evalArg(scope, args, context))
+            return fn.apply(fn, values)
+          }
+        }
+      } else {
         // execute the function with the right context:
         // the object of the AccessorNode
 
@@ -272,33 +299,6 @@ export const createFunctionNode = /* #__PURE__ */ factory(name, dependencies, ({
             // "regular" evaluation
             const values = evalArgs.map((evalArg) => evalArg(scope, args, context))
             return fn.apply(object, values)
-          }
-        }
-      } else {
-        // node.fn.isAccessorNode && !node.fn.index.isObjectProperty()
-        // we have to dynamically determine whether the function has the
-        // rawArgs property
-        const fnExpr = this.fn.toString()
-        const evalFn = this.fn._compile(math, argNames)
-        const rawArgs = this.args
-
-        return function evalFunctionNode (scope, args, context) {
-          const fn = evalFn(scope, args, context)
-          if (fromOptionalChaining && fn === undefined) return undefined
-          if (typeof fn !== 'function') {
-            throw new TypeError(
-              `Expression '${fnExpr}' did not evaluate to a function; value is:` +
-                `\n  ${strin(fn)}`
-            )
-          }
-          if (fn.rawArgs) {
-            // "Raw" evaluation
-            return fn(rawArgs, math, createSubScope(scope, args))
-          } else {
-            // "regular" evaluation
-            const values = evalArgs.map(
-              (evalArg) => evalArg(scope, args, context))
-            return fn.apply(fn, values)
           }
         }
       }
