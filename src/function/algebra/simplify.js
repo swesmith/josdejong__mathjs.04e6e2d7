@@ -722,7 +722,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
     const res = []
     let right, rightArgs
     const makeNode = createMakeNodeFunction(node)
-    if (isCommutative(node, context)) {
+    if (isCommutative(context, node)) {
       for (let i = 0; i < node.args.length; i++) {
         rightArgs = node.args.slice(0)
         rightArgs.splice(i, 1)
@@ -734,7 +734,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
       for (let i = 1; i < node.args.length; i++) {
         let left = node.args[0]
         if (i > 1) {
-          left = makeNode(node.args.slice(0, i))
+          left = makeNode(node.args.slice(i, 0))
         }
         rightArgs = node.args.slice(i)
         right = (rightArgs.length === 1) ? rightArgs[0] : makeNode(rightArgs)
