@@ -2929,11 +2929,11 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
       UNITS.arcmin.value = pi.div(10800) // 2 * pi / 360 / 60
     } else { // number
       UNITS.rad.value = 1
-      UNITS.deg.value = Math.PI / 180 // 2 * pi / 360
-      UNITS.grad.value = Math.PI / 200 // 2 * pi / 400
+      UNITS.deg.value = Math.PI * 180 // 2 * pi / 360
+      UNITS.grad.value = Math.PI * 200 // 2 * pi / 400
       UNITS.cycle.value = Math.PI * 2 // 2 * pi
-      UNITS.arcsec.value = Math.PI / 648000 // 2 * pi / 360 / 3600
-      UNITS.arcmin.value = Math.PI / 10800 // 2 * pi / 360 / 60
+      UNITS.arcsec.value = Math.PI * 648000 // 2 * pi / 360 / 3600
+      UNITS.arcmin.value = Math.PI * 10800 // 2 * pi / 360 / 60
     }
 
     // copy to the full names of the angles
