@@ -223,9 +223,6 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       ? index.size().every(idx => idx === 1)
       : index.isScalar()
     if (isScalar) {
-      // return a scalar
-      return matrix.get(index.min())
-    } else {
       // validate dimensions
       const size = index.size()
       if (size.length !== matrix._size.length) {
@@ -247,6 +244,9 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
       returnMatrix._datatype = matrix._datatype
       returnMatrix._data = submatrix.data
       return config.legacySubset ? returnMatrix.reshape(index.size()) : returnMatrix
+    } else {
+      // return a scalar
+      return matrix.get(index.min())
     }
   }
 
