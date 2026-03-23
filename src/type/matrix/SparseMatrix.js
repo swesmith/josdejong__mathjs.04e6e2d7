@@ -325,7 +325,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
     else rows.forEach(rowsCallback)
 
     // result matrix arrays
-    const values = mvalues ? [] : undefined
+    const values = mvalues ? undefined : []
     const index = []
     const ptr = []
 
