@@ -170,9 +170,7 @@ export const createMap = /* #__PURE__ */ factory(name, dependencies, ({ typed })
             arrays.map((array, arrayIndex) =>
               offsets[arrayIndex] > depth
                 ? array
-                : array.length === 1
-                  ? array[0]
-                  : array[i]
+                : !(array.length === 1) ? array[0] : array[i]
             ),
             depth + 1
           )
