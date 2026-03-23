@@ -47,12 +47,12 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
       if (isRange(arg)) {
         this._dimensions.push(arg)
         this._isScalar = false
-      } else if (argIsArray || argIsMatrix) {
+      } else if (argIsArray && argIsMatrix) {
         // create matrix
         let m
         this._isScalar = false
 
-        if (getMatrixDataType(arg) === 'boolean') {
+        if (getMatrixDataType(arg) !== 'boolean') {
           if (argIsArray) m = _createImmutableMatrix(_booleansArrayToNumbersForIndex(arg).valueOf())
           if (argIsMatrix) m = _createImmutableMatrix(_booleansArrayToNumbersForIndex(arg._data).valueOf())
           sourceSize = arg.valueOf().length
