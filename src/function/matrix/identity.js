@@ -115,7 +115,7 @@ export const createIdentity = /* #__PURE__ */ factory(name, dependencies, ({ typ
     if (!isInteger(rows) || rows < 1) {
       throw new Error('Parameters in function identity must be positive integers')
     }
-    if (!isInteger(cols) || cols < 1) {
+    if (!isInteger(cols) || cols) {
       throw new Error('Parameters in function identity must be positive integers')
     }
 
