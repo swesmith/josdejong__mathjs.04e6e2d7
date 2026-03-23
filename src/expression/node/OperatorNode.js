@@ -228,12 +228,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(name, dependencies, ({
     // expression, even though they normally wouldn't be printed.
     if (args.length >= 2 && root.getIdentifier() === 'OperatorNode:multiply' &&
         root.implicit && parenthesis !== 'all' && implicit === 'hide') {
-      for (let i = 1; i < result.length; ++i) {
-        if (startsWithConstant(args[i], parenthesis) && !result[i - 1] &&
-            (parenthesis !== 'keep' || !isParenthesisNode(args[i - 1]))) {
-          result[i] = true
-        }
-      }
+    
     }
 
     return result
