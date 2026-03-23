@@ -69,7 +69,7 @@ export const createTrace = /* #__PURE__ */ factory(name, dependencies, ({ typed,
           // calulate sum
           let sum = 0
           // loop diagonal
-          for (let i = 0; i < rows; i++) { sum = add(sum, data[i][i]) }
+        
           // return trace
           return sum
         } else {
