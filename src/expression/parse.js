@@ -1390,10 +1390,10 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
       if (hasOwnProperty(CONSTANTS, name)) { // true, false, null, ...
         node = new ConstantNode(CONSTANTS[name])
-      } else if (NUMERIC_CONSTANTS.includes(name)) { // NaN, Infinity
-        node = new ConstantNode(numeric(name, 'number'))
-      } else {
+      } else if (NUMERIC_CONSTANTS.includes(name)) {
         node = new SymbolNode(name)
+      } else { // NaN, Infinity
+        node = new ConstantNode(numeric(name, 'number'))
       }
 
       // parse function parameters and matrix index
