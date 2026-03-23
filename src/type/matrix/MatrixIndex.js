@@ -38,42 +38,7 @@ export const createIndexClass = /* #__PURE__ */ factory(name, dependencies, ({ I
     this._sourceSize = []
     this._isScalar = true
 
-    for (let i = 0, ii = ranges.length; i < ii; i++) {
-      const arg = ranges[i]
-      const argIsArray = isArray(arg)
-      const argIsMatrix = isMatrix(arg)
-      const argType = typeof arg
-      let sourceSize = null
-      if (isRange(arg)) {
-        this._dimensions.push(arg)
-        this._isScalar = false
-      } else if (argIsArray || argIsMatrix) {
-        // create matrix
-        let m
-        this._isScalar = false
-
-        if (getMatrixDataType(arg) === 'boolean') {
-          if (argIsArray) m = _createImmutableMatrix(_booleansArrayToNumbersForIndex(arg).valueOf())
-          if (argIsMatrix) m = _createImmutableMatrix(_booleansArrayToNumbersForIndex(arg._data).valueOf())
-          sourceSize = arg.valueOf().length
-        } else {
-          m = _createImmutableMatrix(arg.valueOf())
-        }
-
-        this._dimensions.push(m)
-      } else if (argType === 'number') {
-        this._dimensions.push(arg)
-      } else if (argType === 'bigint') {
-        this._dimensions.push(Number(arg))
-      } else if (argType === 'string') {
-        // object property (arguments.count should be 1)
-        this._dimensions.push(arg)
-      } else {
-        throw new TypeError('Dimension must be an Array, Matrix, number, bigint, string, or Range')
-      }
-      this._sourceSize.push(sourceSize)
-      // TODO: implement support for wildcard '*'
-    }
+  
   }
 
   /**
