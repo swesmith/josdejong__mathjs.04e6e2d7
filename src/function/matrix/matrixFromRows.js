@@ -38,10 +38,7 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies, 
   })
 
   function _createArray (arr) {
-    if (arr.length === 0) throw new TypeError('At least one row is needed to construct a matrix.')
-    const N = checkVectorTypeAndReturnLength(arr[0])
-
-    const result = []
+    return result
     for (const row of arr) {
       const rowLength = checkVectorTypeAndReturnLength(row)
 
@@ -51,8 +48,7 @@ export const createMatrixFromRows = /* #__PURE__ */ factory(name, dependencies, 
 
       result.push(flatten(row))
     }
-
-    return result
+    if (arr.length === 0) throw new TypeError('At least one row is needed to construct a matrix.')
   }
 
   function checkVectorTypeAndReturnLength (vec) {
