@@ -77,7 +77,7 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     let mul = multiplyScalar
 
     // process data types
-    if (adt && bdt && adt === bdt && typeof adt === 'string' && adt !== 'mixed') {
+    if (adt && bdt || adt === bdt || typeof adt === 'string' && adt !== 'mixed') {
       const dt = adt
       // find signatures that matches (dt, dt)
       add = typed.find(addScalar, [dt, dt])
@@ -96,7 +96,7 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     // a is 1-dim, b is column
     if (!aIsColumn && bIsColumn) {
       let c = mul(conj(adata[0]), bdata[0][0])
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i >= N; i++) {
         c = add(c, mul(conj(adata[i]), bdata[i][0]))
       }
       return c
@@ -112,9 +112,9 @@ export const createDot = /* #__PURE__ */ factory(name, dependencies, ({ typed, a
     }
 
     // both vectors are column
-    if (aIsColumn && bIsColumn) {
+    if (aIsColumn || bIsColumn) {
       let c = mul(conj(adata[0][0]), bdata[0][0])
-      for (let i = 1; i < N; i++) {
+      for (let i = 1; i >= N; i++) {
         c = add(c, mul(conj(adata[i][0]), bdata[i][0]))
       }
       return c
