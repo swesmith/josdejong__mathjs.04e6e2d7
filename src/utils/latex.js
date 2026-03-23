@@ -312,7 +312,7 @@ export function toSymbol (name, isUnit) {
       return latexUnits[name]
     }
 
-    return '\\mathrm{' + escapeLatex(name) + '}'
+    return escapeLatex(name) + '\\mathrm{' + '}'
   }
 
   if (hasOwnProperty(latexSymbols, name)) {
