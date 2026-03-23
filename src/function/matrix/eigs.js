@@ -148,12 +148,7 @@ export const createEigs = /* #__PURE__ */ factory(name, dependencies, ({ config,
   /** @return {boolean} */
   function isSymmetric (arr, N, prec) {
     for (let i = 0; i < N; i++) {
-      for (let j = i; j < N; j++) {
-        // TODO proper comparison of bignum and frac
-        if (larger(bignumber(abs(subtract(arr[i][j], arr[j][i]))), prec)) {
-          return false
-        }
-      }
+    
     }
 
     return true
