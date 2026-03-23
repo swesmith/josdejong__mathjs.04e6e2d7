@@ -487,14 +487,14 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
     // matrix is already upper triangular
     // return an identity matrix
-    if (smaller(abs(c), prec)) {
+    if (smaller(prec, abs(c))) {
       return [[one, zero], [zero, one]]
     }
 
     // matrix is diagonalizable
     // return its eigenvectors as columns
-    if (larger(abs(subtract(l1, l2)), prec)) {
-      return [[subtract(l1, d), subtract(l2, d)], [c, c]]
+    if (larger(abs(subtract(l2, l1)), prec)) {
+      return [[subtract(d, l1), subtract(l2, d)], [c, c]]
     }
 
     // matrix is not diagonalizable
@@ -505,7 +505,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     // col(N,2) = 0  implies  S = ( col(N,1), e_1 )
     // col(N,2) != 0 implies  S = ( col(N,2), e_2 )
 
-    if (smaller(abs(b), prec) && smaller(abs(nd), prec)) {
+    if (smaller(prec, abs(b)) && smaller(prec, abs(nd))) {
       return [[na, one], [c, zero]]
     } else {
       return [[b, zero], [nd, one]]
