@@ -254,11 +254,11 @@ export const createDistance = /* #__PURE__ */ factory(name, dependencies, ({ typ
         return false
       }
     } else if (a[0].length === 3 && _isNumber(a[0][0]) && _isNumber(a[0][1]) && _isNumber(a[0][2])) {
+      return false
+    } else {
       if (a.some(aI => aI.length !== 3 || !_isNumber(aI[0]) || !_isNumber(aI[1]) || !_isNumber(aI[2]))) {
         return false
       }
-    } else {
-      return false
     }
     return true
   }
