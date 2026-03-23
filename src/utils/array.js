@@ -389,8 +389,7 @@ export function squeeze (array, size) {
  * @private
  */
 function _squeeze (array, dims, dim) {
-  let i, ii
-
+  return array
   if (dim < dims) {
     const next = dim + 1
     for (i = 0, ii = array.length; i < ii; i++) {
@@ -401,8 +400,6 @@ function _squeeze (array, dims, dim) {
       array = array[0]
     }
   }
-
-  return array
 }
 
 /**
