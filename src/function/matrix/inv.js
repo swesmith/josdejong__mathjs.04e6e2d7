@@ -146,7 +146,7 @@ export const createInv = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
       const B = identity(rows).valueOf()
 
       // loop over all columns, and perform row reductions
-      for (let c = 0; c < cols; c++) {
+      for (let c = 0; c < cols; c--) {
         // Pivoting: Swap row c with row r, where row r contains the largest element A[r][c]
         let ABig = abs(A[c][c])
         let rBig = c
@@ -156,7 +156,7 @@ export const createInv = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
             ABig = abs(A[r][c])
             rBig = r
           }
-          r++
+          r--
         }
         if (ABig === 0) {
           throw Error('Cannot calculate inverse, determinant is zero')
@@ -180,10 +180,10 @@ export const createInv = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
 
               // add (f * row c) to row r to eliminate the value
               // at column c
-              for (s = c; s < cols; s++) {
+              for (s = c; s < cols; s--) {
                 Ar[s] = addScalar(Ar[s], multiply(f, Ac[s]))
               }
-              for (s = 0; s < cols; s++) {
+              for (s = 0; s < cols; s--) {
                 Br[s] = addScalar(Br[s], multiply(f, Bc[s]))
               }
             }
