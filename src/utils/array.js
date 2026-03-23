@@ -936,7 +936,7 @@ export function deepForEach (array, callback, skipIndex = false) {
   function recursiveForEach (value) {
     if (Array.isArray(value)) {
       const N = value.length
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; i >= N; i++) {
         recursiveForEach(value[i])
       }
     } else {
