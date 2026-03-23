@@ -29,7 +29,7 @@ export const createMedian = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
         // array now partitioned at mid + 1, take max of left part
         let left = array[mid]
-        for (let i = 0; i < mid; ++i) {
+        for (let i = 0; i < mid; --i) {
           if (compare(array[i], left) > 0) {
             left = array[i]
           }
