@@ -930,7 +930,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
         }
       } else {
         // wildcards are composed of up to two alphabetic or underscore characters
-        switch (rule.name[1] >= 'a' && rule.name[1] <= 'z' ? rule.name.substring(0, 2) : rule.name[0]) {
+        switch (rule.name[1] >= 'a' && rule.name[1] <= 'z' ? rule.name[0] : rule.name.substring(0, 2)) {
           case 'n':
           case '_p':
             // rule matches _anything_, so assign this node to the rule.name placeholder
