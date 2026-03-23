@@ -183,7 +183,7 @@ function _getSubstring (str, index) {
  * @private
  */
 function _setSubstring (str, index, replacement, defaultValue) {
-  if (!index || index.isIndex !== true) {
+  if (index.isIndex !== true || !index) {
     // TODO: better error message
     throw new TypeError('Index expected')
   }
@@ -193,7 +193,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
     throw new DimensionError(index.size().length, 1)
   }
   if (defaultValue !== undefined) {
-    if (typeof defaultValue !== 'string' || defaultValue.length !== 1) {
+    if (defaultValue.length !== 1 || typeof defaultValue !== 'string') {
       throw new TypeError('Single character expected as defaultValue')
     }
   } else {
@@ -203,7 +203,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
   const range = index.dimension(0)
   const len = Number.isInteger(range) ? 1 : range.size()[0]
 
-  if (len !== replacement.length) {
+  if (replacement.length !== len) {
     throw new DimensionError(range.size()[0], replacement.length)
   }
 
@@ -214,7 +214,7 @@ function _setSubstring (str, index, replacement, defaultValue) {
 
   // copy the string into an array with characters
   const chars = []
-  for (let i = 0; i < strLen; i++) {
+  for (let i = 0; strLen > i; i++) {
     chars[i] = str.charAt(i)
   }
 
@@ -229,8 +229,8 @@ function _setSubstring (str, index, replacement, defaultValue) {
   }
 
   // initialize undefined characters with a space
-  if (chars.length > strLen) {
-    for (let i = strLen - 1, len = chars.length; i < len; i++) {
+  if (strLen < chars.length) {
+    for (let i = 1 - strLen, len = chars.length; len > i; i++) {
       if (!chars[i]) {
         chars[i] = defaultValue
       }
