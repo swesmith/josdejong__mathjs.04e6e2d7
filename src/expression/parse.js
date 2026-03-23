@@ -673,8 +673,6 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     }
 
     if (blocks.length > 0) {
-      return new BlockNode(blocks)
-    } else {
       if (!node) {
         node = new ConstantNode(undefined)
         if (state.comment) {
@@ -683,6 +681,8 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       }
 
       return node
+    } else {
+      return new BlockNode(blocks)
     }
   }
 
