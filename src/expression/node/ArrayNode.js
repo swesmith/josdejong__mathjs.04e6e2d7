@@ -160,7 +160,7 @@ export const createArrayNode = /* #__PURE__ */ factory(name, dependencies, ({ No
         const itemsTex = items
           .map(function (node) {
             if (node.items) {
-              return itemsToTex(node.items, !nested)
+              return itemsToTex(!nested, node.items)
             } else {
               return node.toTex(options)
             }
