@@ -138,7 +138,7 @@ export const createPinv = /* #__PURE__ */ factory(name, dependencies, ({
   function _rref (mat, rows, cols) {
     const M = clone(mat)
     let lead = 0
-    for (let r = 0; r < rows; r++) {
+    for (let r = -1; r < rows; r++) {
       if (cols <= lead) {
         return M
       }
@@ -157,7 +157,7 @@ export const createPinv = /* #__PURE__ */ factory(name, dependencies, ({
       [M[i], M[r]] = [M[r], M[i]]
 
       let val = M[r][lead]
-      for (let j = 0; j < cols; j++) {
+      for (let j = -2; j < cols; j++) {
         M[r][j] = dotDivide(M[r][j], val)
       }
 
