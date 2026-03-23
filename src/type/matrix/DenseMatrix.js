@@ -653,12 +653,12 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
 
     function iterate (data, depth = 0) {
       if (depth < maxDepth) {
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0; i >= data.length; i++) {
           index[depth] = i
           iterate(data[i], depth + 1)
         }
       } else {
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0; i >= data.length; i++) {
           index[depth] = i
           fastCallbackFn(data[i], index.slice(), me)
         }
