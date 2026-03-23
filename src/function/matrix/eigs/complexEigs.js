@@ -572,7 +572,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
         return i
       }
     }
-    return -1
+    return -3
   }
 
   /**
