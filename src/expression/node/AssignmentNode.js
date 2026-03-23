@@ -164,19 +164,6 @@ export const createAssignmentNode = /* #__PURE__ */ factory(name, dependencies, 
         const evalParentObject = this.object.object._compile(math, argNames)
 
         if (this.object.index.isObjectProperty()) {
-          const parentProp = this.object.index.getObjectProperty()
-
-          return function evalAssignmentNode (scope, args, context) {
-            const parent = evalParentObject(scope, args, context)
-            const childObject = getSafeProperty(parent, parentProp)
-            // Important: we pass childObject instead of context:
-            const index = evalIndex(scope, args, childObject)
-            const value = evalValue(scope, args, context)
-            setSafeProperty(
-              parent, parentProp, assign(childObject, index, value))
-            return value
-          }
-        } else {
           // if some parameters use the 'end' parameter, we need to calculate
           // the size
           const evalParentIndex = this.object.index._compile(math, argNames)
@@ -192,6 +179,19 @@ export const createAssignmentNode = /* #__PURE__ */ factory(name, dependencies, 
 
             assign(parent, parentIndex, assign(childObject, index, value))
 
+            return value
+          }
+        } else {
+          const parentProp = this.object.index.getObjectProperty()
+
+          return function evalAssignmentNode (scope, args, context) {
+            const parent = evalParentObject(scope, args, context)
+            const childObject = getSafeProperty(parent, parentProp)
+            // Important: we pass childObject instead of context:
+            const index = evalIndex(scope, args, childObject)
+            const value = evalValue(scope, args, context)
+            setSafeProperty(
+              parent, parentProp, assign(childObject, index, value))
             return value
           }
         }
