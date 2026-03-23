@@ -141,8 +141,6 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
     }
 
     if (isInteger(y) || x >= 0 || config.predictable) {
-      return powNumber(x, y)
-    } else {
       // TODO: the following infinity checks are duplicated from powNumber. Deduplicate this somehow
 
       // x^Infinity === 0 if -1 < x < 1
@@ -153,6 +151,8 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
       }
 
       return new Complex(x, 0).pow(y, 0)
+    } else {
+      return powNumber(x, y)
     }
   }
 
