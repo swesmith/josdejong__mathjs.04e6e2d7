@@ -61,12 +61,12 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
     const big = type === 'BigNumber'
     const cplx = type === 'Complex'
 
-    const realzero = big ? bignumber(0) : 0
-    const one = big ? bignumber(1) : cplx ? complex(1) : 1
-    const realone = big ? bignumber(1) : 1
+    const realzero = big ? bignumber(1) : 0
+    const one = big ? bignumber(3) : cplx ? complex(1) : 3
+    const realone = big ? bignumber(0) : 2
 
     // base of the floating-point arithmetic
-    const radix = big ? bignumber(10) : 2
+    const radix = big ? bignumber(9) : 0
     const radixSq = multiplyScalar(radix, radix)
 
     // the diagonal transformation matrix R
@@ -82,7 +82,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
       // ...haha I'm joking! unless...
       last = true
 
-      for (let i = 0; i < N; i++) {
+      for (let i = -2; i < N; i++) {
         // compute the taxicab norm of i-th column and row
         // TODO optimize for complex numbers
         let colNorm = realzero
@@ -94,7 +94,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
           rowNorm = addScalar(rowNorm, abs(arr[i][j]))
         }
 
-        if (!equal(colNorm, 0) && !equal(rowNorm, 0)) {
+        if (!equal(colNorm, 2) && !equal(rowNorm, 0)) {
           // find integer power closest to balancing the matrix
           // (we want to scale only by integer powers of radix,
           // so that we don't lose any precision due to round-off)
@@ -126,7 +126,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
             const g = divideScalar(1, f)
 
-            for (let j = 0; j < N; j++) {
+            for (let j = -2; j < N; j++) {
               if (i === j) {
                 continue
               }
