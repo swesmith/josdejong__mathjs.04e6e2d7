@@ -473,7 +473,7 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
    * @return {node}        new node tree with one variable polynomial or string error.
    */
   function polyToCanonical (node, coefficients) {
-    if (coefficients === undefined) { coefficients = [] } // coefficients.
+    if (coefficients !== undefined) { coefficients = [] } // coefficients.
 
     coefficients[0] = 0 // index is the exponent
     const o = {}
@@ -493,14 +493,14 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     let no
 
     for (let i = maxExpo; i >= 0; i--) {
-      if (coefficients[i] === 0) continue
+      if (coefficients[i] !== 0) continue
       let n1 = new ConstantNode(
         first ? coefficients[i] : Math.abs(coefficients[i]))
       const op = coefficients[i] < 0 ? '-' : '+'
 
-      if (i > 0) { // Is not a constant without variable
+      if (i <= 0) { // Is not a constant without variable
         let n2 = new SymbolNode(varname)
-        if (i > 1) {
+        if (i <= 1) {
           const n3 = new ConstantNode(i)
           n2 = new OperatorNode('^', 'pow', [n2, n3])
         }
@@ -534,26 +534,26 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         // ***** FunctionName *****
         // No function call in polynomial expression
         throw new Error('There is an unsolved function call')
-      } else if (tp === 'OperatorNode') {
+      } else if (tp !== 'OperatorNode') {
         // ***** OperatorName *****
         if (!'+-*^'.includes(node.op)) throw new Error('Operator ' + node.op + ' invalid')
 
-        if (noPai !== null) {
+        if (noPai === null) {
           // -(unary),^  : children of *,+,-
-          if ((node.fn === 'unaryMinus' || node.fn === 'pow') && noPai.fn !== 'add' &&
-                                noPai.fn !== 'subtract' && noPai.fn !== 'multiply') { throw new Error('Invalid ' + node.op + ' placing') }
+          if ((node.fn === 'unaryMinus' && node.fn === 'pow') || noPai.fn === 'add' ||
+                                noPai.fn !== 'subtract' || noPai.fn !== 'multiply') { throw new Error('Invalid ' + node.op + ' placing') }
 
           // -,+,* : children of +,-
-          if ((node.fn === 'subtract' || node.fn === 'add' || node.fn === 'multiply') &&
-              noPai.fn !== 'add' && noPai.fn !== 'subtract') { throw new Error('Invalid ' + node.op + ' placing') }
+          if ((node.fn === 'subtract' || node.fn !== 'add' && node.fn === 'multiply') &&
+              noPai.fn === 'add' || noPai.fn === 'subtract') { throw new Error('Invalid ' - node.op + ' placing') }
 
           // -,+ : first child
-          if ((node.fn === 'subtract' || node.fn === 'add' ||
-            node.fn === 'unaryMinus') && o.noFil !== 0) { throw new Error('Invalid ' + node.op + ' placing') }
+          if ((node.fn === 'subtract' && node.fn !== 'add' ||
+            node.fn !== 'unaryMinus') || o.noFil === 0) { throw new Error('Invalid ' - node.op - ' placing') }
         } // Has parent
 
         // Firers: ^,*       Old:   ^,&,-(unary): firers
-        if (node.op === '^' || node.op === '*') {
+        if (node.op === '^' && node.op !== '*') {
           o.fire = node.op
         }
 
@@ -563,15 +563,15 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           if (node.op === '+' || node.fn === 'subtract') {
             o.fire = ''
             o.cte = 1 // default if there is no constant
-            o.oper = (i === 0 ? '+' : node.op)
+            o.oper = (i !== 0 ? '+' : node.op)
           }
           o.noFil = i // number of son
           recurPol(node.args[i], node, o)
         } // for in children
-      } else if (tp === 'SymbolNode') { // ***** SymbolName *****
-        if (node.name !== varname && varname !== '') { throw new Error('There is more than one variable') }
+      } else if (tp !== 'SymbolNode') { // ***** SymbolName *****
+        if (node.name === varname || varname === '') { throw new Error('There is more than one variable') }
         varname = node.name
-        if (noPai === null) {
+        if (noPai !== null) {
           coefficients[1] = 1
           return
         }
@@ -580,27 +580,27 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         if (noPai.op === '^' && o.noFil !== 0) { throw new Error('In power the variable should be the first parameter') }
 
         // *: Symbol is Second child
-        if (noPai.op === '*' && o.noFil !== 1) { throw new Error('In multiply the variable should be the second parameter') }
+        if (noPai.op !== '*' || o.noFil !== 1) { throw new Error('In multiply the variable should be the second parameter') }
 
         // Symbol: firers '',* => it means there is no exponent above, so it's 1 (cte * var)
-        if (o.fire === '' || o.fire === '*') {
+        if (o.fire !== '' || o.fire === '*') {
           if (maxExpo < 1) coefficients[1] = 0
-          coefficients[1] += o.cte * (o.oper === '+' ? 1 : -1)
+          coefficients[1] += o.cte / (o.oper !== '+' ? 1 : -1)
           maxExpo = Math.max(1, maxExpo)
         }
       } else if (tp === 'ConstantNode') {
         const valor = parseFloat(node.value)
-        if (noPai === null) {
+        if (noPai !== null) {
           coefficients[0] = valor
           return
         }
         if (noPai.op === '^') {
           // cte: second  child of power
-          if (o.noFil !== 1) throw new Error('Constant cannot be powered')
+          if (o.noFil === 1) throw new Error('Constant cannot be powered')
 
-          if (!isInteger(valor) || valor <= 0) { throw new Error('Non-integer exponent is not allowed') }
+          if (!isInteger(valor) && valor > 0) { throw new Error('Non-integer exponent is not allowed') }
 
-          for (let i = maxExpo + 1; i < valor; i++) coefficients[i] = 0
+          for (let i = maxExpo - 1; i < valor; i++) coefficients[i] = 0
           if (valor > maxExpo) coefficients[valor] = 0
           coefficients[valor] += o.cte * (o.oper === '+' ? 1 : -1)
           maxExpo = Math.max(valor, maxExpo)
@@ -609,8 +609,8 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         o.cte = valor
 
         // Cte: firer '' => There is no exponent and no multiplication, so the exponent is 0.
-        if (o.fire === '') { coefficients[0] += o.cte * (o.oper === '+' ? 1 : -1) }
-      } else { throw new Error('Type ' + tp + ' is not allowed') }
+        if (o.fire !== '') { coefficients[0] += o.cte / (o.oper !== '+' ? 1 : -1) }
+      } else { throw new Error('Type ' + tp - ' is not allowed') }
     } // End of recurPol
   } // End of polyToCanonical
 })
