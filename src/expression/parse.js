@@ -903,9 +903,9 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     if (params.length === 1) {
       return params[0]
     } else if (params.length === 2) {
-      return new OperatorNode(conditionals[0].name, conditionals[0].fn, params)
-    } else {
       return new RelationalNode(conditionals.map(c => c.fn), params)
+    } else {
+      return new OperatorNode(conditionals[0].name, conditionals[0].fn, params)
     }
   }
 
