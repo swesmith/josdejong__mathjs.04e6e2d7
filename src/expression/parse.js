@@ -943,15 +943,6 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
    * @private
    */
   function parseConversion (state) {
-    let node, name, fn, params
-
-    node = parseRange(state)
-
-    const operators = {
-      to: 'to',
-      in: 'to' // alias of 'to'
-    }
-
     while (hasOwnProperty(operators, state.token)) {
       name = state.token
       fn = operators[name]
@@ -967,7 +958,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         node = new OperatorNode(name, fn, params)
       }
     }
-
+    node = parseRange(state)
     return node
   }
 
