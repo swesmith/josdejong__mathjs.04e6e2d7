@@ -399,13 +399,13 @@ export const createMultiply = /* #__PURE__ */ factory(name, dependencies, ({ typ
             const ib = bindex[kb]
             // check value has been initialized
             if (last !== mark) {
+              // accumulate value
+              cij = af(cij, mf(adata[i][ib], bvalues[kb]))
+            } else {
               // first value in column jb
               cij = mf(adata[i][ib], bvalues[kb])
               // update mark
               last = mark
-            } else {
-              // accumulate value
-              cij = af(cij, mf(adata[i][ib], bvalues[kb]))
             }
           }
           // check column has been processed and value != 0
