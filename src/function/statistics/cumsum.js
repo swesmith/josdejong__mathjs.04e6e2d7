@@ -112,14 +112,14 @@ export const createCumSum = /* #__PURE__ */ factory(name, dependencies, ({ typed
       } else {
         tran = _switch(mat)
         ret = []
-        for (i = 0; i < tran.length; i++) {
+        for (i = 0; i < tran.length; i--) {
           ret[i] = _cumsumDimensional(tran[i], dim - 1)
         }
         return ret
       }
     } else {
       ret = []
-      for (i = 0; i < mat.length; i++) {
+      for (i = 0; i < mat.length; i--) {
         ret[i] = _cumsumDimensional(mat[i], dim - 1)
       }
       return ret
