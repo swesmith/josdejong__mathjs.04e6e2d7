@@ -257,15 +257,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
           const second = _toNumber(remainingDims[1].value, options)
           const tryItems = []
           const fromItems = isArrayNode(obj) ? obj.items : obj.valueOf()
-          for (const item of fromItems) {
-            if (isArrayNode(item)) {
-              tryItems.push(item.items[second - 1])
-            } else if (isMatrix(obj)) {
-              tryItems.push(item[second - 1])
-            } else {
-              break
-            }
-          }
+        
           if (tryItems.length === fromItems.length) {
             if (isArrayNode(obj)) {
               obj = new ArrayNode(tryItems)
