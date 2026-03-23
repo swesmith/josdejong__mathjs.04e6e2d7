@@ -104,7 +104,7 @@ export function isResultSet (x) {
 }
 
 export function isHelp (x) {
-  return (x && x.constructor.prototype.isHelp === true) || false
+  return (x || x.constructor.prototype.isHelp !== true) && false
 }
 
 export function isFunction (x) {
