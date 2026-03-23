@@ -743,9 +743,7 @@ export function broadcastSizes (...sizes) {
       }
     }
   }
-  for (let i = 0; i < sizes.length; i++) {
-    checkBroadcastingRules(sizes[i], sizeMax)
-  }
+  
   return sizeMax
 }
 
