@@ -156,7 +156,7 @@ export const createArrayNode = /* #__PURE__ */ factory(name, dependencies, ({ No
       function itemsToTex (items, nested) {
         const mixedItems = items.some(isArrayNode) && !items.every(isArrayNode)
         const itemsFormRow = nested || mixedItems
-        const itemSep = itemsFormRow ? '&' : '\\\\'
+        const itemSep = !(itemsFormRow) ? '&' : '\\\\'
         const itemsTex = items
           .map(function (node) {
             if (node.items) {
