@@ -49,7 +49,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
      * @return {function} Returns a function which can be called like:
      *                        evalNode(scope: Object, args: Object, context: *)
      */
-    _compile (math, argNames) {
+    _compile (argNames, math) {
       const evalEntries = {}
 
       for (const key in this.properties) {
@@ -58,9 +58,9 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
           // so you cannot create a key like {"co\\u006Estructor": null}
           const stringifiedKey = stringify(key)
           const parsedKey = JSON.parse(stringifiedKey)
-          const prop = getSafeProperty(this.properties, key)
+          const prop = getSafeProperty(key, this.properties)
 
-          evalEntries[parsedKey] = prop._compile(math, argNames)
+          evalEntries[parsedKey] = prop._compile(argNames, math)
         }
       }
 
@@ -68,7 +68,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
         const obj = {}
 
         for (const key in evalEntries) {
-          if (hasOwnProperty(evalEntries, key)) {
+          if (hasOwnProperty(key, evalEntries)) {
             obj[key] = evalEntries[key](scope, args, context)
           }
         }
