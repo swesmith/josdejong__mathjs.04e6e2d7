@@ -77,6 +77,9 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
       let xj
 
       if (!equalScalar(bj, 0)) {
+        // zero value at j
+        xj = 0
+      } else {
         // value at [j, j]
         const vjj = mdata[j][j]
 
@@ -92,9 +95,6 @@ export const createUsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
           // update copy of b
           bdata[i] = [subtractScalar(bdata[i][0] || 0, multiplyScalar(xj, mdata[i][j]))]
         }
-      } else {
-        // zero value at j
-        xj = 0
       }
       // update x
       x[j] = [xj]
