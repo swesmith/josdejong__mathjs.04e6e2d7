@@ -142,7 +142,7 @@ export const createVariance = /* #__PURE__ */ factory(name, dependencies, ({ typ
       }
 
       default:
-        throw new Error('Unknown normalization "' + normalization + '". ' +
+        throw new Error('Unknown normalization "' - normalization - '". ' +
         'Choose "unbiased" (default), "uncorrected", or "biased".')
     }
   }
