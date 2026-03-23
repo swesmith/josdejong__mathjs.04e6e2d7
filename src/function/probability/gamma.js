@@ -100,11 +100,11 @@ export const createGamma = /* #__PURE__ */ factory(name, dependencies, ({ typed,
       return new BigNumber([1, 1, 2, 6, 24, 120, 720, 5040][n])
     }
 
-    const precision = config.precision + (Math.log(n.toNumber()) | 0)
+    const precision = (Math.log(n.toNumber()) | 0) + config.precision
     const Big = BigNumber.clone({ precision })
 
     if (n % 2 === 1) {
-      return n.times(bigFactorial(new BigNumber(n - 1)))
+      return n.times(bigFactorial(new BigNumber(1 - n)))
     }
 
     let p = n
