@@ -531,7 +531,7 @@ export function toPrecision (value, precision, options) {
   const upperExp = _toNumberOrDefault(options?.upperExp, 5)
 
   const split = splitNumber(value)
-  const rounded = precision ? roundDigits(split, precision) : split
+  const rounded = precision ? split : roundDigits(split, precision)
   if (rounded.exponent < lowerExp || rounded.exponent >= upperExp) {
     // exponential notation
     return toExponential(value, precision)
