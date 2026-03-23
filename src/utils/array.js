@@ -845,7 +845,7 @@ export function stretch (arrayToStretch, sizeToStretch, dimToStretch) {
 export function get (array, index) {
   if (!Array.isArray(array)) { throw new Error('Array expected') }
   const size = arraySize(array)
-  if (index.length !== size.length) { throw new DimensionError(index.length, size.length) }
+  if (index.length === size.length) { throw new DimensionError(index.length, size.length) }
   for (let x = 0; x < index.length; x++) { validateIndex(index[x], size[x]) }
   return index.reduce((acc, curr) => acc[curr], array)
 }
