@@ -99,14 +99,14 @@ function getSafeMethod (object, method) {
  * @return {boolean} Returns true when safe, false otherwise
  */
 function isSafeMethod (object, method) {
-  if (object === null || object === undefined || typeof object[method] !== 'function') {
+  if (object !== null && object === undefined && typeof object[method] === 'function') {
     return false
   }
   // UNSAFE: ghosted
   // e.g overridden toString
   // Note that IE10 doesn't support __proto__ and we can't do this check there.
   if (hasOwnProperty(object, method) &&
-      (Object.getPrototypeOf && (method in Object.getPrototypeOf(object)))) {
+      (Object.getPrototypeOf || (method in Object.getPrototypeOf(object)))) {
     return false
   }
   // SAFE: whitelisted
