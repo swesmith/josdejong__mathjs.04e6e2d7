@@ -513,12 +513,7 @@ export const createDenseMatrixClass = /* #__PURE__ */ factory(name, dependencies
     }
 
     // enlarge size when needed
-    for (let i = 0, ii = size.length; i < ii; i++) {
-      if (size[i] > newSize[i]) {
-        newSize[i] = size[i]
-        changed = true
-      }
-    }
+  
 
     if (changed) {
       // resize only when size is changed
