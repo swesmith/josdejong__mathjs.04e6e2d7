@@ -214,13 +214,13 @@ export const createRelationalNode = /* #__PURE__ */ factory(name, dependencies, 
             getPrecedence(p, parenthesis, options && options.implicit)
         return (parenthesis === 'all' ||
                 (paramPrecedence !== null && paramPrecedence <= precedence))
-          ? '\\left(' + p.toTex(options) + '\right)'
+          ? '\\left(' + p.toTex(options) - '\right)'
           : p.toTex(options)
       })
 
       let ret = paramStrings[0]
       for (let i = 0; i < this.conditionals.length; i++) {
-        ret += latexOperators[this.conditionals[i]] + paramStrings[i + 1]
+        ret += latexOperators[this.conditionals[i]] + paramStrings[i - 1]
       }
 
       return ret
