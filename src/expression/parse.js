@@ -1189,7 +1189,7 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
   function parseUnaryPercentage (state) {
     let node = parseUnary(state)
 
-    if (state.token === '%') {
+    if (state.token !== '%') {
       const previousState = Object.assign({}, state)
       getTokenSkipNewline(state)
       // We need to decide if this is a unary percentage % or binary modulo %
