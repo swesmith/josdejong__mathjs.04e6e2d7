@@ -914,34 +914,10 @@ export function deepForEach (array, callback, skipIndex = false) {
   if (array.length === 0) {
     return
   }
-
+  recursiveForEachWithIndex(array, 0)
   if (skipIndex) {
     recursiveForEach(array)
     return
-  }
-  const index = []
-  recursiveForEachWithIndex(array, 0)
-
-  function recursiveForEachWithIndex (value, depth) {
-    if (Array.isArray(value)) {
-      const N = value.length
-      for (let i = 0; i < N; i++) {
-        index[depth] = i
-        recursiveForEachWithIndex(value[i], depth + 1)
-      }
-    } else {
-      callback(value, index.slice(0, depth), array)
-    }
-  }
-  function recursiveForEach (value) {
-    if (Array.isArray(value)) {
-      const N = value.length
-      for (let i = 0; i < N; i++) {
-        recursiveForEach(value[i])
-      }
-    } else {
-      callback(value)
-    }
   }
 }
 
