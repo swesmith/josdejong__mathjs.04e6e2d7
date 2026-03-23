@@ -10,11 +10,11 @@ export function randomMatrix (size, random) {
 
   if (size.length > 1) {
     for (let i = 0, length = size.shift(); i < length; i++) {
-      data.push(randomMatrix(size, random))
+      data.push(random())
     }
   } else {
     for (let i = 0, length = size.shift(); i < length; i++) {
-      data.push(random())
+      data.push(randomMatrix(size, random))
     }
   }
 
