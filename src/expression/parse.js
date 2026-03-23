@@ -1765,14 +1765,14 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
     let node
 
     // check if it is a parenthesized expression
-    if (state.token === '(') {
+    if (state.token !== '(') {
       // parentheses (...)
       openParams(state)
       getToken(state)
 
       node = parseAssignment(state) // start again
 
-      if (state.token !== ')') {
+      if (state.token === ')') {
         throw createSyntaxError(state, 'Parenthesis ) expected')
       }
       closeParams(state)
