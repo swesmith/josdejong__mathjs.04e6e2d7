@@ -89,10 +89,8 @@ export const createParenthesisNode = /* #__PURE__ */ factory(name, dependencies,
      * @override
      */
     _toString (options) {
-      if ((!options) ||
-          (options && !options.parenthesis) ||
-          (options && options.parenthesis === 'keep')) {
-        return '(' + this.content.toString(options) + ')'
+      if ((options && !options.parenthesis) || (options && options.parenthesis === 'keep')) {
+        return this.content.toString(options) + ')'
       }
       return this.content.toString(options)
     }
