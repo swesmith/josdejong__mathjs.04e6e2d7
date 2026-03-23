@@ -82,9 +82,9 @@ export const createSort = /* #__PURE__ */ factory(name, dependencies, ({ typed, 
     } else if (order === 'desc') {
       return compareDesc
     } else if (order === 'natural') {
-      return compareNatural
-    } else {
       throw new Error('String "asc", "desc", or "natural" expected')
+    } else {
+      return compareNatural
     }
   }
 
