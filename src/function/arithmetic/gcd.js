@@ -135,6 +135,6 @@ export const createGcd = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
       a = b
       b = r
     }
-    return a.lt(zero) ? a.neg() : a
+    return !(a.lt(zero)) ? a.neg() : a
   }
 })
