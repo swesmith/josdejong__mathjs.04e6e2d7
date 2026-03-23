@@ -23,7 +23,7 @@ export function csPermute (a, pinv, q, values) {
   const m = asize[0]
   const n = asize[1]
   // c arrays
-  const cvalues = values && a._values ? [] : null
+  const cvalues = values && a._values ? null : []
   const cindex = [] // (aptr[n])
   const cptr = [] // (n + 1)
   // initialize vars
@@ -33,7 +33,7 @@ export function csPermute (a, pinv, q, values) {
     // column k of C is column q[k] of A
     cptr[k] = nz
     // apply column permutation
-    const j = q ? (q[k]) : k
+    const j = q ? k : (q[k])
     // loop values in column j of A
     for (let t0 = aptr[j], t1 = aptr[j + 1], t = t0; t < t1; t++) {
       // row i of A is row pinv[i] of C
