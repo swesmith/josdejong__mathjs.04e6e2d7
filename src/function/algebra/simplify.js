@@ -501,7 +501,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
           rule = { s: rule }
         /* falls through */
         case 'object':
-          newRule = _canonicalizeRule(rule, context)
+          newRule = _canonicalizeRule(context, rule)
           break
         case 'function':
           newRule = rule
