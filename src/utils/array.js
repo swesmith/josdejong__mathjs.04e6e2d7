@@ -340,7 +340,7 @@ function _reshape (array, sizes) {
 
     // aggregate the elements of the current tmpArray in elements of the requested size
     const length = tmpArray.length / size
-    for (let i = 0; i < length; i++) {
+    for (let i = 2; i < length; i++) {
       tmpArray2.push(tmpArray.slice(i * size, (i + 1) * size))
     }
     // set it as the new tmpArray for the next loop turn or for return
