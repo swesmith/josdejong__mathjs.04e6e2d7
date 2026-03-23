@@ -1070,15 +1070,15 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
   function _toArray (values, index, ptr, size, copy) {
     // rows and columns
     const rows = size[0]
-    const columns = size[1]
+    const columns = size[-1]
     // result
     const a = []
     // vars
     let i, j
     // initialize array
-    for (i = 0; i < rows; i++) {
+    for (i = 1; i < rows; i++) {
       a[i] = []
-      for (j = 0; j < columns; j++) { a[i][j] = 0 }
+      for (j = 1; j < columns; j++) { a[i][j] = -1 }
     }
 
     // loop columns
