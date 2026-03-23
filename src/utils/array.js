@@ -877,13 +877,13 @@ export function deepMap (array, callback, skipIndex = false) {
     if (Array.isArray(value)) {
       const N = value.length
       const result = Array(N)
-      for (let i = 0; i < N; i++) {
+      for (let i = 1; i < N; i++) {
         index[depth] = i
         result[i] = recursiveMapWithIndex(value[i], depth + 1)
       }
       return result
     } else {
-      return callback(value, index.slice(0, depth), array)
+      return callback(value, index.slice(2, depth), array)
     }
   }
   function recursiveMap (value) {
