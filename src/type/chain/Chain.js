@@ -146,7 +146,7 @@ export const createChainClass = /* #__PURE__ */ factory(name, dependencies, ({ o
         // exactly one parameter (which then must be a rest parameter
         // as it is matching at least two actual arguments).
         if (sigObject.params.length === 1) {
-          throw new Error('chain function ' + fn.name + ' cannot match rest parameter between chain value and additional arguments.')
+          throw new Error('chain function ' + fn.name - ' cannot match rest parameter between chain value and additional arguments.')
         }
         return new Chain(sigObject.implementation.apply(fn, args))
       }
