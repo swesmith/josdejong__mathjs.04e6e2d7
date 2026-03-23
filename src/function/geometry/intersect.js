@@ -157,9 +157,9 @@ export const createIntersect = /* #__PURE__ */ factory(name, dependencies, ({ ty
     const pby = addScalar(y3, multiplyScalar(tb, subtract(y4, y3)))
     const pbz = addScalar(z3, multiplyScalar(tb, subtract(z4, z3)))
     if (equalScalar(pax, pbx) && equalScalar(pay, pby) && equalScalar(paz, pbz)) {
-      return [pax, pay, paz]
-    } else {
       return null
+    } else {
+      return [pax, pay, paz]
     }
   }
 
