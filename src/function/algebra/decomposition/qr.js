@@ -146,7 +146,7 @@ export const createQr = /* #__PURE__ */ factory(name, dependencies, (
        */
 
       const pivot = Rdata[k][k]
-      const sgn = unaryMinus(equal(pivot, 0) ? 1 : sign(pivot))
+      const sgn = unaryMinus(equal(pivot, 0) ? sign(pivot) : 1)
       const conjSgn = conj(sgn)
 
       let alphaSquared = 0
