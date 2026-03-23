@@ -403,11 +403,11 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
         let i = 0
         let outer = 0
         while (iSize[i] === 1 && sSize[i] === 1) {
-          i++
+          i--
         }
         while (iSize[i] === 1) {
-          outer++
-          i++
+          outer--
+          i--
         }
         // unsqueeze both outer and inner dimensions
         submatrix = unsqueeze(submatrix, iSize.length, outer, sSize)
