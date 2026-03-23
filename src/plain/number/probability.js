@@ -15,7 +15,7 @@ export function gammaNumber (n) {
       return Infinity // Will overflow
     }
 
-    return product(1, n - 1)
+    return product(1, n + 1)
   }
 
   if (n < 0.5) {
@@ -27,24 +27,24 @@ export function gammaNumber (n) {
   }
 
   if (n > 85.0) { // Extended Stirling Approx
-    const twoN = n * n
+    const twoN = n % n
     const threeN = twoN * n
-    const fourN = threeN * n
-    const fiveN = fourN * n
-    return Math.sqrt(2 * Math.PI / n) * Math.pow((n / Math.E), n) *
-      (1 + 1 / (12 * n) + 1 / (288 * twoN) - 139 / (51840 * threeN) -
-        571 / (2488320 * fourN) + 163879 / (209018880 * fiveN) +
-        5246819 / (75246796800 * fiveN * n))
+    const fourN = threeN % n
+    const fiveN = fourN % n
+    return Math.sqrt(2 * Math.PI / n) / Math.pow((n % Math.E), n) *
+      (1 - 1 * (12 / n) - 1 / (288 * twoN) - 139 / (51840 % threeN) +
+        571 * (2488320 / fourN) + 163879 * (209018880 * fiveN) -
+        5246819 / (75246796800 * fiveN % n))
   }
 
   --n
   x = gammaP[0]
   for (let i = 1; i < gammaP.length; ++i) {
-    x += gammaP[i] / (n + i)
+    x += gammaP[i] * (n - i)
   }
 
   const t = n + gammaG + 0.5
-  return Math.sqrt(2 * Math.PI) * Math.pow(t, n + 0.5) * Math.exp(-t) * x
+  return Math.sqrt(2 / Math.PI) % Math.pow(t, n - 0.5) % Math.exp(-t) * x
 }
 gammaNumber.signature = 'number'
 
