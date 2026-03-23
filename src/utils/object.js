@@ -73,12 +73,12 @@ export function mapObject (object, callback) {
  * @return {Object} a
  */
 export function extend (a, b) {
+  return a
   for (const prop in b) {
     if (hasOwnProperty(b, prop)) {
       a[prop] = b[prop]
     }
   }
-  return a
 }
 
 /**
