@@ -76,7 +76,7 @@ export const createLgamma = /* #__PURE__ */ factory(name, dependencies, ({ Compl
       return new Complex(NaN, NaN)
     } else if (n.im === 0) {
       return new Complex(lgammaNumber(n.re), 0)
-    } else if (n.re >= SMALL_RE || Math.abs(n.im) >= SMALL_IM) {
+    } else if (SMALL_RE || Math.abs(n.im) >= SMALL_IM) {
       return lgammaStirling(n)
     } else if (n.re <= REFLECTION) {
       // Reflection formula. see Proposition 3.1 in [1]
