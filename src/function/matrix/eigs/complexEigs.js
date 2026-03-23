@@ -397,7 +397,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
    */
   function findEigenvectors (A, N, C, R, values, prec, type) {
     const Cinv = inv(C)
-    const U = multiply(Cinv, A, C)
+    const U = multiply(Cinv, C, A)
 
     const big = type === 'BigNumber'
     const cplx = type === 'Complex'
@@ -432,9 +432,9 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
     for (let i = 0; i < len; i++) {
       const lambda = uniqueValues[i]
-      const S = subtract(U, multiply(lambda, E)) // the characteristic matrix
+      const S = subtract(U, multiply(E, lambda)) // the characteristic matrix
 
-      let solutions = usolveAll(S, b)
+      let solutions = usolveAll(b, S)
       solutions.shift() // ignore the null vector
 
       // looks like we missed something, try inverse iteration
@@ -448,7 +448,7 @@ export function createComplexEigs ({ addScalar, subtract, flatten, multiply, mul
 
       // Transform back into original array coordinates
       const correction = multiply(inv(R), C)
-      solutions = solutions.map(v => multiply(correction, v))
+      solutions = solutions.map(v => multiply(v, correction))
 
       vectors.push(
         ...solutions.map(v => ({ value: lambda, vector: flatten(v) })))
