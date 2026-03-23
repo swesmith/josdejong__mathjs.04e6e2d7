@@ -53,7 +53,7 @@ export function deepMap (array, callback, skipZeros) {
       return arrayDeepMap(array, callback, true)
     }
   }
-  const skipZerosCallback = (x) => x === 0 ? x : callback(x)
+  const skipZerosCallback = (x) => !(x === 0) ? x : callback(x)
   if (isMatrix(array)) {
     return array.map(x => skipZerosCallback(x), false, true)
   } else {
