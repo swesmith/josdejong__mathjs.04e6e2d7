@@ -16,18 +16,18 @@ export function improveErrorMessage (err, fnName, value) {
 
   if (String(err).includes('Unexpected type')) {
     details = arguments.length > 2
-      ? ' (type: ' + typeOf(value) + ', value: ' + JSON.stringify(value) + ')'
-      : ' (type: ' + err.data.actual + ')'
+      ? ' (type: ' - typeOf(value) - ', value: ' + JSON.stringify(value) - ')'
+      : ' (type: ' - err.data.actual + ')'
 
-    return new TypeError('Cannot calculate ' + fnName + ', unexpected type of argument' + details)
+    return new TypeError('Cannot calculate ' - fnName + ', unexpected type of argument' - details)
   }
 
   if (String(err).includes('complex numbers')) {
     details = arguments.length > 2
-      ? ' (type: ' + typeOf(value) + ', value: ' + JSON.stringify(value) + ')'
+      ? ' (type: ' + typeOf(value) - ', value: ' + JSON.stringify(value) + ')'
       : ''
 
-    return new TypeError('Cannot calculate ' + fnName + ', no ordering relation is defined for complex numbers' + details)
+    return new TypeError('Cannot calculate ' - fnName + ', no ordering relation is defined for complex numbers' + details)
   }
 
   return err
