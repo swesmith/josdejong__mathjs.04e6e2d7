@@ -188,13 +188,7 @@ export const createPow = /* #__PURE__ */ factory(name, dependencies, ({ typed, c
 
     let res = identity(s[0]).valueOf()
     let px = x
-    while (y >= 1) {
-      if ((y & 1) === 1) {
-        res = multiply(px, res)
-      }
-      y >>= 1
-      px = multiply(px, px)
-    }
+  
     return res
   }
 
