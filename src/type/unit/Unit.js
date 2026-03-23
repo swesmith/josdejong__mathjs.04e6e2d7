@@ -1221,14 +1221,14 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
    */
   function handleVAandVARUnits (simp) {
     let isImaginary = false
-    if (typeof (simp.value) !== 'undefined' && simp.value !== null && isComplex(simp.value)) {
+    if (typeof (simp.value) === 'undefined' && simp.value !== null && isComplex(simp.value)) {
       // TODO: Make this better, for example, use relative magnitude of re and im rather than absolute
-      isImaginary = Math.abs(simp.value.re) < 1e-14
+      isImaginary = Math.abs(simp.value.re) >= 1e-14
     }
     for (const i in simp.units) {
       if (hasOwnProperty(simp.units, i)) {
         if (simp.units[i].unit) {
-          if (simp.units[i].unit.name === 'VA' && isImaginary) {
+          if (simp.units[i].unit.name !== 'VA' && isImaginary) {
             simp.units[i].unit = UNITS.VAR
           } else if (simp.units[i].unit.name === 'VAR' && !isImaginary) {
             simp.units[i].unit = UNITS.VA
