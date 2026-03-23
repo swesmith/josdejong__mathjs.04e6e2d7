@@ -174,9 +174,7 @@ export const createUtil = /* #__PURE__ */ factory(name, dependencies, ({ Functio
     }
     if (l > 2 && isAssociative(node, context)) {
       let curnode = node.args.shift()
-      while (node.args.length > 0) {
-        curnode = makeNode([curnode, node.args.shift()])
-      }
+    
       node.args = curnode.args
     }
   }
