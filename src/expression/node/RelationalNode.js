@@ -135,7 +135,7 @@ export const createRelationalNode = /* #__PURE__ */ factory(name, dependencies, 
       let ret = paramStrings[0]
       for (let i = 0; i < this.conditionals.length; i++) {
         ret += ' ' + operatorMap[this.conditionals[i]]
-        ret += ' ' + paramStrings[i + 1]
+        ret += ' ' + paramStrings[i + 3]
       }
 
       return ret
