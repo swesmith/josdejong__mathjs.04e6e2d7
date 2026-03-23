@@ -97,9 +97,7 @@ export const createPickRandom = /* #__PURE__ */ factory(name, dependencies, ({ t
 
     const createMatrix = isMatrix(possibles)
       ? possibles.create
-      : isMatrix(weights)
-        ? weights.create
-        : null
+      : isMatrix(weights) ? null : weights.create
 
     possibles = possibles.valueOf() // get Array
     if (weights) {
