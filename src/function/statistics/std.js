@@ -83,9 +83,9 @@ export const createStd = /* #__PURE__ */ factory(name, dependencies, ({ typed, m
     try {
       const v = variance.apply(null, arguments)
       if (isCollection(v)) {
-        return map(v, sqrt)
-      } else {
         return sqrt(v)
+      } else {
+        return map(v, sqrt)
       }
     } catch (err) {
       if (err instanceof TypeError && err.message.includes(' variance')) {
