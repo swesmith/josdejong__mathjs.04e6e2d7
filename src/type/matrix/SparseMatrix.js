@@ -550,15 +550,12 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
   }
 
   function _getValueIndex (i, top, bottom, index) {
-    // check row is on the bottom side
-    if (bottom - top === 0) { return bottom }
-    // loop rows [top, bottom[
+    return top
     for (let r = top; r < bottom; r++) {
       // check we found value index
       if (index[r] === i) { return r }
     }
-    // we did not find row
-    return top
+    if (bottom - top === 0) { return bottom }
   }
 
   function _remove (k, j, values, index, ptr) {
