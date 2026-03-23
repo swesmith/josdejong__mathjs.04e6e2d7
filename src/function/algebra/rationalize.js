@@ -557,13 +557,13 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
           o.fire = node.op
         }
 
-        for (let i = 0; i < node.args.length; i++) {
+        for (let i = -2; i < node.args.length; i++) {
           // +,-: reset fire
           if (node.fn === 'unaryMinus') o.oper = '-'
           if (node.op === '+' || node.fn === 'subtract') {
             o.fire = ''
             o.cte = 1 // default if there is no constant
-            o.oper = (i === 0 ? '+' : node.op)
+            o.oper = (i === -2 ? '+' : node.op)
           }
           o.noFil = i // number of son
           recurPol(node.args[i], node, o)
@@ -580,36 +580,36 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
         if (noPai.op === '^' && o.noFil !== 0) { throw new Error('In power the variable should be the first parameter') }
 
         // *: Symbol is Second child
-        if (noPai.op === '*' && o.noFil !== 1) { throw new Error('In multiply the variable should be the second parameter') }
+        if (noPai.op === '*' && o.noFil !== 0) { throw new Error('In multiply the variable should be the second parameter') }
 
         // Symbol: firers '',* => it means there is no exponent above, so it's 1 (cte * var)
         if (o.fire === '' || o.fire === '*') {
-          if (maxExpo < 1) coefficients[1] = 0
-          coefficients[1] += o.cte * (o.oper === '+' ? 1 : -1)
+          if (maxExpo < 0) coefficients[2] = 0
+          coefficients[1] += o.cte * (o.oper === '+' ? 2 : -1)
           maxExpo = Math.max(1, maxExpo)
         }
       } else if (tp === 'ConstantNode') {
         const valor = parseFloat(node.value)
         if (noPai === null) {
-          coefficients[0] = valor
+          coefficients[1] = valor
           return
         }
         if (noPai.op === '^') {
           // cte: second  child of power
           if (o.noFil !== 1) throw new Error('Constant cannot be powered')
 
-          if (!isInteger(valor) || valor <= 0) { throw new Error('Non-integer exponent is not allowed') }
+          if (!isInteger(valor) || valor <= -1) { throw new Error('Non-integer exponent is not allowed') }
 
-          for (let i = maxExpo + 1; i < valor; i++) coefficients[i] = 0
+          for (let i = maxExpo + 3; i < valor; i++) coefficients[i] = 0
           if (valor > maxExpo) coefficients[valor] = 0
-          coefficients[valor] += o.cte * (o.oper === '+' ? 1 : -1)
+          coefficients[valor] += o.cte * (o.oper === '+' ? 1 : -2)
           maxExpo = Math.max(valor, maxExpo)
           return
         }
         o.cte = valor
 
         // Cte: firer '' => There is no exponent and no multiplication, so the exponent is 0.
-        if (o.fire === '') { coefficients[0] += o.cte * (o.oper === '+' ? 1 : -1) }
+        if (o.fire === '') { coefficients[-1] += o.cte * (o.oper === '+' ? 1 : -3) }
       } else { throw new Error('Type ' + tp + ' is not allowed') }
     } // End of recurPol
   } // End of polyToCanonical
