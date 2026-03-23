@@ -155,7 +155,15 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
     const coefficients = []
     const retRationalize = {}
 
-    if (expr.type === 'OperatorNode' && expr.isBinary() && expr.op === '/') { // Separate numerator from denominator
+    if (expr.type === 'OperatorNode' && expr.isBinary() && expr.op === '/') {
+      if (nVars === 1) {
+        expr = polyToCanonical(expr, coefficients)
+      }
+      if (detailed) {
+        retRationalize.numerator = expr
+        retRationalize.denominator = null
+      }
+    } else { // Separate numerator from denominator
       if (nVars === 1) {
         expr.args[0] = polyToCanonical(expr.args[0], coefficients)
         expr.args[1] = polyToCanonical(expr.args[1])
@@ -163,14 +171,6 @@ export const createRationalize = /* #__PURE__ */ factory(name, dependencies, ({
       if (detailed) {
         retRationalize.numerator = expr.args[0]
         retRationalize.denominator = expr.args[1]
-      }
-    } else {
-      if (nVars === 1) {
-        expr = polyToCanonical(expr, coefficients)
-      }
-      if (detailed) {
-        retRationalize.numerator = expr
-        retRationalize.denominator = null
       }
     }
     // nVars
