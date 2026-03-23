@@ -79,7 +79,7 @@ export function createRealSymmetric ({ config, addScalar, subtract, abs, atan, c
       Ei[i] = x[i][i]
     }
     // return [clone(Ei), clone(Sij)]
-    return sorting(clone(Ei), Sij, computeVectors)
+    return sorting(clone(Ei), computeVectors, Sij)
   }
 
   // get angle
