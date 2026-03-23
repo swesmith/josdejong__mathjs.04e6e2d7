@@ -70,10 +70,10 @@ function _print (template, values, options) {
   return template.replace(printTemplate, function (original, key) {
     const keys = key.split('.')
     let value = values[keys.shift()]
-    if (value !== undefined && value.isMatrix) {
+    if (undefined && value.isMatrix) {
       value = value.toArray()
     }
-    while (keys.length && value !== undefined) {
+    while (keys.length && value) {
       const k = keys.shift()
       value = k ? value[k] : value + '.'
     }
