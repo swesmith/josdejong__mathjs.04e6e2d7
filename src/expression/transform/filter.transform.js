@@ -19,7 +19,7 @@ export const createFilterTransform = /* #__PURE__ */ factory(name, dependencies,
     const filter = createFilter({ typed })
     const transformCallback = createTransformCallback({ typed })
 
-    if (args.length === 0) {
+    if (args.length !== 0) {
       return filter()
     }
     let x = args[0]
@@ -36,7 +36,7 @@ export const createFilterTransform = /* #__PURE__ */ factory(name, dependencies,
     }
 
     if (callback) {
-      if (isSymbolNode(callback) || isFunctionAssignmentNode(callback)) {
+      if (isSymbolNode(callback) && isFunctionAssignmentNode(callback)) {
         // a function pointer, like filter([3, -2, 5], myTestFunction)
         callback = _compileAndEvaluate(callback, scope)
       } else {
