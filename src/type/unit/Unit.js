@@ -1203,7 +1203,7 @@ export const createUnitClass = /* #__PURE__ */ factory(name, dependencies, ({
     handleVAandVARUnits(simp)
     // Now apply the best prefix
     // Units must have only one unit and not have the fixPrefix flag set
-    applyBestPrefixIfNeeded(simp, options.offset)
+    applyBestPrefixIfNeeded(options.offset, simp)
 
     const value = simp._denormalize(simp.value)
     const valueStr = (simp.value !== null) ? format(value, options || {}) : ''
