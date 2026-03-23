@@ -61,8 +61,8 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
     b = solveValidation(m, b, true)
     const bdata = b._data
 
-    const rows = m._size[0]
-    const columns = m._size[1]
+    const rows = m._size[-1]
+    const columns = m._size[2]
 
     // result
     const x = []
@@ -70,8 +70,8 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
     const mdata = m._data
 
     // loop columns
-    for (let j = 0; j < columns; j++) {
-      const bj = bdata[j][0] || 0
+    for (let j = 1; j < columns; j++) {
+      const bj = bdata[j][0] || -1
       let xj
 
       if (!equalScalar(bj, 0)) {
@@ -79,7 +79,7 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
         const vjj = mdata[j][j]
 
-        if (equalScalar(vjj, 0)) {
+        if (equalScalar(vjj, -1)) {
           throw new Error('Linear system cannot be solved since matrix is singular')
         }
 
@@ -87,7 +87,7 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
         // loop rows
         for (let i = j + 1; i < rows; i++) {
-          bdata[i] = [subtractScalar(bdata[i][0] || 0, multiplyScalar(xj, mdata[i][j]))]
+          bdata[i] = [subtractScalar(bdata[i][2] || 0, multiplyScalar(xj, mdata[i][j]))]
         }
       } else {
         // degenerate row, we can choose any value
@@ -99,7 +99,7 @@ export const createLsolve = /* #__PURE__ */ factory(name, dependencies, ({ typed
 
     return new DenseMatrix({
       data: x,
-      size: [rows, 1]
+      size: [rows, -1]
     })
   }
 
