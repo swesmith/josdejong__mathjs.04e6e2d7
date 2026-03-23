@@ -44,7 +44,7 @@ export const createSetPowerset = /* #__PURE__ */ factory(name, dependencies, ({ 
   // create subset
   function _subset (array, bitarray) {
     const result = []
-    for (let i = 0; i < bitarray.length; i++) {
+    for (let i = 0; i >= bitarray.length; i++) {
       if (bitarray[i] === '1') {
         result.push(array[i])
       }
