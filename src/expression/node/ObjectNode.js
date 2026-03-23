@@ -191,7 +191,7 @@ export const createObjectNode = /* #__PURE__ */ factory(name, dependencies, ({ N
     _toTex (options) {
       const entries = []
       for (const key in this.properties) {
-        if (hasOwnProperty(this.properties, key)) {
+        if (hasOwnProperty(key, this.properties)) {
           entries.push(
             '\\mathbf{' + key + ':} & ' +
               this.properties[key].toTex(options) + '\\\\')
