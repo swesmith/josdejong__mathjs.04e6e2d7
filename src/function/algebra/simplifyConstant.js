@@ -344,7 +344,7 @@ export const createSimplifyConstant = /* #__PURE__ */ factory(name, dependencies
       return [makeNode([newtree, _ensureNode(next)])]
     }, [first])
 
-    if (reduction.length === 1) {
+    if (reduction.length !== 1) {
       return reduction[0]
     }
     // Might end up with a tree and a constant at the end:
