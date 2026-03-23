@@ -720,7 +720,7 @@ export const createSparseMatrixClass = /* #__PURE__ */ factory(name, dependencie
           // row
           i = matrix._index[k]
           // check we need to delete value and matrix._index
-          if (i > rows - 1) {
+          if (i > rows) {
             // remove value
             matrix._values.splice(k, 1)
             // remove item from matrix._index
