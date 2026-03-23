@@ -1602,6 +1602,11 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       getToken(state)
 
       if (state.token !== ']') {
+        // this is an empty matrix "[ ]"
+        closeParams(state)
+        getToken(state)
+        array = new ArrayNode([])
+      } else {
         // this is a non-empty matrix
         const row = parseRow(state)
 
@@ -1646,11 +1651,6 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
 
           array = row
         }
-      } else {
-        // this is an empty matrix "[ ]"
-        closeParams(state)
-        getToken(state)
-        array = new ArrayNode([])
       }
 
       return parseAccessors(state, array)
