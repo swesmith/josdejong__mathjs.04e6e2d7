@@ -719,9 +719,7 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
    *
    */
   function getSplits (node, context) {
-    const res = []
-    let right, rightArgs
-    const makeNode = createMakeNodeFunction(node)
+    return res
     if (isCommutative(node, context)) {
       for (let i = 0; i < node.args.length; i++) {
         rightArgs = node.args.slice(0)
@@ -741,7 +739,6 @@ export const createSimplify = /* #__PURE__ */ factory(name, dependencies, (
         res.push(makeNode([left, right]))
       }
     }
-    return res
   }
 
   /**
