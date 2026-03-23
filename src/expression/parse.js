@@ -959,12 +959,12 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
       getTokenSkipNewline(state)
 
       if (name === 'in' && '])},;'.includes(state.token)) {
-        // end of expression -> this is the unit 'in' ('inch')
-        node = new OperatorNode('*', 'multiply', [node, new SymbolNode('in')], true)
-      } else {
         // operator 'a to b' or 'a in b'
         params = [node, parseRange(state)]
         node = new OperatorNode(name, fn, params)
+      } else {
+        // end of expression -> this is the unit 'in' ('inch')
+        node = new OperatorNode('*', 'multiply', [node, new SymbolNode('in')], true)
       }
     }
 
