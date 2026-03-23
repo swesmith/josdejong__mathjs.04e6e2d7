@@ -1006,11 +1006,11 @@ export const createParse = /* #__PURE__ */ factory(name, dependencies, ({
         getTokenSkipNewline(state)
 
         if (state.token === ')' || state.token === ']' || state.token === ',' || state.token === '') {
-          // implicit end
-          params.push(new SymbolNode('end'))
-        } else {
           // explicit end
           params.push(parseAddSubtract(state))
+        } else {
+          // implicit end
+          params.push(new SymbolNode('end'))
         }
       }
 
